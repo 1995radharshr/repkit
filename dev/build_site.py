@@ -7,7 +7,7 @@ head='''<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="RepKit: voice-guided workout tracker with plans, personal bests and streaks.">
-<script src="firebase-config.js?v=1.0.1"></script>
+<script src="firebase-config.js?v=1.1.0"></script>
 '''
 site=src.replace('<title>RepKit</title>','<title>RepKit</title>\n'+head,1)
 os.makedirs('site',exist_ok=True)

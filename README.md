@@ -2,16 +2,18 @@
 
 Voice-guided workout tracker that runs in any browser, on phone or desktop.
 
-**Version 1.0.0** (30 Nov 2026)
+**Version 1.1.0** (30 Nov 2026)
 
 ## Features
-- **Library**: 200 exercises across 11 muscle groups, with start/finish photos, form steps, rep timing and rest guidance. Browse by muscle or by split (Push, Pull, Legs, Upper, Lower, Arms, Core, Full body). Select several at once and add them to today or schedule them.
+- **Library**: 200 exercises across 11 muscle groups, with start/finish photos, form steps, rep timing and rest guidance. Browse by muscle or by split (Push, Pull, Legs, Upper, Lower, Arms, Core, Full body). Select several at once and add them to today or schedule them. Scheduled workouts can be saved as plans.
 - **Plans**: 6 ready-made plans (Full body starter, Push Pull Legs, Upper/Lower, Body-part split, Home bodyweight, Isometric strength) plus your own plans.
 - **Logging**: set table with a Previous column, weight and reps per set, check to complete, automatic rest timer. Set types: warm-up, drop set, failure.
 - **Voice guidance**: recorded natural voice (male or female) counts you in, calls each part of the rep, counts reps, times isometric holds and gives form tips.
 - **Personal bests**: heaviest weight, estimated 1-rep max, most reps, best set volume and longest hold, recorded automatically, with a progress chart per exercise.
-- **Home**: today's workout, scheduled workouts, muscle recovery estimate, last 2 days and a training calendar.
-- **Profile**: Google sign-in, body weight and height, custom streaks (daily or weekly), personal bests and settings.
+- **Calories**: estimated calories burned for each exercise, each workout, each day and in total, from exercise intensity (MET values from the Compendium of Physical Activities) and your body weight.
+- **Steps**: daily step counter using the phone's motion sensor while RepKit is open, or add steps from your health app by hand. Daily goal, 7-day bars and calories from steps.
+- **Home**: today's calories and steps, today's workout, scheduled workouts, muscle recovery estimate, last 2 days and a training calendar.
+- **Profile**: Google sign-in, body weight and height, custom streaks (daily or weekly), personal bests, total calories burned and workout defaults (3 sets × 10 reps, 1 min rest between sets, 3 min between exercises, step goal; optional smart rest by muscle and goal).
 
 ## How data is stored
 - Without signing in, everything is saved in the browser on this device.
