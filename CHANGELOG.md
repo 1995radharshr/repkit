@@ -10,3 +10,4 @@ First release on GitHub Pages.
 - Home: today, scheduled workouts (with weekly repeat), muscle recovery estimate, last 2 days, calendar.
 - Profile: body weight and height, custom daily or weekly streaks, settings.
 - Installable to the home screen (web app manifest).
+- Connected to Firebase project `repkit-2b6ab` (Google sign-in, Firestore in asia-south1 Mumbai, owner-only security rules).
