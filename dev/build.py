@@ -2,6 +2,7 @@ import json,shutil,sys
 sys.path.insert(0,'voicegen')
 from phrases import P
 d=json.load(open('voicegen/data.json'))
+import warm;d['warm']=warm.data()
 h=open('src.html').read().replace('/*DATA*/',json.dumps(d,separators=(',',':')).replace('<','\\u003c')).replace('/*IMGS*/',open('voicegen/imgs.json').read()).replace('/*APP*/',open('app3.js').read())
 open('index.html','w').write(h)
 for n in ['ryan','lessac']:

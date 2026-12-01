@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 (1 Dec 2026)
+- Warm-up and cool-down routines: full body plus one per muscle group, from 46 moves (dynamic warm-up moves, 30-second stretches). Guided player with timer, progress, back/pause/next and new voice lines in both voices.
+- Plans have warm-up and cool-down switches; workouts show a warm-up card before the first set and a cool-down card after; the workout summary offers the cool-down if skipped. Profile default for workouts not started from a plan.
+- Muscle map in Profile: front and back figure coloured by recovery, tap a muscle to see when it's ready and open its exercises. Home's recovery card links to it.
+- Voice guide settings in Profile: voice counting on/off, counts only or counts and cues, voice choice, sample.
+- Polish: Library tabs no longer wrap, compact per-muscle warm-up list, recovery colours separate "recovering" from "recovered".
+
 ## 1.1.0 (30 Nov 2026)
 - Workout defaults in Profile: 3 sets of 10 reps, 1 min rest between sets, 3 min rest between exercises, daily step goal. Smart rest by muscle and goal is now optional (off by default).
 - Estimated calories burned per exercise, per workout (workout bar, summary, history) and per day, plus a lifetime total in Profile. Uses MET × body weight × time; 70 kg is assumed until a weight is entered.

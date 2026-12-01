@@ -132,8 +132,8 @@ details.card summary::after{content:'＋';margin-left:auto;color:var(--mute)}det
 .pe-it{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 36px;gap:6px;align-items:center;margin-top:6px}
 .pe-it input{padding:0 6px;text-align:center}
 /* home, library, profile */
-.seg3{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg2);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
-.seg3 button{min-height:40px;background:none}.seg3 .on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));background:var(--bg2);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.seg3 button{min-height:40px;background:none;white-space:nowrap;font-size:15px;padding:0 4px}.seg3 .on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .hero .go{margin-top:0;min-height:50px;font-size:16px}
 .streak{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;min-height:64px;border-radius:16px;background:var(--soft);color:var(--blue);padding:6px 10px;line-height:1.1}
 .streak b{font-size:28px;font-stretch:75%}.streak span{font-size:11px;font-weight:600;max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -230,6 +230,41 @@ body.selecting{padding-bottom:calc(210px + env(safe-area-inset-bottom))}
 .wkbars i{display:block;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--blue) 45%,var(--bg))}.wkbars i.ok{background:var(--ok)}
 .tgl{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;color:var(--ink);font-weight:500;cursor:pointer}
 .tgl input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+:root{--mfresh:light-dark(#d9dbe1,#3a3d46);--mbase:light-dark(#eceef2,#24262c)}
+/* warm-up player */
+.wpin{display:flex;flex-direction:column;align-items:stretch;max-width:460px;margin:0 auto;width:100%}
+.wprog{display:flex;gap:3px;margin:2px 0 14px}.wprog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.wprog i.d{background:var(--ok)}.wprog i.on{background:var(--ink)}
+.wname{font-size:30px;font-weight:800;font-stretch:80%;text-align:center;line-height:1.05;margin-top:14px;text-wrap:balance}
+.wside{text-align:center;font-weight:650;margin-top:4px}
+.whow{text-align:center;margin:10px 4px 16px;font-size:16px;line-height:1.45;color:var(--ink);text-wrap:pretty}
+.wnext{text-align:center;margin-top:14px}
+/* routines */
+.wucard{border-left:4px solid var(--ok)}.wucard.c{border-left-color:var(--blue)}
+.wuico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);flex:none}
+.wucard.c .wuico{background:var(--soft);color:var(--blue)}
+.wub{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-align:left;min-height:64px;font-size:15px}
+.wub b{font-size:16px}.wub span{font-size:13px}
+.wub:active{transform:scale(.98)}
+.wufull{background:linear-gradient(135deg,var(--soft),var(--bg2))}
+.mv{display:flex;gap:12px;align-items:flex-start;padding:12px 0}.mv+.mv{border-top:1px solid var(--line)}
+.mvn{width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:14px;flex:none;margin-top:1px}
+.mvt{text-align:right;font-size:17px;white-space:nowrap}.mvt small{display:block;font-size:11px;color:var(--mute);font-family:inherit;font-weight:600}
+.wuopt{margin:0 0 14px}.wuopt .tgl{margin-top:8px}
+.wurow{display:flex;align-items:center;gap:8px;padding:10px 0;min-height:52px}.wurow+.wurow{border-top:1px solid var(--line)}
+.wup{min-height:38px;padding:0 12px;border-radius:19px;font-size:14px;font-weight:650;background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok);white-space:nowrap}
+.wup.c{background:var(--soft);color:var(--blue)}.wup span{opacity:.8;font-weight:600}
+/* muscle map */
+.bodymap .figs{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:360px;margin:0 auto}
+.fig{margin:0;text-align:center}.fig svg{width:100%;height:auto;display:block;max-height:300px}
+.fig figcaption{font-size:12px;color:var(--mute);font-weight:650;margin-top:2px}
+.mbase>*{fill:var(--mbase)}
+.mg path{fill:var(--m);stroke:var(--bg2);stroke-width:1.6;transition:fill .4s,opacity .2s;cursor:pointer}
+.mg:hover path{opacity:.82}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin:12px 0 4px;font-size:12px;color:var(--mute);font-weight:600}
+.mleg span{display:inline-flex;align-items:center;gap:5px}.mleg i,.mrow i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.mlist{margin-top:6px}.mrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 0;background:none;border-radius:0;font-size:15px;min-height:44px}
+.mlist .mrow+.mrow{border-top:1px solid var(--line)}
+.msel{display:flex;gap:10px;align-items:center;margin-top:10px;padding:4px 12px;border-radius:12px;background:var(--bg)}.msel .mrow{flex:1}
 @media(prefers-reduced-motion:reduce){.rfill{transition:none}}
 </style>
 </head>
@@ -256,6 +291,19 @@ body.selecting{padding-bottom:calc(210px + env(safe-area-inset-bottom))}
     <div class="ctl"><button class="ghost" data-act="creset">Reset</button><button class="pri" id="cgo" data-act="cgo">Start</button><button data-act="csave">Save</button></div>
     <p class="hint" id="chint"></p>
     <details class="card" id="cset"><summary>Reps, weight, voice and timing</summary><div id="cfields"></div></details>
+  </div></div>
+</div>
+
+<div class="sheet" id="wplay" role="dialog" aria-label="Warm-up and cool-down player">
+  <div class="sh"><h2 id="wtitle">Warm-up</h2><button class="ghost" data-act="wpclose">Close</button></div>
+  <div class="sb"><div class="wpin">
+    <div class="wprog" id="wprog"></div>
+    <div class="dial"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="warc" cx="100" cy="100" r="88" fill="none" stroke="var(--ok)" stroke-width="12" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="552.9"/></svg>
+      <div class="c"><div class="big" id="wbig">30</div><div class="lab">seconds</div></div></div>
+    <div class="wname" id="wname"></div><div class="mute wside" id="wside"></div>
+    <p class="whow" id="whow"></p>
+    <div class="ctl"><button class="ghost" data-act="wpprev" aria-label="Previous move">‹ Back</button><button class="pri" id="wgo" data-act="wpgo">Start</button><button class="ghost" data-act="wpnext" aria-label="Next move">Next ›</button></div>
+    <p class="mute wnext" id="wnext"></p>
   </div></div>
 </div>
 
