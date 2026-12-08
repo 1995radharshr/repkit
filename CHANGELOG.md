@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 (8 Dec 2026)
+- One personal best per exercise (heaviest set; most reps for bodyweight; longest hold), shown once the exercise has been done in a second workout. The record set is highlighted with a trophy instead of a "PB" label.
+- Complete an exercise: after the planned sets a prompt offers "+ Set" or "Complete"; completed exercises fold into a one-line summary with an Edit button. Today's finished workouts can be reopened and edited; earlier days can't.
+- Today's exercises are grouped into collapsible stacks by body part; workouts are named after the muscles trained (e.g. "Chest, Back & Biceps").
+- Failure sets: bold dark-red rows with a flame icon and a full-screen motivating pop-up with voice and sound.
+- Cardio section on Home: log sessions by hand (15 types, minutes, optional distance) or time one live; minutes, distance, calories and 7-day bars. The motion-sensor step counter was removed; earlier step data stays stored.
+- Share today, this week or this month as an image card or text.
+- New, more natural voices (Kokoro: "Michael" and "Heart") and sound effects for sets, completions, PBs, failure sets, rest ending and finishing; sound effects can be switched off in Profile.
+- No change to how data is stored: existing workouts, plans, schedules, body data and settings carry over.
+
 ## 1.2.0 (1 Dec 2026)
 - Warm-up and cool-down routines: full body plus one per muscle group, from 46 moves (dynamic warm-up moves, 30-second stretches). Guided player with timer, progress, back/pause/next and new voice lines in both voices.
 - Plans have warm-up and cool-down switches; workouts show a warm-up card before the first set and a cool-down card after; the workout summary offers the cool-down if skipped. Profile default for workouts not started from a plan.

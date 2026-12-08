@@ -239,7 +239,7 @@ body.selecting{padding-bottom:calc(210px + env(safe-area-inset-bottom))}
 .whow{text-align:center;margin:10px 4px 16px;font-size:16px;line-height:1.45;color:var(--ink);text-wrap:pretty}
 .wnext{text-align:center;margin-top:14px}
 /* routines */
-.wucard{border-left:4px solid var(--ok)}.wucard.c{border-left-color:var(--blue)}
+.wucard{border-left:4px solid var(--ok);margin-top:14px}.wucard.c{border-left-color:var(--blue)}
 .wuico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);flex:none}
 .wucard.c .wuico{background:var(--soft);color:var(--blue)}
 .wub{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-align:left;min-height:64px;font-size:15px}
@@ -265,6 +265,64 @@ body.selecting{padding-bottom:calc(210px + env(safe-area-inset-bottom))}
 .mlist{margin-top:6px}.mrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 0;background:none;border-radius:0;font-size:15px;min-height:44px}
 .mlist .mrow+.mrow{border-top:1px solid var(--line)}
 .msel{display:flex;gap:10px;align-items:center;margin-top:10px;padding:4px 12px;border-radius:12px;background:var(--bg)}.msel .mrow{flex:1}
+
+/* ---------- 1.3: PBs, failure, stacks, completion, cardio, share ---------- */
+:root{--gold:light-dark(#b7791f,#ffcf4a);--goldbg:light-dark(#fff5d6,#3a2f10);--fail:#e5383b}
+.troph,.flame{width:1em;height:1em;vertical-align:-.14em;flex:none}
+.st.pbset{background:var(--goldbg);border-radius:12px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--gold) 55%,transparent)}
+.st.pbset .sn{background:var(--gold);color:#fff;border-color:transparent}.st.pbset .val{color:var(--gold);font-weight:800}
+.st.failset{background:linear-gradient(100deg,#1b0b0b,#4a0f12 60%,#7a1419);border-radius:12px;color:#fff}
+.st.failset .pv,.st.failset .val{color:#fff}.st.failset .sn{background:var(--fail);color:#fff;border-color:transparent}
+.st.failset .ck.on{background:#fff;color:#7a1419}
+.sn.f{background:#1b0b0b;color:#ff8a7a;border-color:#1b0b0b}
+.pbv{display:inline-flex;align-items:center;gap:5px;color:var(--gold);font-size:17px;white-space:nowrap}
+.pbtxt{color:var(--gold);font-weight:700;white-space:nowrap}.ftxt{color:var(--fail);font-weight:700;white-space:nowrap}
+.pbone{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--goldbg);color:var(--ink)}
+.pbone>.troph{width:40px;height:40px;color:var(--gold)}.pbone .num{font-size:28px;color:var(--gold)}
+.bpb,.bfail{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;vertical-align:1px;white-space:nowrap}
+.bpb{background:var(--goldbg);color:var(--gold)}.bfail{background:#1b0b0b;color:#ff8a7a}
+/* stacks by body part */
+.stack{margin:0 0 10px}
+.stk-h{display:flex;align-items:center;gap:10px;width:100%;background:none;padding:10px 8px;min-height:48px;font-size:18px;text-align:left;color:var(--ink)}
+.stk-dot{width:12px;height:12px;border-radius:50%;background:var(--pc);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 22%,transparent)}
+.stk-n{font-size:13px;color:var(--mute);font-weight:650;white-space:nowrap}.stack.alldone .stk-n{color:var(--ok)}
+.chev{color:var(--mute);transition:transform .2s;flex:none}.stack.closed .chev{transform:rotate(-90deg)}.stack.closed .stk-b{display:none}
+.stack .ex-card{margin-bottom:10px;border-left:4px solid var(--pc)}.stk-h{padding:8px 4px}
+/* completed exercise */
+.exdone{padding:12px 14px}.exdone h3{font-size:16px}.exdone .exhead{margin:0}
+.brief{font-size:14px;color:var(--mute);margin-top:2px;line-height:1.5}.okc{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;font-weight:800;margin-right:2px;vertical-align:1px}
+button.sm{min-height:36px;padding:0 14px;font-size:14px}
+.allset{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:10px 0 2px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--ok) 12%,var(--bg2));animation:pop .3s ease-out}
+.allset .sp{grid-column:1/-1}.allset .ghost,.allset .pri{min-height:44px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+/* failure pop-up */
+.fpop{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(10,2,2,.72);backdrop-filter:blur(6px);padding:24px}
+.fpop.open{display:grid}
+.fbox{width:min(360px,100%);text-align:center;color:#fff;padding:30px 22px 22px;border-radius:28px;background:radial-gradient(circle at 50% 0,#a3161d,#3d0a0c 55%,#140405);box-shadow:0 30px 80px rgba(229,56,59,.45);animation:slam .45s cubic-bezier(.2,1.6,.4,1)}
+.fburst{width:96px;height:96px;margin:-70px auto 6px;border-radius:50%;display:grid;place-items:center;background:#140405;border:4px solid var(--fail);color:#ff6b3d;animation:flick 1.2s ease-in-out infinite alternate}
+.fburst .flame{width:56px;height:56px}
+.fk{font-size:34px;font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.fl{font-size:18px;margin:10px 0 12px;line-height:1.35;opacity:.95}.fs{font-size:14px;opacity:.8}.fn{font-size:13px;opacity:.65;margin-top:4px}
+.fgo{margin-top:16px;width:100%;min-height:50px;border-radius:16px;background:#fff;color:#7a1419;font-weight:800;font-size:17px}
+@keyframes slam{0%{transform:scale(1.5) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes flick{from{transform:scale(1);box-shadow:0 0 0 0 rgba(255,107,61,.5)}to{transform:scale(1.06);box-shadow:0 0 30px 6px rgba(255,107,61,.45)}}
+/* cardio */
+.ctiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ct{background:var(--bg);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.ct span{font-size:12px;color:var(--mute);font-weight:650}
+.ct b{font-size:24px;line-height:1.1}.ct b small{font-size:13px;color:var(--mute)}.ct.big{grid-column:1/-1}.ct.big b{font-size:38px}.ct.big small{font-size:13px;color:var(--mute)}
+.clive{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;border-radius:14px;background:var(--soft)}
+.clive .num{font-size:28px;color:var(--blue)}.pulse{width:12px;height:12px;border-radius:50%;background:var(--pb);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pb) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.clist{margin-top:10px}.clist>div{display:flex;gap:10px;align-items:center;padding:8px 0}.clist>div+div{border-top:1px solid var(--line)}
+.cic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--blue);font-weight:800;flex:none}
+.ctypes{display:flex;flex-wrap:wrap;gap:8px}.ctypes button{min-height:42px;padding:0 14px;border-radius:21px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.ctypes button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* share */
+.sharebig{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:16px 18px;border-radius:20px;text-align:left;color:#fff;background:linear-gradient(120deg,#0b0f24,#14205e 55%,#2f5bff);font-size:22px}
+.sharebig b{display:block;font-size:17px}.sharebig span span{font-size:13px;opacity:.8}
+.shimg{border-radius:18px;overflow:hidden;background:var(--bg2);aspect-ratio:4/5}.shimg img{width:100%;height:100%;display:block}
+.shtxt{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;background:var(--bg2);padding:12px 14px;border-radius:14px;margin-top:12px;user-select:text}
+.seg button[aria-selected=true]{}
 @media(prefers-reduced-motion:reduce){.rfill{transition:none}}
 </style>
 </head>
@@ -312,9 +370,10 @@ body.selecting{padding-bottom:calc(210px + env(safe-area-inset-bottom))}
  <button data-act="stype" data-k=""><b class="sn">1</b>Normal set</button>
  <button data-act="stype" data-k="w"><b class="sn w">W</b>Warm-up <span class="mute">not counted for PBs</span></button>
  <button data-act="stype" data-k="d"><b class="sn d">D</b>Drop set <span class="mute">no rest before it</span></button>
- <button data-act="stype" data-k="f"><b class="sn f">F</b>To failure</button>
+ <button data-act="stype" data-k="f"><b class="sn f">F</b>To failure <span class="mute">the last rep you can do</span></button>
  <button data-act="srm" style="color:var(--pb)">Remove set</button>
  <button data-act="mclose" class="ghost" style="justify-content:center">Cancel</button></div></div>
+<div class="fpop" id="fpop" data-act="fclose" role="alertdialog" aria-live="assertive" aria-label="Failure set"></div>
 <div class="selbar" id="selbar"></div>
 <div class="toast" id="toast"><span id="tmsg"></span><button data-act="undo" id="tundo">Undo</button></div>
 
