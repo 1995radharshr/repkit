@@ -36,3 +36,10 @@ TIPS={e['id']:e['tips'] for e in _D['ex']}
 for k,(a,b) in TIPS.items():
     P[f'tip_{k}_0']=a; P[f'tip_{k}_1']=b
 P.update({'e_two':'Two more.','e_last':'Last one. Make it count!','e_half':'Halfway there.','e_three':'Three more. Stay strong.'})
+
+import sys as _s;_s.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from warm import phrases as _wp
+P.update(_wp())
+
+P.update({'fail1':"That's where the growth is.",'fail2':"Empty tank. That's how it's done.",'fail3':'Every rep past easy is a rep that counts.','fail4':'You just found your limit. Next time, it moves.','fail5':'That set built you. Own it.','fail6':'Max effort. Respect.',
+ 'exdone1':'Exercise done. Nice work.','exdone2':"That one's in the books.",'exdone3':'Done. On to the next.'})

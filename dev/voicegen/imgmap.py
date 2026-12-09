@@ -24,3 +24,6 @@ M={'bench':'Barbell Bench Press - Medium Grip','inclinebench':'Barbell Incline B
 
 from data_more import E_MORE
 M.update({r[0]:r[14] for r in E_MORE})
+
+from data_machines import E_MACH
+M.update({r[0]:r[14] for r in E_MACH if r[14]})

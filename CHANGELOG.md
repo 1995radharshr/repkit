@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 (9 Dec 2026)
+- 74 new machine, cable and Smith machine exercises (274 in total), 58 with photos, each with form steps, rep timing and spoken tips in both voices.
+- Library equipment filter: Machines, Cables, Smith machine, Free weights, Bodyweight. Equipment shown on every exercise; search matches words in any order.
+- Exercise photos now move: start and finish positions loop with a crossfade paced to each exercise's rep timing (tap to pause; still images when the phone asks for reduced motion).
+- Simpler muscle map in Profile: small front and back figures, one shape per muscle group, three soft colours.
+- No change to how data is stored.
+
 ## 1.3.0 (8 Dec 2026)
 - One personal best per exercise (heaviest set; most reps for bodyweight; longest hold), shown once the exercise has been done in a second workout. The record set is highlighted with a trophy instead of a "PB" label.
 - Complete an exercise: after the planned sets a prompt offers "+ Set" or "Complete"; completed exercises fold into a one-line summary with an Edit button. Today's finished workouts can be reopened and edited; earlier days can't.

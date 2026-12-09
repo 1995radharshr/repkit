@@ -169,6 +169,8 @@ E=[
 from data_more import E_MORE,PAT_MORE
 PAT.update(PAT_MORE)
 E+=[r[:14] for r in E_MORE]
+from data_machines import E_MACH
+E+=[r[:14] for r in E_MACH]
 ALT={'Step and lower':('Left leg. Step and lower.','Right leg. Step and lower.'),'Step back':('Left leg. Step back.','Right leg. Step back.'),'Reach':('Left arm, right leg. Reach.','Right arm, left leg. Reach.'),'Twist':('Twist left.','Twist right.')}
 ex=[]
 for r in E:

@@ -213,34 +213,31 @@ function vWarm(){const card=(k,kind)=>{const ids=WU.rt[k][kind];return `<button 
 /* ================= anatomy map: worked vs resting muscles ================= */
 function recoverInfo(){const rc=recovery(),now=Date.now(),out={};
   PARTS.forEach(p=>{const r=rc[p];if(!r.last){out[p]={st:'fresh',pct:100,h:0};return}const full=Math.min(120,36+8*r.sets),h=Math.max(0,full-(now-r.last)/36e5);out[p]={st:r.pct>=100?'ready':'rest',pct:r.pct,h,sets:r.sets,last:r.last}});return out}
-function mColor(i){if(i.st==='fresh')return 'var(--mfresh)';const p=i.pct;if(p>=100)return 'hsl(146 52% 44%)';const h=p<50?4+p/50*34:38+(p-50)/50*30;return `hsl(${h.toFixed(0)} 82% 56%)`}
-// paths for the viewer's left half of a 200 x 430 figure; mirrored for the right half
-const BODY={front:[
-  ['Shoulders','M66 72 C54 72 44 80 42 96 C50 98 60 96 70 90 Z'],
-  ['Chest','M98 74 C84 70 72 74 68 88 C66 104 74 116 98 116 Z'],
-  ['Biceps','M42 100 C38 112 38 130 42 144 C48 146 54 142 56 132 C58 118 58 106 56 98 C52 99 46 100 42 100 Z'],
-  ['Forearms','M41 148 C36 164 34 184 36 198 C40 200 44 200 47 198 C51 184 54 166 55 150 C50 152 45 151 41 148 Z'],
-  ['Core','M98 120 L78 120 C76 140 76 166 80 188 L98 192 Z'],
-  ['Quads','M98 206 C88 204 78 206 74 214 C70 242 72 272 80 296 L95 298 C99 270 100 236 98 206 Z'],
-  ['Calves','M80 320 C75 342 76 366 82 392 L91 392 C95 366 96 342 94 320 Z']],
- back:[
-  ['Shoulders','M66 72 C54 72 44 80 42 96 C50 98 60 96 70 90 Z'],
-  ['Back','M98 64 C86 66 74 72 70 90 C70 112 76 140 84 166 L98 172 Z'],
-  ['Triceps','M42 100 C38 112 38 130 42 144 C48 146 54 142 56 132 C58 118 58 106 56 98 C52 99 46 100 42 100 Z'],
-  ['Forearms','M41 148 C36 164 34 184 36 198 C40 200 44 200 47 198 C51 184 54 166 55 150 C50 152 45 151 41 148 Z'],
-  ['Back','M98 174 L84 170 C82 178 82 186 84 192 L98 194 Z'],
-  ['Glutes','M98 196 L80 194 C70 202 70 222 80 232 C88 236 96 232 98 226 Z'],
-  ['Hamstrings','M97 238 C88 238 80 236 76 236 C72 262 76 288 82 300 L95 300 C99 278 99 256 97 238 Z'],
-  ['Calves','M80 320 C70 340 72 364 82 386 L92 386 C99 364 100 340 94 320 Z']]};
-const BASE='<ellipse cx="100" cy="30" rx="17" ry="21"/><path d="M90 48 h20 v14 h-20z"/><circle cx="40" cy="206" r="7"/><circle cx="160" cy="206" r="7"/><path d="M78 190 L122 190 L124 208 L76 208 Z"/><circle cx="87" cy="309" r="8"/><circle cx="113" cy="309" r="8"/><ellipse cx="86" cy="402" rx="10" ry="6"/><ellipse cx="114" cy="402" rx="10" ry="6"/>';
-function figure(view,info,label){const g=BODY[view].map(([p,d])=>{const c=mColor(info[p]);return `<g class="mg" data-act="musc" data-k="${p}" style="--m:${c}"><title>${p}</title><path d="${d}"/><path d="${d}" transform="translate(200 0) scale(-1 1)"/></g>`}).join('');
-  return `<figure class="fig"><svg viewBox="20 0 160 416" role="img" aria-label="${label} view of the body, coloured by muscle recovery"><g class="mbase">${BASE}</g>${g}</svg><figcaption>${label}</figcaption></figure>`}
+function mColor(i){if(i.st==='fresh')return 'var(--mfresh)';const p=i.pct;if(p>=100)return 'hsl(150 45% 50%)';const h=p<50?8+p/50*28:36+(p-50)/50*24;return `hsl(${h.toFixed(0)} 72% 62%)`}
+// Simple figure, 200 x 440 viewBox: a soft silhouette with one plain shape per muscle group.
+// Paths are the viewer's LEFT half; each is mirrored for the right half.
+const SIL_L='M100 58 C94 58 90 60 88 64 C80 67 68 69 60 73 C52 77 48 88 47 100 C47 114 46 126 46 140 C44 152 41 164 39 178 C38 188 37 196 36 204 C33 210 32 218 35 224 C38 226 41 224 42 220 C44 214 46 208 47 202 C50 190 54 176 57 162 C59 152 61 142 62 132 C63 124 64 118 66 114 C68 126 70 140 71 154 C71 166 70 178 69 190 C68 204 67 218 67 232 C67 256 70 280 75 302 C76 312 74 322 73 334 C72 350 75 368 79 384 C80 392 79 398 76 404 C74 410 80 413 88 412 C93 411 95 407 94 400 C93 392 94 384 95 374 C97 356 98 338 96 320 C95 310 96 302 97 292 C98 270 99 248 99 228 L100 226 Z';
+const ARM_U='M54 112 C51 122 50 134 52 144 C55 148 60 147 62 141 C64 130 64 120 62 110 C59 108 56 109 54 112 Z',ARM_F='M50 150 C46 162 42 176 40 190 C40 196 44 198 47 196 C51 184 56 170 59 156 C57 150 53 148 50 150 Z',
+  DELT='M70 72 C60 72 52 80 50 94 C50 102 52 108 55 110 C58 100 62 92 70 86 C74 82 76 78 76 74 Z';
+const FRONT=[['Shoulders',DELT],['Chest','M98 74 C90 71 80 72 74 76 C70 82 66 92 64 100 C66 108 72 114 82 116 C90 117 96 114 98 110 Z'],['Biceps',ARM_U],['Forearms',ARM_F],
+  ['Core','M98 120 L84 120 C79 132 77 150 78 168 C79 182 84 194 92 202 L98 206 Z'],
+  ['Quads','M73 208 C67 228 67 256 71 280 C74 292 80 300 88 302 C94 300 97 292 97 280 C98 258 97 234 94 216 C88 210 80 207 73 208 Z'],
+  ['Calves','M78 320 C74 338 75 358 79 376 C81 384 84 390 86 392 L89 392 C93 372 96 350 94 330 C92 324 88 320 84 318 Z']];
+const BACK=[['Shoulders',DELT],['Back','M100 58 C92 60 80 66 72 74 C68 90 69 112 73 132 C78 152 86 168 99 176 Z'],['Triceps',ARM_U],['Forearms',ARM_F],
+  ['Glutes','M99 206 C92 204 82 204 75 210 C69 218 69 232 74 242 C80 250 92 250 99 244 Z'],
+  ['Hamstrings','M75 250 C70 266 70 284 75 298 C79 304 88 304 95 300 C98 286 98 268 97 252 C90 254 82 252 75 250 Z'],
+  ['Calves','M77 318 C71 332 72 350 77 364 C81 372 88 372 93 364 C97 350 96 332 90 320 C86 316 81 315 77 318 Z']];
+const mir=d=>`<path d="${d}" transform="translate(200 0) scale(-1 1)"/>`;
+function figure(view,info,label){const parts=view==='front'?FRONT:BACK;
+  const g=parts.map(([p,d])=>`<g class="mg" data-act="musc" data-k="${p}" style="--m:${mColor(info[p])}"><title>${p}</title><path d="${d}"/>${mir(d)}</g>`).join('');
+  return `<figure class="fig"><svg viewBox="22 6 156 414" role="img" aria-label="${label} view of the body, coloured by muscle recovery"><g class="msil"><ellipse cx="100" cy="32" rx="16" ry="20"/><path d="M92 48 C92 54 90 58 88 64 L112 64 C110 58 108 54 108 48 Z"/><path d="${SIL_L}"/>${mir(SIL_L)}</g>${g}</svg><figcaption>${label}</figcaption></figure>`}
 function vBodyMap(){const info=recoverInfo(),worked=PARTS.filter(p=>info[p].st!=='fresh').sort((a,b)=>info[a].pct-info[b].pct),sel=UI.musc;
-  const line=p=>{const i=info[p];return `<button class="mrow" data-act="musc" data-k="${p}"><i style="background:${mColor(i)}"></i><b class="sp">${p}</b><span class="mute">${i.st==='fresh'?'Fresh':i.st==='ready'?'Recovered':i.h<1?'Ready within the hour':`Resting · ready in ~${i.h<24?Math.round(i.h)+' h':Math.round(i.h/24*2)/2+' days'}`}</span></button>`};
+  const when=i=>i.st==='fresh'?'Not trained lately':i.st==='ready'?'Recovered':i.h<1?'Ready within the hour':`Ready in ~${i.h<24?Math.round(i.h)+' h':Math.round(i.h/24*2)/2+' days'}`;
+  const line=p=>{const i=info[p];return `<button class="mrow" data-act="musc" data-k="${p}"><i style="background:${mColor(i)}"></i><b class="sp">${p}</b><span class="mute">${when(i)}</span></button>`};
   return `<div class="card bodymap"><div class="figs">${figure('front',info,'Front')}${figure('back',info,'Back')}</div>
-   <div class="mleg"><span><i style="background:${mColor({st:'rest',pct:5})}"></i>Just worked</span><span><i style="background:${mColor({st:'rest',pct:70})}"></i>Recovering</span><span><i style="background:${mColor({st:'ready',pct:100})}"></i>Recovered</span><span><i style="background:var(--mfresh)"></i>Not trained lately</span></div>
-   ${sel?`<div class="msel">${line(sel)}<button class="ghost" data-act="trainpart" data-k="${sel}" style="min-height:38px">Exercises</button></div>`:''}
-   ${worked.length?`<div class="list mlist">${worked.filter(p=>p!==sel).map(line).join('')}</div>`:`<p class="mute" style="margin:8px 0 0">Log a workout and the muscles you trained light up here, then cool down to green as they recover.</p>`}</div>`}
+   <div class="mleg"><span><i style="background:${mColor({st:'rest',pct:5})}"></i>Resting</span><span><i style="background:${mColor({st:'rest',pct:70})}"></i>Recovering</span><span><i style="background:${mColor({st:'ready',pct:100})}"></i>Ready</span></div>
+   ${sel?`<div class="msel">${line(sel)}<button class="ghost sm" data-act="trainpart" data-k="${sel}">Exercises</button></div>`:''}
+   ${worked.length?`<div class="list mlist">${worked.filter(p=>p!==sel).map(line).join('')}</div>`:`<p class="mute" style="margin:8px 0 0;font-size:14px">Muscles you train show up here and change colour as they recover.</p>`}</div>`}
 
 /* ================= sound effects, made in code with Web Audio (no files) ================= */
 function sfx(kind){if(!S.cfg.sfx)return;try{ensureAC();const ac=AC,t0=ac.currentTime+0.01,out=ac.createGain();out.gain.value=0.5;out.connect(ac.destination);
@@ -386,7 +383,11 @@ function view(keep=true){const v=curTab(),y=window.scrollY;
   selBar();if(keep)window.scrollTo(0,y)}
 function planById(id){return PLANS.find(p=>p.id===id)||S.plans.find(p=>p.id===id)}
 const img=(id,i=0,cls='ph')=>IMGS[id]&&IMGS[id][i]?`<img class="${cls}" src="img/${IMGS[id][i]}" alt="" loading="lazy" decoding="async">`:'';
-const thumb=e=>IMGS[e.id]?`<div class="thumb img">${img(e.id,IMGS[e.id].length>1?1:0,'')}</div>`:`<div class="thumb">${abbr(e.part)}</div>`;
+/* moving pictures: loop between the start and finish photos, paced by the exercise's own rep timing */
+const cycle=e=>{const p=e.pat&&PAT[e.pat];return Math.min(5,Math.max(2.4,p?p.reduce((a,x)=>a+x[1],0)*0.8:3))};
+const anim=(e,big)=>{const f=IMGS[e.id];if(!f)return '';if(f.length<2)return `<img src="img/${f[0]}" alt="${big?esc(e.name)+' position':''}" loading="lazy" decoding="async">`;
+  return `<span class="mv2${big?' big':''}" style="--t:${cycle(e).toFixed(1)}s"${big?` role="img" aria-label="${esc(e.name)}: moving between the start and finish positions"`:''}><img src="img/${f[0]}" alt="" loading="lazy" decoding="async"><img class="b" src="img/${f[1]}" alt="" loading="lazy" decoding="async"></span>`};
+const thumb=e=>IMGS[e.id]?`<div class="thumb img">${anim(e)}</div>`:`<div class="thumb">${abbr(e.part)}</div>`;
 const chipP=p=>`<span class="badge">${esc(p)}</span>`;
 
 /* ---- home ---- */
@@ -473,11 +474,19 @@ function wCard(w){return `<div class="row"><b class="sp">${esc(wTitle(w))}</b><s
 function vLib(){const L=UI.lib;
   return `<div class="seg3">${[['ex','Exercises'],['plans','Plans'],['mine','My plans'],['wu','Warm-ups']].map(([k,l])=>`<button class="${L.sub===k?'on':''}" data-act="lsub" data-k="${k}">${l}</button>`).join('')}</div>
   ${L.sub==='plans'?vPlans(false):L.sub==='mine'?vPlans(true):L.sub==='wu'?vWarm():vLibEx()}`}
+/* equipment groups for the library filter */
+const EQ=[['all','All equipment'],['machine','Machines'],['cable','Cables'],['smith','Smith machine'],['free','Free weights'],['bw','Bodyweight']];
+function eqCat(e){const q=(e.equip||'').toLowerCase();
+  if(q.includes('smith'))return 'smith';if(/cable|pulley/.test(q))return 'cable';
+  if(/machine|leg press|ghd|pec deck|reverse hyper/.test(q))return 'machine';
+  if(/barbell|dumbbell|kettlebell|ez bar|plate|wrist roller|landmine|t-bar/.test(q))return 'free';return 'bw'}
+const EQL={machine:'Machine',cable:'Cable',smith:'Smith',free:'Free weight',bw:'Bodyweight'};
 function vLibEx(){const L=UI.lib,sp=SPLITS.find(s=>s.id===L.split);
   return `<input id="libq" type="search" placeholder="Search ${allEx().length} exercises, muscles or equipment" value="${esc(L.q)}" autocomplete="off" style="margin-bottom:10px">
   <div class="seg"><button class="${L.mode==='muscle'?'on':''}" data-act="lmode" data-k="muscle">By muscle</button><button class="${L.mode==='split'?'on':''}" data-act="lmode" data-k="split">By split</button></div>
   ${L.mode==='muscle'?`<div class="chips">${['All',...PARTS].map(p=>`<button class="${L.part===p?'on':''}" data-act="lpart" data-k="${p}">${p}</button>`).join('')}</div>`
    :`<div class="chips">${SPLITS.map(s=>`<button class="${L.split===s.id?'on':''}" data-act="lsplit" data-k="${s.id}">${esc(s.name)}</button>`).join('')}</div>${sp?`<div class="card" style="margin-top:6px"><div class="row" style="flex-wrap:nowrap"><div class="sp"><h3 style="font-size:22px">${esc(sp.name)}</h3><p class="mute" style="margin:4px 0 0">${esc(sp.about)}</p></div><button class="pri" data-act="addsplit" data-k="${sp.id}">Add ${QUICK[sp.id].items.length} to today</button></div></div>`:''}`}
+  <div class="chips">${EQ.map(([k,l])=>`<button class="${(L.eq||'all')===k?'on':''}" data-act="leq" data-k="${k}">${l}<span class="cn">${k==='all'?allEx().length:allEx().filter(e=>eqCat(e)===k).length}</span></button>`).join('')}</div>
   <div class="chips">${[['all','All types'],['reps','Weighted'],['bw','Bodyweight'],['hold','Isometric']].map(([k,l])=>`<button class="${L.kind===k?'on':''}" data-act="lkind" data-k="${k}">${l}</button>`).join('')}</div>
   ${L.mode==='muscle'&&L.part!=='All'?partCard(L.part):''}
   <div id="libres">${libRes()}</div>
@@ -485,15 +494,15 @@ function vLibEx(){const L=UI.lib,sp=SPLITS.find(s=>s.id===L.split);
   <div class="fields"><input id="nname" placeholder="Exercise name"><select id="nkind"><option value="reps">Weighted</option><option value="bw">Bodyweight</option><option value="hold">Isometric</option></select><select id="npart">${PARTS.map(p=>`<option>${p}</option>`).join('')}</select><select id="npat">${[['squat','Squat: down, drive up'],['bench','Press: lower, press'],['ohp','Overhead: press, lower'],['pull','Pull: pull, lower'],['row','Row: row, lower'],['curl','Curl: curl, lower'],['raise','Raise: raise, lower'],['hinge','Hinge: hinge, stand'],['pushd','Push down: push, return']].map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
   <button class="pri" style="width:100%" data-act="newex">Add exercise</button></details>`}
 function libRes(){const L=UI.lib,sp=SPLITS.find(s=>s.id===L.split),parts=L.mode==='split'&&sp?sp.parts:L.part==='All'?PARTS:[L.part],q=L.q.trim().toLowerCase(),hide=todaySets().ids;
-  const base=allEx().filter(e=>parts.includes(e.part)&&(L.kind==='all'||e.kind===L.kind)&&(!q||(e.name+' '+e.pri+' '+e.sec+' '+e.part+' '+e.equip).toLowerCase().includes(q)));
+  const base=allEx().filter(e=>parts.includes(e.part)&&(L.kind==='all'||e.kind===L.kind)&&(!L.eq||L.eq==='all'||eqCat(e)===L.eq)&&(!q||q.split(/\s+/).every(w=>(e.name+' '+e.pri+' '+e.sec+' '+e.part+' '+e.equip+' '+EQL[eqCat(e)]).toLowerCase().includes(w))));
   const list=base.filter(e=>!hide.has(e.id)),hid=base.length-list.length;
   return (hid?`<p class="mute" style="margin:8px 0 0">${hid} exercise${hid>1?'s':''} already in today's training ${hid>1?'are':'is'} hidden.</p>`:'')+
    (parts.map(p=>[p,list.filter(e=>e.part===p)]).filter(g=>g[1].length).map(([p,xs])=>`<div class="grp">${esc(p)} · ${xs.length}</div><div class="list">${xs.map(e=>libRow(e)).join('')}</div>`).join('')||'<div class="empty">No exercises match.</div>')}
 const tickMark=on=>`<span class="tg${on?' on':''}" aria-hidden="true">${on?'✓':'+'}</span>`;
-const libRow=e=>{const on=UI.sel.includes(e.id);return `<div data-act="info" data-id="${esc(e.id)}" class="${on?'picked':''}">${thumb(e)}<div class="sp"><b>${esc(e.name)}</b><div class="mute">${esc(e.pri||'Custom')} · ${KIND[e.kind]}${e.sides?' ·'+sideTxt(e):''}</div></div>${PB[e.id]?'<span class="badge b-pb">PB</span>':''}<button class="tgb" data-act="lsel" data-id="${esc(e.id)}" aria-pressed="${on}" aria-label="Select ${esc(e.name)}">${tickMark(on)}</button></div>`};
+const libRow=e=>{const on=UI.sel.includes(e.id);return `<div data-act="info" data-id="${esc(e.id)}" class="${on?'picked':''}">${thumb(e)}<div class="sp"><b>${esc(e.name)}</b><div class="mute">${esc(e.pri||'Custom')} · <span class="eqt eq-${eqCat(e)}">${EQL[eqCat(e)]}</span>${e.sides?' ·'+sideTxt(e):''}</div></div>${pbShown(e.id)?`<span class="badge b-pb" title="Personal best">${TROPHY}</span>`:''}<button class="tgb" data-act="lsel" data-id="${esc(e.id)}" aria-pressed="${on}" aria-label="Select ${esc(e.name)}">${tickMark(on)}</button></div>`};
 function selBar(){const b=$('#selbar'),n=UI.sel.length,show=n&&curTab()==='library';b.classList.toggle('on',!!show);document.body.classList.toggle('selecting',!!show);if(!show)return;
   b.innerHTML=`<div class="in"><div class="row" style="flex-wrap:nowrap"><div class="sp"><b>${n} selected</b><div class="mute" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(UI.sel.map(id=>exBy(id).name).join(', '))}</div></div><button class="link" data-act="selclear">Clear</button></div><div class="grid2" style="margin-top:8px"><button class="ghost" data-act="selsched">Schedule</button><button class="pri" data-act="seladd">Add ${n} to today</button></div></div>`}
-const exRow=(e,act='info')=>`<div data-act="${act}" data-id="${esc(e.id)}">${thumb(e)}<div class="sp"><b>${esc(e.name)}</b><div class="mute">${esc(e.pri||'Custom')} · ${KIND[e.kind]}${e.sides?' ·'+sideTxt(e):''}</div></div>${PB[e.id]?'<span class="badge b-pb">PB</span>':''}</div>`;
+const exRow=(e,act='info')=>`<div data-act="${act}" data-id="${esc(e.id)}">${thumb(e)}<div class="sp"><b>${esc(e.name)}</b><div class="mute">${esc(e.pri||'Custom')} · <span class="eqt eq-${eqCat(e)}">${EQL[eqCat(e)]}</span>${e.sides?' ·'+sideTxt(e):''}</div></div>${pbShown(e.id)?`<span class="badge b-pb" title="Personal best">${TROPHY}</span>`:''}</div>`;
 function partCard(p){const xs=LIB.filter(e=>e.part===p),rs=[...new Set(xs.map(restFor))].sort((a,b)=>a-b),inS=SPLITS.filter(s=>s.parts.includes(p)&&s.id!=='full').map(s=>s.name);
   return `<div class="card" style="margin-top:6px"><p style="margin:0">${BIG.includes(p)?'Large muscle group: compound lifts tire the whole body, so rest longer.':'Smaller muscle group: recovers quickly between sets, so keep rest shorter.'}</p>
   <p class="mute" style="margin:6px 0 0">Rest for ${goalName().toLowerCase()}: ${rs.map(fmtR).join(' – ')} · 48–72 h before training it hard again · Trained in: ${esc(inS.join(', '))}</p></div>`}
@@ -578,7 +587,7 @@ function renderSheet(top){const o=SH[SH.length-1],sb=$('#sbody'),y=sb.scrollTop;
 function sEx(e){const p=PB[e.id],ph=e.kind==='hold'?null:phasesOf(e),ci=ph?countAt(ph):-1,hist=[],inToday=todaySets().ids.has(e.id),ims=IMGS[e.id]||[];
   for(const w of allW()){for(const it of w.items)if(it.ex===e.id&&it.sets.length)hist.push([w.start,it.sets]);if(hist.length>=5)break}
 
-  return `${ims.length?`<div class="photos${ims.length===1?' one':''}">${ims.map((f,i)=>`<figure><img src="img/${f}" alt="${esc(e.name)} ${ims.length>1?(i?'finish':'start'):''} position"><figcaption>${ims.length>1?(i?'Finish':'Start'):(e.kind==='hold'?'Hold this position':'Position')}</figcaption></figure>`).join('')}</div>`:''}
+  return `${ims.length?`<figure class="hero-anim" data-act="animpause">${anim(e,true)}<figcaption>${ims.length>1?'<span>Start</span><span class="ar">⇄</span><span>Finish</span><span class="sp"></span><span class="mute">Tap to pause</span>':(e.kind==='hold'?'Hold this position':'Position')}</figcaption></figure>`:''}
   <div class="row" style="margin-top:${ims.length?12:0}px"><span class="badge k-${e.kind}">${KIND[e.kind]}</span><span class="badge">${esc(e.part)}</span><span class="badge">${LVL[e.lvl||1]}</span>${e.sides?`<span class="badge">${sideTxt(e).trim()}</span>`:''}</div>
   <button class="pri" style="width:100%;margin-top:14px" data-act="pickex" data-id="${esc(e.id)}" ${inToday?'disabled':''}>${inToday?'Already in today':'Add to today'}</button>
   ${e.cues.length?`<h3 class="sec">How to do it</h3><ol class="cues">${e.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}
@@ -693,7 +702,7 @@ function openC(i){const it=S.active.items[i],ex=exBy(it.ex),n=it.sets.length,row
   Object.assign(C,{i,ex,run:false,count:0,side:1,s1:0,el:0,lead:0,brace:0,sw:0,pi:0,pt:0,hit:false,done:false,tip:null,pend:null,said:{}});
   $('#cname').textContent=`${ex.name} · set ${it.sets.length+1} of ${Math.max(it.target||3,it.sets.length+1)}`;
   const tg=hold?prev.s:prev.r;
-  $('#cfields').innerHTML=`${(IMGS[ex.id]||[]).length?`<div class="photos sm">${IMGS[ex.id].map((f,k)=>`<figure><img src="img/${f}" alt="" loading="lazy"><figcaption>${IMGS[ex.id].length>1?(k?'Finish':'Start'):'Position'}</figcaption></figure>`).join('')}</div>`:''}<div class="fields"><div><label for="ct">${hold?'Target hold (sec)':'Target reps'}${ex.sides==='each'?' per side':''}</label><input id="ct" type="number" inputmode="numeric" value="${tg}"></div>
+  $('#cfields').innerHTML=`${(IMGS[ex.id]||[]).length?`<figure class="hero-anim sm">${anim(ex,true)}</figure>`:''}<div class="fields"><div><label for="ct">${hold?'Target hold (sec)':'Target reps'}${ex.sides==='each'?' per side':''}</label><input id="ct" type="number" inputmode="numeric" value="${tg}"></div>
     ${hold?'':`<div><label for="cm">Counting</label><select id="cm"><option value="pace">Paced by voice</option><option value="tap">I tap each rep</option></select></div>`}
     ${isBW(ex)?`<div><label>Extra weight</label><button class="ghost" id="cxwb" data-act="cxw" style="width:100%" ${prev.w?'hidden':''}>+ Add weight</button><div id="cwbox" ${prev.w?'':'hidden'}><input id="cw" type="number" inputmode="decimal" value="${prev.w?r1(show(kg(prev.w,prev.u))):''}" placeholder="0" aria-label="Extra weight in ${S.unit}"></div></div>`
       :`<div><label for="cw">Weight (${S.unit})</label><input id="cw" type="number" inputmode="decimal" value="${prev.w?r1(show(kg(prev.w,prev.u))):''}" placeholder="0"></div>`}
@@ -844,7 +853,7 @@ const act={
   tinc(d){const it=S.active.items[+d.i];it.target=Math.max(it.target||3,it.sets.length)+1;save();view()},
   tdec(d){const it=S.active.items[+d.i];it.target=Math.max(1,it.sets.length,(it.target||3)-1);save();view()},
   lsub(d){UI.lib.sub=d.k;view(false);window.scrollTo(0,0)},
-  lmode(d){UI.lib.mode=d.k;if(d.k==='split'&&!UI.lib.split)UI.lib.split='push';view()},lpart(d){UI.lib.part=d.k;view()},lsplit(d){UI.lib.split=d.k;view()},lkind(d){UI.lib.kind=d.k;view()},
+  lmode(d){UI.lib.mode=d.k;if(d.k==='split'&&!UI.lib.split)UI.lib.split='push';view()},lpart(d){UI.lib.part=d.k;view()},lsplit(d){UI.lib.split=d.k;view()},lkind(d){UI.lib.kind=d.k;view()},leq(d){UI.lib.eq=d.k;view()},animpause(d,el){el.classList.toggle('paused')},
   newex(){const n=$('#nname').value.trim();if(!n){$('#nname').focus();return}const k=$('#nkind').value;
     S.custom.push({id:'c'+nid(),name:n.slice(0,60),kind:k,part:$('#npart').value,pat:k==='hold'?null:$('#npat').value,custom:true,rc:k==='hold'?'hold':'mid'});save();toast('Exercise added');view()},
   newsched(d){openSheet({t:'sched',isNew:true,d:{id:'w'+nid(),date:d.k||addDays(todayKey(),1),name:'',items:[],rep:0}})},
@@ -954,7 +963,7 @@ const act={
   'rest-15'(){R.end-=15000;tickR()},'rest+15'(){R.end+=15000;R.len+=15;tickR()},restskip(){R.end=Date.now();tickR()}
 };
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SH.length&&!$('#counter').classList.contains('open')&&!$('#wplay').classList.contains('open')){e.preventDefault();closeSheet()}});
-document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;if(el.closest('button')&&el.closest('button')!==el&&el.closest('button').dataset.act)return;const f=act[el.dataset.act];if(f){e.preventDefault();f(el.dataset)}});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;if(el.closest('button')&&el.closest('button')!==el&&el.closest('button').dataset.act)return;const f=act[el.dataset.act];if(f){e.preventDefault();f(el.dataset,el)}});
 document.addEventListener('input',e=>{const t=e.target,id=t.id;
   if(/^[wr]\d+$/.test(id))UI.drafts[id]=t.value;
   {const m=id.match(/^s([wr])(\d+)_(\d+)$/);if(m&&S.active){const it=S.active.items[+m[2]],j=+m[3]-it.sets.length;if(it&&j>=0){it.rows=it.rows||[];while(it.rows.length<=j)it.rows.push({});const f=m[1]==='w'?'w':(exBy(it.ex).kind==='hold'?'s':'r');it.rows[j][f]=t.value;try{localStorage.setItem('repkit',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,1500)}}}

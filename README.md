@@ -2,10 +2,10 @@
 
 Voice-guided workout tracker that runs in any browser, on phone or desktop.
 
-**Version 1.3.0** (8 Dec 2026)
+**Version 1.4.0** (9 Dec 2026)
 
 ## Features
-- **Library**: 200 exercises across 11 muscle groups, with start/finish photos, form steps, rep timing and rest guidance. Browse by muscle or by split (Push, Pull, Legs, Upper, Lower, Arms, Core, Full body). Select several at once and add them to today or schedule them. Scheduled workouts can be saved as plans.
+- **Library**: 274 exercises across 11 muscle groups, including 46 machine, 67 cable and 14 Smith machine exercises, with moving start-to-finish photos, form steps, rep timing and rest guidance. Browse by muscle or by split (Push, Pull, Legs, Upper, Lower, Arms, Core, Full body). Select several at once and add them to today or schedule them. Scheduled workouts can be saved as plans.
 - **Plans**: 6 ready-made plans (Full body starter, Push Pull Legs, Upper/Lower, Body-part split, Home bodyweight, Isometric strength) plus your own plans.
 - **Logging**: set table with a Previous column, weight and reps per set, check to complete, automatic rest timer. Set types: warm-up, drop set, failure.
 - **Voice guidance**: recorded natural voice (male or female) counts you in, calls each part of the rep, counts reps, times isometric holds and gives form tips.
