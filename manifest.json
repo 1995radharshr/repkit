@@ -3,8 +3,8 @@
  "short_name": "RepKit",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#2f5bff",
+ "background_color": "#0E0F11",
+ "theme_color": "#0E0F11",
  "icons": [
   {
    "src": "icon-192.png",

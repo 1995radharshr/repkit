@@ -2,11 +2,21 @@
 
 Voice-guided workout tracker that runs in any browser, on phone or desktop.
 
-**Version 1.4.0** (9 Dec 2026)
+**Version 2.0.0** (22 Dec 2026)
+
+## What's new in 2.0
+A new design built from research into the best-rated workout trackers, famous app designs and how to make training rewarding without guilt.
+- **New flow, "plan then drill in"**: Today opens on your plan day with a photo, time, sets, a muscle map showing what has recovered, and the exercises in their superset pairs, with one Start button. During a workout you see every exercise and its progress, tap one (or Continue) to open its set table, and come back when it is done.
+- **One tap per set**: each set row shows last time, the next set is already filled in, and a tick logs it. Rest starts by itself and speaks when it ends. Supersets move you straight to the partner exercise.
+- **New look**: graphite with blue for the next step and finished sets, gold only for records, the phone's own font, full-width exercise photos.
+- **Rewards that never nag**: a level for each lift that rises when you beat your own record, a short record moment, milestones (some hidden), a weekly ring that fills on any days you choose and never resets, and a monthly recap.
+- **New tools**: next-weight suggestions, swap an exercise mid-workout, notes on exercises and workouts, weekly volume and sets-per-muscle charts, backup and restore, spreadsheet export, add to home screen and works offline.
+- **6 Day plan**: a 30-minute, six-day plan with supersets, warm-ups and cool-down stretches; schedule the whole block at once.
+- Saved workouts, plans and settings from earlier versions load exactly as before.
 
 ## Features
-- **Library**: 274 exercises across 11 muscle groups, including 46 machine, 67 cable and 14 Smith machine exercises, with moving start-to-finish photos, form steps, rep timing and rest guidance. Browse by muscle or by split (Push, Pull, Legs, Upper, Lower, Arms, Core, Full body). Select several at once and add them to today or schedule them. Scheduled workouts can be saved as plans.
-- **Plans**: 6 ready-made plans (Full body starter, Push Pull Legs, Upper/Lower, Body-part split, Home bodyweight, Isometric strength) plus your own plans.
+- **Library**: 277 exercises across 11 muscle groups, including 46 machine, 67 cable and 14 Smith machine exercises, with moving start-to-finish photos, form steps, rep timing and rest guidance. Browse by muscle or by split (Push, Pull, Legs, Upper, Lower, Arms, Core, Full body). Select several at once and add them to today or schedule them. Scheduled workouts can be saved as plans.
+- **Plans**: 7 ready-made plans (6 Day, Full body starter, Push Pull Legs, Upper/Lower, Body-part split, Home bodyweight, Isometric strength) plus your own plans.
 - **Logging**: set table with a Previous column, weight and reps per set, check to complete, automatic rest timer. Set types: warm-up, drop set, failure.
 - **Voice guidance**: recorded natural voice (male or female) counts you in, calls each part of the rep, counts reps, times isometric holds and gives form tips.
 - **Personal bests**: heaviest weight, estimated 1-rep max, most reps, best set volume and longest hold, recorded automatically, with a progress chart per exercise.

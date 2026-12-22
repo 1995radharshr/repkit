@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0 (22 Dec 2026)
+- New design and flow, built from research into UI and UX principles, award-winning apps, the top workout trackers and gamification studies.
+- Today is a workout page: photo, time and set count, a muscle map from the app's body drawing showing which muscles have recovered, exercises grouped in superset pairs, one Start button. The week is a ring that fills on any days you train; a missed week never resets anything.
+- Workouts have two levels: a session page with every exercise and its progress plus a Continue button, and an exercise page with a set table (last time beside each set, next set filled in, one tap to log). Supersets go straight to the partner; a finished exercise returns you to the session page.
+- Graphite look: one blue for the next step and finished sets, gold only for records, the phone's own font in five sizes, sentence case, no decoration.
+- Game features: lift levels from your own records, a record moment on screen with the voice, milestones (some hidden) in the summary and on Progress, a monthly recap. No points, leaderboards or daily streak guilt.
+- New tools: next-weight hint, swap exercise mid-workout (logged sets stay), exercise and workout notes, weekly volume and sets-per-muscle charts, backup download and merge-only restore, spreadsheet export, add to home screen and offline use (sw.js).
+- 6 Day plan with supersets, warm-ups and cool-downs, and "Schedule all 6 days"; 3 new exercises (277 in total).
+- Voice: 9 new lines for the 6 Day plan are read by the phone's own voice until they are recorded.
+- No change to how data is stored: workouts, plans, schedules, body data and settings from 1.4.0 load exactly as before (checked with an old-versus-new test).
+
 ## 1.4.0 (9 Dec 2026)
 - 74 new machine, cable and Smith machine exercises (274 in total), 58 with photos, each with form steps, rep timing and spoken tips in both voices.
 - Library equipment filter: Machines, Cables, Smith machine, Free weights, Bodyweight. Equipment shown on every exercise; search matches words in any order.
