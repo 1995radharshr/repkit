@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 (22 Dec 2026)
+- The week ring no longer shows a stray dot when no days are done yet.
+- Today shows the "Cardio" heading once instead of twice.
+- No change to how data is stored.
+
 ## 2.0.0 (22 Dec 2026)
 - New design and flow, built from research into UI and UX principles, award-winning apps, the top workout trackers and gamification studies.
 - Today is a workout page: photo, time and set count, a muscle map from the app's body drawing showing which muscles have recovered, exercises grouped in superset pairs, one Start button. The week is a ring that fills on any days you train; a missed week never resets anything.

@@ -2,7 +2,7 @@
 
 Voice-guided workout tracker that runs in any browser, on phone or desktop.
 
-**Version 2.0.0** (22 Dec 2026)
+**Version 2.0.1** (22 Dec 2026)
 
 ## What's new in 2.0
 A new design built from research into the best-rated workout trackers, famous app designs and how to make training rewarding without guilt.

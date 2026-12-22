@@ -7,6 +7,6 @@ shutil.copy('app.prev.js','app.js')
 subprocess.run([sys.executable,'edit_app5.py'],check=True)
 subprocess.run([sys.executable,'src5.py'],check=True)
 h=open('src.html').read().replace('/*DATA*/',open('data.json').read()).replace('/*IMGS*/',open('imgs.json').read()).replace('/*APP*/',open('app.js').read())
-head='<meta name="description" content="RepKit: voice-guided workout tracker with plans, personal bests, levels and milestones.">\n<script src="firebase-config.js?v=2.0.0"></script>\n'
+head='<meta name="description" content="RepKit: voice-guided workout tracker with plans, personal bests, levels and milestones.">\n<script src="firebase-config.js?v=2.0.1"></script>\n'
 h=h.replace('<title>RepKit</title>','<title>RepKit</title>\n'+head,1)
 open('../../index.html','w').write(h);print('built index.html',len(h)//1024,'KB')

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RepKit</title>
 <meta name="description" content="RepKit: voice-guided workout tracker with plans, personal bests, levels and milestones.">
-<script src="firebase-config.js?v=2.0.0"></script>
+<script src="firebase-config.js?v=2.0.1"></script>
 
 <meta name="theme-color" content="#0E0F11">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1273,7 +1273,7 @@ function vPlanList(items){return groupItems(items).map(gr=>`${gr.L?`<div class="
 function weekStrip(){const tk=todayKey(),ws=weekStart(tk),days=trainedDays(),g=weekGoal(),n=[...days].filter(k=>k>=ws&&k<=addDays(ws,6)).length,f=Math.min(1,n/g),C=2*Math.PI*40;
   const cells=Array.from({length:7},(_,i)=>{const k=addDays(ws,i),on=days.has(k);return `<button class="wk${on?' on':''}${k===tk?' tod':''}" data-act="wkday" data-k="${k}" aria-label="${esc(dayName(k))}${on?', trained':''}">${esc(keyDate(k).toLocaleDateString(undefined,{weekday:'narrow'}))}</button>`}).join('');
   const left=Math.max(0,g-n);
-  return `<section class="ov-ring"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" class="rb"/><circle cx="48" cy="48" r="40" class="rf" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 48 48)"/></svg><div class="rnum num">${n}<small>of ${g}</small></div>
+  return `<section class="ov-ring"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" class="rb"/>${n?`<circle cx="48" cy="48" r="40" class="rf" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 48 48)"/>`:''}</svg><div class="rnum num">${n}<small>of ${g}</small></div>
    <div class="sp"><div class="t17 w6">${n>=g?'Week done':'This week'}</div><div class="t15 m">${n>=g?'Ring filled. Anything more is a bonus.':`Any ${left} more day${left>1?'s':''} fills the ring. A missed week never resets anything.`}</div><div class="wkrow">${cells}</div></div></section>`}
 /* one light nudge after a full week without training (only for people who have trained before) */
 function quietWeek(){if(!S.workouts.length||S.active)return '';const last=Math.max(...S.workouts.map(w=>w.start));if(Date.now()-last<7*864e5)return '';
@@ -1298,7 +1298,7 @@ function vHome(){const tk=todayKey(),A=S.active,doneToday=S.workouts.filter(w=>d
   const up=schedUpcoming();
   return top+`<div class="ov-pad">${quietWeek()}${weekStrip()}
    ${up.length?`<div class="ov-gl"><span>Coming up</span></div><div class="ov-card">${up.slice(0,3).map(x=>`<button class="ov-row" data-act="editsched" data-id="${x.id}"><span class="t15 m ov-when">${esc(shortDay(x.date))}</span><span class="sp"><b>${esc(x.name)}</b></span><span class="t13 m">${x.items.length} ex</span></button>`).join('')}</div>`:''}
-   <div class="ov-gl"><span>Cardio</span></div>${vCardio()}</div>`}
+   ${vCardio()}</div>`}
 
 function vBlocks(A){const order=[];A.items.forEach((it,i)=>{const k=it.g?it.g[0]:'·';let g=order.find(x=>x.k===k);if(!g)order.push(g={k,ix:[]});g.ix.push(i)});
   return order.map(g=>{const its=g.ix.map(i=>A.items[i]),dn=its.filter(i=>i.done).length,sets=its.reduce((a,i)=>a+i.sets.length,0),tg=its.reduce((a,i)=>a+Math.max(i.target||3,i.sets.length),0),closed=UI.stk[g.k],
