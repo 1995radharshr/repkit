@@ -309,3 +309,14 @@ ol.steps2 li::before{background:var(--surf3);color:var(--ink)}
 .restbar .in{background:var(--surf2);color:var(--ink);border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
 .restbar button{border:0;background:var(--surf);border-radius:10px;font-weight:600;opacity:1}
 .restbar .rfill{background:rgba(91,149,255,.16)}
+
+/* 2.0.2 alignment pass */
+/* rest bar: label gets its own line, timer and the three buttons share the row under it */
+.restbar .row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:8px;row-gap:0;align-items:center}
+.restbar .row>.sp{display:contents}
+.restbar #rlab{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.restbar .num{grid-column:1}
+.restbar button{min-width:52px}
+/* set options sheet: the short note stays on one line at the right, the name never wraps */
+.mbox button{white-space:nowrap}
+.mbox .mute{text-align:right;overflow:hidden;text-overflow:ellipsis}

@@ -67,7 +67,7 @@ function vExercise(A,i){const it=A.items[i],ex=exBy(it.ex),prev=prevSets(it.ex),
    <div class="t15 m">${esc(ex.part)} · ${it.g?(nxt?`then ${esc(exBy(nxt.ex).name)}, no rest`:`${it.rest!=null?it.rest:restFor(ex)} s rest after`):`${esc(fmtR(restFor(ex)))} rest`}${sideTxt(ex)?' ·'+esc(sideTxt(ex)):''}</div>
    ${best?`<div class="xe-best">${TROPHY}<span>Your best ${esc(setText(best.s,ex))}</span></div>`:''}
    ${it.note?`<p class="tr-note">${esc(it.note)}</p>`:''}
-   <div class="xt"><div class="xt-h"><span>Set</span><span>Last time</span><span>${showW?S.unit:''}</span><span>${unit==='reps/side'?'Reps':unit==='sec'?'Sec':'Reps'}</span><span></span></div>${rows.join('')}</div>
+   <div class="xt"><div class="xt-h"><span>Set</span><span>Last time</span><span>${S.unit}</span><span>${unit==='reps/side'?'Reps':unit==='sec'?'Sec':'Reps'}</span><span></span></div>${rows.join('')}</div>
    ${UI.xnote===i||it.unote?`<input id="xnote${i}" class="xnote" placeholder="Note for this exercise" value="${esc(it.unote||'')}" aria-label="Note for ${esc(ex.name)}">`:''}
    <div class="xe-links"><button class="lk" data-act="addset" data-i="${i}">+ Add set</button><button class="lk" data-act="count" data-i="${i}">Guided set</button>${bw&&!xw?`<button class="lk" data-act="xw" data-i="${i}">+ Weight</button>`:`<button class="lk" data-act="xnote" data-i="${i}">Note</button>`}</div></div>`}
 // an exercise stays open while it has sets left; when it is full you land back on the session page

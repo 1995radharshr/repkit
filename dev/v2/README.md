@@ -11,3 +11,9 @@
 
 Build: `cd dev/v2 && python3 build_v2.py`.
 The files in `dev/` above this folder are the 1.x sources, kept for history.
+
+## 2.1.0 additions
+- `align_202.py`: alignment and wording fixes applied to the built app.js/src.html.
+- `plan_ppl.py`: swaps in the 6 Day PPL plan, plan starting weights/steps, and the auto progression rules from `prog21.js`. `ppl_extra.json` adds the hanging knee raise.
+- Build: `python3 build_v2.py` (add `--no-ppl` to build without the 2.1 plan and progression).
+- Tests: `test_ppl.js` (plan, history kept, prefill, step hint) and `test_prog.js` (every progression rule and the Settings switch), run like the others: `node test_ppl.js ../../index.html`.

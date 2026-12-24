@@ -2,7 +2,13 @@
 
 Voice-guided workout tracker that runs in any browser, on phone or desktop.
 
-**Version 2.0.1** (22 Dec 2026)
+**Version 2.1.0** (24 Dec 2026)
+
+## What's new in 2.1
+- **6 Day PPL plan** replaces the old 6 Day plan: push, pull and legs, each twice a week (Mon/Thu push, Tue/Fri pull, Wed/Sat legs, Sunday rest), with starting weights filled in. Stop each set 1–2 reps short of failure and finish with a 10–15 minute incline walk logged under Cardio. Workouts logged on the old plan stay in your history.
+- **Auto progression** (on by default, switch in Settings): each exercise's next weight and reps come from your last session. Top of the rep range on every set moves you one step heavier and back to the bottom of the range; inside the range adds a rep; below the range holds the weight; below it two sessions running steps one down. Bodyweight moves add reps, holds add 5 seconds. Today shows each target ("Next 50 kg × 10") and you can always type your own numbers.
+- **Hanging knee raise** added to the library (278 exercises).
+- **Alignment fixes** for small iPhones: rest bar label on its own line and the next set kept above it, a kg heading on bodyweight tables, one-line rows in the set options sheet, and proper notch and home bar spacing when added to the home screen.
 
 ## What's new in 2.0
 A new design built from research into the best-rated workout trackers, famous app designs and how to make training rewarding without guilt.
@@ -15,8 +21,8 @@ A new design built from research into the best-rated workout trackers, famous ap
 - Saved workouts, plans and settings from earlier versions load exactly as before.
 
 ## Features
-- **Library**: 277 exercises across 11 muscle groups, including 46 machine, 67 cable and 14 Smith machine exercises, with moving start-to-finish photos, form steps, rep timing and rest guidance. Browse by muscle or by split (Push, Pull, Legs, Upper, Lower, Arms, Core, Full body). Select several at once and add them to today or schedule them. Scheduled workouts can be saved as plans.
-- **Plans**: 7 ready-made plans (6 Day, Full body starter, Push Pull Legs, Upper/Lower, Body-part split, Home bodyweight, Isometric strength) plus your own plans.
+- **Library**: 278 exercises across 11 muscle groups, including 46 machine, 67 cable and 14 Smith machine exercises, with moving start-to-finish photos, form steps, rep timing and rest guidance. Browse by muscle or by split (Push, Pull, Legs, Upper, Lower, Arms, Core, Full body). Select several at once and add them to today or schedule them. Scheduled workouts can be saved as plans.
+- **Plans**: 7 ready-made plans (6 Day PPL, Full body starter, Push Pull Legs, Upper/Lower, Body-part split, Home bodyweight, Isometric strength) plus your own plans.
 - **Logging**: set table with a Previous column, weight and reps per set, check to complete, automatic rest timer. Set types: warm-up, drop set, failure.
 - **Voice guidance**: recorded natural voice (male or female) counts you in, calls each part of the rep, counts reps, times isometric holds and gives form tips.
 - **Personal bests**: heaviest weight, estimated 1-rep max, most reps, best set volume and longest hold, recorded automatically, with a progress chart per exercise.

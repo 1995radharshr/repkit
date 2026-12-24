@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0 (24 Dec 2026)
+- The 6 Day plan is now "6 Day PPL": Push, Pull, Legs, Push, Pull, Legs (Sunday rest), 21–22 sets a day, starting weights filled in, rep ranges per exercise. The plan keeps its id, so your next day and schedules carry over; old 6 Day workouts stay in history.
+- Auto progression: targets come from your last session (needs two logged sets). Top of the range on every set: one step heavier, reps back to the bottom. Inside the range: one more rep. Below the range: same weight. Below it two sessions running: one step lighter. Bodyweight +1 rep, holds +5 s. Machine step sizes come from the plan (4.5 kg stacks, 5 kg machines, 2 kg kettlebells, else 2.5 kg). Settings > Auto progression turns it off; Today lists each exercise's next target.
+- New exercise: Hanging knee raise (photos from Free Exercise DB), 278 in total. Two new voice tip lines, read by the phone's voice until recorded.
+- Alignment fixes from an iPhone check at 375–430 pt wide: rest bar label on its own line, page scrolls so the next set stays above the rest bar, kg heading on bodyweight set tables, one-line set options rows, viewport-fit=cover so notch and home bar spacing works when installed.
+- Wording: no "PB" left in the set options sheet or Sound effects setting.
+- Saved data format unchanged; one new optional setting (cfg.prog, missing means on).
+
 ## 2.0.1 (22 Dec 2026)
 - The week ring no longer shows a stray dot when no days are done yet.
 - Today shows the "Cardio" heading once instead of twice.
