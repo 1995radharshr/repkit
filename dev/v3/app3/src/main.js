@@ -46,7 +46,7 @@ const DO={
  slipMove(){const m=missed();if(m)reschedBlock(m.first.block,todayKey());save();plan()},slipSkip(){const tk=todayKey();S.sched=S.sched.filter(x=>!(x.block&&!x.done&&x.date<tk));save();plan()},
  stay(id,w){S.stay=S.stay||{};S.stay[id]={at:lastStart(id),w:+w};save();redraw();toast(`Staying at ${num(w)} ${S.unit}`)},heavier(id,w){S.stay=S.stay||{};S.stay[id]={at:lastStart(id)};save();redraw();toast(`${num(w)} ${S.unit} it is`)},
  plans(){plansSheet()},planSheet(id){planSheet(id)},dayEdit(id,i){dayEdit(id,+i)},itemEdit(id,i,j){itemEdit(id,+i,+j)},
- follow(id){S.plan={id,next:0,start:todayKey()};if(S.cfg.days&&S.cfg.days.length!==perWeek(planById(id)))delete S.cfg.days;U.again=false;save();hide();go('plan');toast(`You’re on ${planById(id).name}`)},unfollow(){snapshot('Plan stopped');S.plan=null;save();hide();redraw()},delPlan(id){snapshot('Plan deleted');S.plans=S.plans.filter(p=>p.id!==id);save();redraw();plansSheet()},
+ follow(id){S.plan={id,next:0,start:todayKey()};if(S.cfg.days&&S.cfg.days.length!==perWeek(planById(id)))delete S.cfg.days;U.again=false;save();hide();go('plan');toast(`You’re on ${planById(id).name}`)},unfollow(){snapshot('Plan stopped');S.plan=null;save();hide();redraw()},delPlan(id){snapshot('Plan deleted');S.plans=S.plans.filter(p=>p.id!==id);S.gone={...S.gone,[id]:Date.now()};save();redraw();plansSheet()},
  wuPref(id,k){S.wuPref[id]=Object.assign(wuPref(id),{[k]:!wuPref(id)[k]});save();redraw();planSheet(id)},
  newPlan(){const p={id:'p'+nid(),name:'My plan',per:'',about:'',days:[{name:'Day 1',items:[]}]};S.plans.push(p);save();redraw();planSheet(p.id)},addDay(id){const p=planById(id);p.days.push({name:'Day '+(p.days.length+1),items:[]});save();dayEdit(id,p.days.length-1)},rmDay(id,i){const p=planById(id);snapshot('Day removed');p.days.splice(+i,1);if(S.plan&&S.plan.id===id)S.plan.next=(S.plan.next||0)%p.days.length;save();redraw();planSheet(id)},
  pickFor(id,i){library({cb(x){const e=exBy(x),n=plansEdit(id,p=>p.days[+i].items.push([x,defSets(),e.kind==='hold'?(e.hold||e.def):S.cfg.reps]));dayEdit(n,+i)},back:()=>dayEdit(id,+i)})},
@@ -106,7 +106,7 @@ addEventListener('resize',fit);
 /* a new day starts a new page */
 let lastDay=todayKey();setInterval(()=>{if(todayKey()!==lastDay){lastDay=todayKey();U.again=false;if(!U.ob&&!S.active&&!dlg.open)paint()}},60000);
 /* start: someone new gets the five questions, everyone else lands on Today */
-rebuildPB();fit();
+seePlans();rebuildPB();fit();
 if(!S.workouts.length&&!S.plan&&!S.active&&!S.plans.length&&!S.sched.length&&!S.cfg.ob)obOpen();else{if(S.active&&UI.cur!=null)load();go('today')}
 /* checking one explainer: open the page with #film=latpd at the end */
 {const f=location.hash.match(/^#film=(\w+)$/);if(f&&FILM.includes(f[1]))explain(f[1])}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.1 (27 Dec 2026)
+- Fixed: with Google backup on, a change to your own plan made with no signal was undone by the older copy in Google when the app next opened with signal. The same happened when a plan was deleted. The bug was in 2.1.0, 3.0.0 and 3.1.0. Workouts were never affected.
+- How it works now: each of your own plans carries the time it was last changed, and the latest change wins, on whichever phone it was made. Undoing a delete, or opening a backup that has the plan, brings it back. The plan you are following is never taken away.
+- Saved data: two new optional fields, `ed` on your own plans and `gone` ({plan id: time}). 2.1.0 and 3.1.0 open them without errors and keep them.
+- New test `google.mjs`: two phones, no signal and older versions against a stand-in for Google's servers.
+- Offline helper renamed to `repkit-3.1.1` so phones update.
+
 ## 3.1.0 (26 Dec 2026)
 - New: Tap out, for a planned day you don't train. It sits beside the Start button on Today and in today's sheet in My Plan (it replaces "Rest today" there and under Change). The plan stays where it is, so the same workout is next on your next training day. A workout you put on that date yourself moves to the next free day.
 - "Train after all" takes it back the same day. A mark on an earlier day can be taken off from its sheet. Training on a day you tapped out simply counts as training.

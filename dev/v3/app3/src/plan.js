@@ -70,6 +70,16 @@ function daySheet(k){const tk=todayKey(),ws=S.workouts.filter(w=>dkey(w.start)==
  sheet(`${d.name} ${on}`,`<ul class="th">${d.items.map((x,j)=>{const e=exBy(x[0]);return `<li><div class="row"><button class="nm" data-do="how:${esc(x[0])}:day:${k}">${ico(e,x[3])}<div><b>${esc(e.name)}</b><small>${esc(targetLine(x))}</small></div></button>${ssTag((x[3]||{}).g)}<button class="cap" data-do="swapDay:${k}:${j}" aria-label="Swap ${esc(e.name)}">Swap</button></div></li>`}).join('')}</ul>
  <div class="pair">${k===tk?`<button class="alt" data-do="tapOut">Tap out</button><button class="go" data-do="start">Start</button>`:`<button class="alt" data-do="skipDay:${k}">Rest that day</button><button class="alt" data-do="doNow:${k}">Do it today</button>`}</div>`)}
 const dayWord=k=>keyDate(k).toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'});
+/* which copy of a plan is the latest: each of your own plans carries `ed`, the time it was last changed, set here when anything is saved.
+   Deleting one leaves a note in S.gone, {id:time}, so an older copy in Google can't bring it back; undoing the delete, or opening a
+   backup that has the plan, counts as a newer change and does. Versions before 3.1.1 keep both fields and don't use them. */
+let planSeen={};const planTxt=p=>JSON.stringify({...p,ed:0}),seePlans=()=>{planSeen=Object.fromEntries(S.plans.map(p=>[p.id,planTxt(p)]))};
+function markPlans(){for(const p of S.plans)if(planSeen[p.id]!==planTxt(p))p.ed=Date.now();seePlans()}
+/* two copies of your data come together: for each plan the latest change wins; with no times to go by, the copy saved last does */
+function mergePlans(loc,base,newer){const m=new Map(),gone={...loc.gone},following=((newer.plan!==undefined?newer.plan:loc.plan)||{}).id;for(const k in base.gone||{})gone[k]=Math.max(gone[k]||0,base.gone[k]);
+ for(const p of loc.plans||[])m.set(p.id,p);for(const p of base.plans||[]){const q=m.get(p.id);if(!q||((p.ed||0)-(q.ed||0)||(newer===base?1:-1))>0)m.set(p.id,p)}
+ const plans=[...m.values()].filter(p=>!(gone[p.id]>(p.ed||0))||p.id===following);   // the plan you follow is never taken away
+ return Object.keys(gone).length?{plans,gone}:{plans}}
 /* changing a ready-made plan makes your own copy first and follows that */
 function ownPlan(id){let p=planById(id);if(S.plans.includes(p))return p;const c={...JSON.parse(JSON.stringify(p)),id:'p'+nid(),name:S.plans.some(x=>x.name===p.name)?p.name+' (yours)':p.name};delete c.lvl;S.plans.push(c);if(S.plan&&S.plan.id===id)S.plan.id=c.id;if(S.active)(S.active.planDays||[]).forEach(x=>{if(x.id===id)x.id=c.id});S.workouts.filter(w=>dkey(w.start)>=weekStart(todayKey())).forEach(w=>(w.planDays||[]).forEach(x=>{if(x.id===id)x.id=c.id}));S.sched.forEach(x=>{if(!x.done&&x.planDay&&x.planDay.id===id)x.planDay.id=c.id});if(S.wuPref[id])S.wuPref[c.id]=S.wuPref[id];return c}
 const like=(ex,skip)=>allEx().filter(e=>e.part===ex.part&&e.id!==ex.id&&!skip.has(e.id)&&(e.kind===ex.kind||(e.kind!=='hold'&&ex.kind!=='hold'))).sort((a,b)=>(b.pat===ex.pat)-(a.pat===ex.pat)||(b.pri===ex.pri)-(a.pri===ex.pri)||(!!IMGS[b.id])-(!!IMGS[a.id])||a.lvl-b.lvl||a.name.localeCompare(b.name));

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RepKit 3.1.0. How this file is put together (built by dev/v3/app3/build.py, so change the parts there and not here):
+<!-- RepKit 3.1.1. How this file is put together (built by dev/v3/app3/build.py, so change the parts there and not here):
      1. Styles: colours and pages, then the first-run questions, then the library and the rest.
      2. The three pages (Today, My Plan, Me), the tab bar, the first-run questions and the sheet that slides up.
      3. The exercise list and plans, as data.
@@ -495,7 +495,7 @@ function rebuildPB(){PB={};PBLOG=[];
 const pbShown=id=>{const p=PB[id];return !!p&&(p.ws.size>1||!S.active||p.first!==S.active.start)};
 const isPB=(id,s)=>pbShown(id)&&PB[id].s===s&&PB[id].ws.size>1;
 /* ================= saving: this device + your account ================= */
-function save(){S.updatedAt=Date.now();try{localStorage.setItem('repkit',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,700)}
+function save(){markPlans();S.updatedAt=Date.now();try{localStorage.setItem('repkit',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,700)}
 async function push(){if(FB.user)return fbPush();if(!ref)return;if(writing){pending=true;return}
   writing=true;try{await ref.set({v:4,json:JSON.stringify(S),at:Date.now()});sync('cloud')}catch(e){sync('local')}
   writing=false;if(pending){pending=false;push()}}
@@ -1133,6 +1133,16 @@ function daySheet(k){const tk=todayKey(),ws=S.workouts.filter(w=>dkey(w.start)==
  sheet(`${d.name} ${on}`,`<ul class="th">${d.items.map((x,j)=>{const e=exBy(x[0]);return `<li><div class="row"><button class="nm" data-do="how:${esc(x[0])}:day:${k}">${ico(e,x[3])}<div><b>${esc(e.name)}</b><small>${esc(targetLine(x))}</small></div></button>${ssTag((x[3]||{}).g)}<button class="cap" data-do="swapDay:${k}:${j}" aria-label="Swap ${esc(e.name)}">Swap</button></div></li>`}).join('')}</ul>
  <div class="pair">${k===tk?`<button class="alt" data-do="tapOut">Tap out</button><button class="go" data-do="start">Start</button>`:`<button class="alt" data-do="skipDay:${k}">Rest that day</button><button class="alt" data-do="doNow:${k}">Do it today</button>`}</div>`)}
 const dayWord=k=>keyDate(k).toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'});
+/* which copy of a plan is the latest: each of your own plans carries `ed`, the time it was last changed, set here when anything is saved.
+   Deleting one leaves a note in S.gone, {id:time}, so an older copy in Google can't bring it back; undoing the delete, or opening a
+   backup that has the plan, counts as a newer change and does. Versions before 3.1.1 keep both fields and don't use them. */
+let planSeen={};const planTxt=p=>JSON.stringify({...p,ed:0}),seePlans=()=>{planSeen=Object.fromEntries(S.plans.map(p=>[p.id,planTxt(p)]))};
+function markPlans(){for(const p of S.plans)if(planSeen[p.id]!==planTxt(p))p.ed=Date.now();seePlans()}
+/* two copies of your data come together: for each plan the latest change wins; with no times to go by, the copy saved last does */
+function mergePlans(loc,base,newer){const m=new Map(),gone={...loc.gone},following=((newer.plan!==undefined?newer.plan:loc.plan)||{}).id;for(const k in base.gone||{})gone[k]=Math.max(gone[k]||0,base.gone[k]);
+ for(const p of loc.plans||[])m.set(p.id,p);for(const p of base.plans||[]){const q=m.get(p.id);if(!q||((p.ed||0)-(q.ed||0)||(newer===base?1:-1))>0)m.set(p.id,p)}
+ const plans=[...m.values()].filter(p=>!(gone[p.id]>(p.ed||0))||p.id===following);   // the plan you follow is never taken away
+ return Object.keys(gone).length?{plans,gone}:{plans}}
 /* changing a ready-made plan makes your own copy first and follows that */
 function ownPlan(id){let p=planById(id);if(S.plans.includes(p))return p;const c={...JSON.parse(JSON.stringify(p)),id:'p'+nid(),name:S.plans.some(x=>x.name===p.name)?p.name+' (yours)':p.name};delete c.lvl;S.plans.push(c);if(S.plan&&S.plan.id===id)S.plan.id=c.id;if(S.active)(S.active.planDays||[]).forEach(x=>{if(x.id===id)x.id=c.id});S.workouts.filter(w=>dkey(w.start)>=weekStart(todayKey())).forEach(w=>(w.planDays||[]).forEach(x=>{if(x.id===id)x.id=c.id}));S.sched.forEach(x=>{if(!x.done&&x.planDay&&x.planDay.id===id)x.planDay.id=c.id});if(S.wuPref[id])S.wuPref[c.id]=S.wuPref[id];return c}
 const like=(ex,skip)=>allEx().filter(e=>e.part===ex.part&&e.id!==ex.id&&!skip.has(e.id)&&(e.kind===ex.kind||(e.kind!=='hold'&&ex.kind!=='hold'))).sort((a,b)=>(b.pat===ex.pat)-(a.pat===ex.pat)||(b.pri===ex.pri)-(a.pri===ex.pri)||(!!IMGS[b.id])-(!!IMGS[a.id])||a.lvl-b.lvl||a.name.localeCompare(b.name));
@@ -1178,7 +1188,7 @@ function me(anim){const pg=$('#p-me'),L=lifts(),now=new Date();if(!U.month)U.mon
  ${bests.length?`<div class="sec th"><h2>Your best sets</h2><ul>${bests.slice(0,5).map(bestRow).join('')}</ul>${bests.length>5?`<button class="cap" style="margin-top:12px" data-do="allBests">See all ${bests.length}</button>`:''}</div>`:''}
  <div class="sec"><h2>Your kit</h2><ul class="group">${kitRow('library','Exercise library')}${kitRow('cardio','Cardio this week',S.cardioLive?'Running':wkC+' min')}${kitRow('body','Body weight',bw?`${r1(show(bw.kg))} ${S.unit}`:'')}${kitRow('restTimes','Rest times')}</ul>
  <ul class="group" style="margin-top:14px">${kitRow('voice','Spoken guidance',S.vmode==='off'?'Off':'On')}<li><button class="row" role="switch" aria-checked="${progOn()}" data-do="prog"><div>Tell me when to go heavier</div><span class="sw"></span></button></li>${kitRow('googleSheet','Google backup',FB.user?(FB.state==='error'?'Waiting for signal':'On'):'Off')}${kitRow('more_','More')}</ul></div>
- <p class="end">RepKit <span id="ver">3.1.0</span></p>`}
+ <p class="end">RepKit <span id="ver">3.1.1</span></p>`}
 const bestRow=([id,p])=>{const e=exBy(id);return `<li><button class="row" data-do="how:${esc(id)}">${ico(e)}<div><b>${esc(e.name)}</b><small>${onDay(p.date).replace(/^./,c=>c.toUpperCase())}</small></div><span class="r v">${esc(setTxt(p.s,e))}</span></button></li>`};
 /* ---- cardio ---- */
 let ck='brisk',cm=15;const cardioLines=k=>{const c=cardioOn(k);return c.length?`<h3 class="h3">Cardio</h3><ul>${c.map(x=>`<li><div class="row"><div>${esc(cType(x.type)[1])}</div><span class="r">${x.mins} min${x.km?`, ${r1(showD(x.km))} ${distU()}`:''}</span></div></li>`).join('')}</ul>`:''};
@@ -1382,7 +1392,7 @@ const DO={
  slipMove(){const m=missed();if(m)reschedBlock(m.first.block,todayKey());save();plan()},slipSkip(){const tk=todayKey();S.sched=S.sched.filter(x=>!(x.block&&!x.done&&x.date<tk));save();plan()},
  stay(id,w){S.stay=S.stay||{};S.stay[id]={at:lastStart(id),w:+w};save();redraw();toast(`Staying at ${num(w)} ${S.unit}`)},heavier(id,w){S.stay=S.stay||{};S.stay[id]={at:lastStart(id)};save();redraw();toast(`${num(w)} ${S.unit} it is`)},
  plans(){plansSheet()},planSheet(id){planSheet(id)},dayEdit(id,i){dayEdit(id,+i)},itemEdit(id,i,j){itemEdit(id,+i,+j)},
- follow(id){S.plan={id,next:0,start:todayKey()};if(S.cfg.days&&S.cfg.days.length!==perWeek(planById(id)))delete S.cfg.days;U.again=false;save();hide();go('plan');toast(`You’re on ${planById(id).name}`)},unfollow(){snapshot('Plan stopped');S.plan=null;save();hide();redraw()},delPlan(id){snapshot('Plan deleted');S.plans=S.plans.filter(p=>p.id!==id);save();redraw();plansSheet()},
+ follow(id){S.plan={id,next:0,start:todayKey()};if(S.cfg.days&&S.cfg.days.length!==perWeek(planById(id)))delete S.cfg.days;U.again=false;save();hide();go('plan');toast(`You’re on ${planById(id).name}`)},unfollow(){snapshot('Plan stopped');S.plan=null;save();hide();redraw()},delPlan(id){snapshot('Plan deleted');S.plans=S.plans.filter(p=>p.id!==id);S.gone={...S.gone,[id]:Date.now()};save();redraw();plansSheet()},
  wuPref(id,k){S.wuPref[id]=Object.assign(wuPref(id),{[k]:!wuPref(id)[k]});save();redraw();planSheet(id)},
  newPlan(){const p={id:'p'+nid(),name:'My plan',per:'',about:'',days:[{name:'Day 1',items:[]}]};S.plans.push(p);save();redraw();planSheet(p.id)},addDay(id){const p=planById(id);p.days.push({name:'Day '+(p.days.length+1),items:[]});save();dayEdit(id,p.days.length-1)},rmDay(id,i){const p=planById(id);snapshot('Day removed');p.days.splice(+i,1);if(S.plan&&S.plan.id===id)S.plan.next=(S.plan.next||0)%p.days.length;save();redraw();planSheet(id)},
  pickFor(id,i){library({cb(x){const e=exBy(x),n=plansEdit(id,p=>p.days[+i].items.push([x,defSets(),e.kind==='hold'?(e.hold||e.def):S.cfg.reps]));dayEdit(n,+i)},back:()=>dayEdit(id,+i)})},
@@ -1442,7 +1452,7 @@ addEventListener('resize',fit);
 /* a new day starts a new page */
 let lastDay=todayKey();setInterval(()=>{if(todayKey()!==lastDay){lastDay=todayKey();U.again=false;if(!U.ob&&!S.active&&!dlg.open)paint()}},60000);
 /* start: someone new gets the five questions, everyone else lands on Today */
-rebuildPB();fit();
+seePlans();rebuildPB();fit();
 if(!S.workouts.length&&!S.plan&&!S.active&&!S.plans.length&&!S.sched.length&&!S.cfg.ob)obOpen();else{if(S.active&&UI.cur!=null)load();go('today')}
 /* checking one explainer: open the page with #film=latpd at the end */
 {const f=location.hash.match(/^#film=(\w+)$/);if(f&&FILM.includes(f[1]))explain(f[1])}
@@ -1459,8 +1469,8 @@ function mergeCloud(base,wks){const loc=S,byId=new Map();
   const union=(a=[],b=[],key='id')=>{const m=new Map();[...a,...b].forEach(x=>m.set(x[key],x));return [...m.values()]};
   const newer=(base.updatedAt||0)>(loc.updatedAt||0)?base:loc;
   const actStart=(loc.active||base.active||{}).start;
-  S=Object.assign({},loc,newer,{workouts:[...byId.values()].filter(w=>w.start!==actStart).sort((a,b)=>b.start-a.start),cardio:union(loc.cardio,base.cardio),custom:union(loc.custom,base.custom),plans:union(loc.plans,base.plans),sched:newer===base?union(loc.sched,base.sched):union(base.sched,loc.sched),
-    ...(loc.off||base.off?{off:mergeOff(loc.off,base.off)}:{}),streaks:union(loc.streaks,base.streaks),body:{h:newer.body?.h||loc.body?.h||0,log:union(loc.body?.log,base.body?.log,'t').sort((a,b)=>a.t-b.t)},active:loc.active||base.active||null});norm()}
+  S=Object.assign({},loc,newer,{workouts:[...byId.values()].filter(w=>w.start!==actStart).sort((a,b)=>b.start-a.start),cardio:union(loc.cardio,base.cardio),custom:union(loc.custom,base.custom),...mergePlans(loc,base,newer),sched:newer===base?union(loc.sched,base.sched):union(base.sched,loc.sched),
+    ...(loc.off||base.off?{off:mergeOff(loc.off,base.off)}:{}),streaks:union(loc.streaks,base.streaks),body:{h:newer.body?.h||loc.body?.h||0,log:union(loc.body?.log,base.body?.log,'t').sort((a,b)=>a.t-b.t)},active:loc.active||base.active||null});norm();seePlans()}
 async function fbInit(cfg){try{
   const V='13.3.0',app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),au=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),fs=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
   const fa=app.initializeApp(cfg),auth=au.getAuth(fa),db=fs.getFirestore(fa);FB.api={au,fs,auth,db};FB.ready=true;

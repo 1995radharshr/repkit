@@ -2,7 +2,10 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.1.0** (26 Dec 2026)
+**Version 3.1.1** (27 Dec 2026)
+
+## What's new in 3.1.1
+- **Fix for Google backup**: a change to your own plan made with no signal now stays. Before, the older copy in Google could undo it the next time the app opened. A plan you delete now stays deleted too. Workouts were never affected.
 
 ## What's new in 3.1
 - **Tap out**: not training on a planned day? Tap out on Today, one tap. The day counts as rest and the same workout is simply next. "Train after all" takes it back. My Plan shows an empty place on the bar for that day and the calendar in Me a hollow dot. It never counts as a workout and never touches your records or your next weights.
@@ -31,7 +34,7 @@ A new look and a new way to learn every exercise. Your saved workouts, records, 
 ## How data is stored
 - Without signing in, everything is saved in the browser on this device.
 - With **Continue with Google**, data is also saved in Google Cloud Firestore (Firebase), so the same account shows the same data on every device. Each user can only read their own data (`firestore.rules`).
-- The saved format has not changed since 2.1.0, so an update never touches your workouts. 3.1 only adds a small list of the days you tapped out (`off`), which older versions keep and ignore.
+- The saved format has not changed since 2.1.0, so an update never touches your workouts. 3.1 only adds a small list of the days you tapped out (`off`), the time of each plan's last change (`ed`) and a list of deleted plans (`gone`). Older versions keep them and ignore them.
 
 ## Files
 | Where | What |

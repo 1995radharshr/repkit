@@ -139,7 +139,7 @@ function rebuildPB(){PB={};PBLOG=[];
 const pbShown=id=>{const p=PB[id];return !!p&&(p.ws.size>1||!S.active||p.first!==S.active.start)};
 const isPB=(id,s)=>pbShown(id)&&PB[id].s===s&&PB[id].ws.size>1;
 /* ================= saving: this device + your account ================= */
-function save(){S.updatedAt=Date.now();try{localStorage.setItem('repkit',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,700)}
+function save(){markPlans();S.updatedAt=Date.now();try{localStorage.setItem('repkit',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,700)}
 async function push(){if(FB.user)return fbPush();if(!ref)return;if(writing){pending=true;return}
   writing=true;try{await ref.set({v:4,json:JSON.stringify(S),at:Date.now()});sync('cloud')}catch(e){sync('local')}
   writing=false;if(pending){pending=false;push()}}
