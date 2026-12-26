@@ -1,0 +1,220 @@
+{
+ "id": "dbrow2",
+ "name": "Bent-over dumbbell row",
+ "grab": "The dumbbells",
+ "n": 27,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -74,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your whole back",
+   "p": "The orange glow is your lats and the middle of your back. Drag them up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Hinge at your hips",
+   "p": "Push them back, knees soft, back flat.",
+   "at": 0,
+   "view": {
+    "x": 202,
+    "y": 196,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Let the weights hang",
+   "p": "Straight down from your shoulders, palms facing in.",
+   "at": 0,
+   "view": {
+    "x": 245,
+    "y": 270,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Row them to your hips",
+   "p": "Pull with your elbows and squeeze your shoulder blades.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower them slowly",
+   "p": "Take about three seconds, until your arms are straight again.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Standing too tall",
+     "Fold forward more, or it becomes a shrug.",
+     0
+    ],
+    [
+     "Rounding your back",
+     "Brace first. If it still rounds, go lighter.",
+     1
+    ],
+    [
+     "Heaving them up",
+     "Your body stays still. Only your arms move.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    168.8,
+    199.3
+   ],
+   [
+    160.3,
+    194.2
+   ],
+   [
+    156.6,
+    191.3
+   ],
+   [
+    149.9,
+    185.0
+   ],
+   [
+    147.0,
+    181.5
+   ],
+   [
+    141.8,
+    174.1
+   ],
+   [
+    137.6,
+    166.2
+   ],
+   [
+    135.9,
+    162.0
+   ],
+   [
+    133.1,
+    153.5
+   ],
+   [
+    131.4,
+    144.9
+   ],
+   [
+    131.0,
+    140.6
+   ],
+   [
+    130.6,
+    132.3
+   ],
+   [
+    130.8,
+    124.7
+   ],
+   [
+    131.1,
+    121.1
+   ],
+   [
+    131.7,
+    114.6
+   ],
+   [
+    132.0,
+    111.7
+   ],
+   [
+    132.7,
+    106.5
+   ]
+  ],
+  [
+   [
+    272.9,
+    245.8
+   ],
+   [
+    266.6,
+    241.6
+   ],
+   [
+    263.7,
+    239.1
+   ],
+   [
+    258.4,
+    233.4
+   ],
+   [
+    256.1,
+    230.3
+   ],
+   [
+    251.9,
+    223.3
+   ],
+   [
+    248.2,
+    215.5
+   ],
+   [
+    246.6,
+    211.4
+   ],
+   [
+    243.6,
+    202.8
+   ],
+   [
+    241.1,
+    193.9
+   ],
+   [
+    240.0,
+    189.3
+   ],
+   [
+    238.2,
+    180.4
+   ],
+   [
+    236.7,
+    172.0
+   ],
+   [
+    236.1,
+    168.0
+   ],
+   [
+    234.9,
+    160.7
+   ],
+   [
+    234.3,
+    157.3
+   ],
+   [
+    233.2,
+    151.3
+   ]
+  ]
+ ]
+}

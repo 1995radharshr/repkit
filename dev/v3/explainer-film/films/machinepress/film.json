@@ -1,0 +1,220 @@
+{
+ "id": "machinepress",
+ "name": "Machine chest press",
+ "grab": "The handles",
+ "n": 33,
+ "each": 17,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your chest",
+   "p": "The orange glow is your chest. Drag the handles and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Set the seat first",
+   "p": "The handles should sit level with the middle of your chest.",
+   "at": 0,
+   "view": {
+    "x": 204,
+    "y": 233,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Shoulders back and down",
+   "p": "Keep your back on the pad, and don’t let your shoulders creep up.",
+   "at": 0,
+   "view": {
+    "x": 212,
+    "y": 230,
+    "z": 2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Press until nearly straight",
+   "p": "Push both sides together. Don’t snap your elbows straight.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Come back slowly",
+   "p": "Take about three seconds, until you feel a stretch in your chest.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Shrugging up",
+     "Shoulders down. Let your chest work.",
+     0
+    ],
+    [
+     "Elbows too high",
+     "Keep them a little below your hands.",
+     1
+    ],
+    [
+     "Half presses",
+     "Let the handles come all the way back.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    293.9,
+    257.3
+   ],
+   [
+    292.2,
+    257.3
+   ],
+   [
+    290.2,
+    257.1
+   ],
+   [
+    288.1,
+    256.6
+   ],
+   [
+    285.8,
+    255.9
+   ],
+   [
+    283.4,
+    255.0
+   ],
+   [
+    280.9,
+    253.8
+   ],
+   [
+    278.3,
+    252.5
+   ],
+   [
+    275.5,
+    250.9
+   ],
+   [
+    272.6,
+    249.2
+   ],
+   [
+    269.6,
+    247.3
+   ],
+   [
+    266.4,
+    245.2
+   ],
+   [
+    262.9,
+    242.8
+   ],
+   [
+    259.2,
+    240.3
+   ],
+   [
+    255.0,
+    237.5
+   ],
+   [
+    250.2,
+    234.2
+   ],
+   [
+    244.1,
+    230.3
+   ]
+  ],
+  [
+   [
+    136.6,
+    244.2
+   ],
+   [
+    133.2,
+    244.1
+   ],
+   [
+    130.3,
+    243.8
+   ],
+   [
+    127.9,
+    243.3
+   ],
+   [
+    125.9,
+    242.6
+   ],
+   [
+    124.1,
+    241.7
+   ],
+   [
+    122.7,
+    240.6
+   ],
+   [
+    121.6,
+    239.4
+   ],
+   [
+    120.7,
+    238.0
+   ],
+   [
+    120.1,
+    236.5
+   ],
+   [
+    119.8,
+    234.8
+   ],
+   [
+    119.8,
+    233.0
+   ],
+   [
+    120.1,
+    231.0
+   ],
+   [
+    120.8,
+    228.8
+   ],
+   [
+    122.0,
+    226.4
+   ],
+   [
+    123.9,
+    223.7
+   ],
+   [
+    126.9,
+    220.6
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "id": "russian",
+ "name": "Russian twist",
+ "grab": "The plate",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your sides",
+   "p": "The orange glow is your side muscles. Drag the plate across and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Sit back, chest up",
+   "p": "Knees bent, feet light or just off the floor.",
+   "at": 0,
+   "view": {
+    "x": 168,
+    "y": 267,
+    "z": 1.2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hold it at your chest",
+   "p": "Start without weight if it’s new to you.",
+   "at": 0,
+   "view": {
+    "x": 191,
+    "y": 201,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Turn from side to side",
+   "p": "Your chest turns, and the plate goes with it.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Turn back slowly",
+   "p": "Take about two seconds on each side.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Only moving your arms",
+     "Turn your ribs, not only the plate.",
+     0
+    ],
+    [
+     "Rounding your back",
+     "Keep your chest up.",
+     1
+    ],
+    [
+     "Knees swinging",
+     "Keep them still. Let your sides work.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    183.7,
+    197.3
+   ],
+   [
+    185.0,
+    198.7
+   ],
+   [
+    186.9,
+    200.5
+   ],
+   [
+    189.3,
+    202.6
+   ],
+   [
+    192.1,
+    205.1
+   ],
+   [
+    195.3,
+    207.8
+   ],
+   [
+    198.9,
+    210.8
+   ],
+   [
+    202.9,
+    214.0
+   ],
+   [
+    207.2,
+    217.4
+   ],
+   [
+    211.8,
+    221.0
+   ],
+   [
+    216.6,
+    224.8
+   ],
+   [
+    221.7,
+    228.7
+   ],
+   [
+    226.9,
+    232.6
+   ],
+   [
+    232.2,
+    236.6
+   ],
+   [
+    237.5,
+    240.6
+   ],
+   [
+    242.9,
+    244.6
+   ],
+   [
+    248.2,
+    248.5
+   ]
+  ],
+  [
+   [
+    198.4,
+    204.3
+   ],
+   [
+    194.9,
+    202.0
+   ],
+   [
+    191.7,
+    200.0
+   ],
+   [
+    189.0,
+    198.3
+   ],
+   [
+    186.7,
+    197.0
+   ],
+   [
+    184.9,
+    196.1
+   ],
+   [
+    183.6,
+    195.5
+   ],
+   [
+    182.8,
+    195.3
+   ],
+   [
+    182.5,
+    195.5
+   ],
+   [
+    182.8,
+    196.1
+   ],
+   [
+    183.5,
+    197.1
+   ],
+   [
+    184.7,
+    198.4
+   ],
+   [
+    186.5,
+    200.1
+   ],
+   [
+    188.7,
+    202.1
+   ],
+   [
+    191.3,
+    204.4
+   ],
+   [
+    194.4,
+    207.0
+   ],
+   [
+    197.9,
+    210.0
+   ]
+  ]
+ ]
+}

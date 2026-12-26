@@ -1,0 +1,220 @@
+{
+ "id": "cablecrunch",
+ "name": "Cable crunch",
+ "grab": "The rope",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 115,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 432
+ },
+ "pages": [
+  {
+   "h": "It works your abs",
+   "p": "The orange glow is your abs, with help from your sides. Drag the rope down and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Kneel facing the cable",
+   "p": "Rope by the sides of your head.",
+   "at": 0,
+   "view": {
+    "x": 175,
+    "y": 229,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hips stay still",
+   "p": "Above your knees the whole time.",
+   "at": 0,
+   "view": {
+    "x": 245,
+    "y": 370,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl down, don’t bow",
+   "p": "Bring your ribs towards your hips.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Rise slowly",
+   "p": "Take about three seconds. Don’t let the weight pull you up.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Hips sitting back",
+     "Keep them still. Only your back rounds.",
+     0
+    ],
+    [
+     "Pulling with your arms",
+     "Keep your hands locked by your head.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Bring your elbows near your thighs.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    186.5,
+    232.2
+   ],
+   [
+    182.8,
+    236.8
+   ],
+   [
+    179.4,
+    242.0
+   ],
+   [
+    176.4,
+    247.9
+   ],
+   [
+    173.5,
+    254.3
+   ],
+   [
+    170.7,
+    261.1
+   ],
+   [
+    168.2,
+    268.3
+   ],
+   [
+    166.0,
+    275.8
+   ],
+   [
+    164.1,
+    283.6
+   ],
+   [
+    162.6,
+    291.5
+   ],
+   [
+    161.6,
+    299.5
+   ],
+   [
+    161.0,
+    307.5
+   ],
+   [
+    160.9,
+    315.6
+   ],
+   [
+    161.3,
+    323.6
+   ],
+   [
+    162.1,
+    331.5
+   ],
+   [
+    163.3,
+    339.3
+   ],
+   [
+    164.9,
+    346.8
+   ]
+  ],
+  [
+   [
+    163.5,
+    224.8
+   ],
+   [
+    158.8,
+    229.1
+   ],
+   [
+    154.8,
+    234.1
+   ],
+   [
+    151.3,
+    239.8
+   ],
+   [
+    148.1,
+    246.1
+   ],
+   [
+    145.3,
+    252.9
+   ],
+   [
+    142.8,
+    260.2
+   ],
+   [
+    140.7,
+    267.7
+   ],
+   [
+    139.0,
+    275.5
+   ],
+   [
+    137.8,
+    283.5
+   ],
+   [
+    137.0,
+    291.6
+   ],
+   [
+    136.7,
+    299.7
+   ],
+   [
+    137.0,
+    307.9
+   ],
+   [
+    137.7,
+    316.0
+   ],
+   [
+    138.8,
+    324.0
+   ],
+   [
+    140.3,
+    331.9
+   ],
+   [
+    142.2,
+    339.5
+   ]
+  ]
+ ]
+}

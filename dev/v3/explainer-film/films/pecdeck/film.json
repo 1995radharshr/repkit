@@ -1,0 +1,221 @@
+{
+ "id": "pecdeck",
+ "name": "Pec deck",
+ "grab": "The handles",
+ "n": 33,
+ "each": 17,
+ "w": 393,
+ "h": 470,
+ "still": 16,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your chest",
+   "p": "The orange glow is your chest. Drag the handles and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Set the seat first",
+   "p": "The handles should be level with your shoulders, or just below.",
+   "at": 0,
+   "view": {
+    "x": 215,
+    "y": 232,
+    "z": 1.15
+   },
+   "hi": 1
+  },
+  {
+   "h": "Keep a soft bend",
+   "p": "Bend your elbows a little and keep them that way.",
+   "at": 0,
+   "view": {
+    "x": 229,
+    "y": 236,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hug them together",
+   "p": "Bring the handles together in front of you and squeeze.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Open slowly",
+   "p": "Take about three seconds, until you feel a stretch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Going too far back",
+     "Stop with your hands level with your chest.",
+     0
+    ],
+    [
+     "Shrugging",
+     "Shoulders down, and back on the pad.",
+     1
+    ],
+    [
+     "Elbows dropping",
+     "Raise the seat, or lift them level again.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    291.4,
+    245.5
+   ],
+   [
+    290.4,
+    246.9
+   ],
+   [
+    289.0,
+    248.2
+   ],
+   [
+    287.1,
+    249.6
+   ],
+   [
+    284.9,
+    250.9
+   ],
+   [
+    282.2,
+    252.1
+   ],
+   [
+    279.2,
+    253.4
+   ],
+   [
+    275.9,
+    254.5
+   ],
+   [
+    272.3,
+    255.5
+   ],
+   [
+    268.4,
+    256.5
+   ],
+   [
+    264.3,
+    257.3
+   ],
+   [
+    259.9,
+    258.0
+   ],
+   [
+    255.3,
+    258.7
+   ],
+   [
+    250.4,
+    259.3
+   ],
+   [
+    245.3,
+    259.9
+   ],
+   [
+    240.0,
+    260.5
+   ],
+   [
+    234.5,
+    261.1
+   ]
+  ],
+  [
+   [
+    166.4,
+    227.3
+   ],
+   [
+    161.1,
+    228.0
+   ],
+   [
+    156.1,
+    228.9
+   ],
+   [
+    151.3,
+    229.8
+   ],
+   [
+    146.9,
+    230.8
+   ],
+   [
+    142.7,
+    231.8
+   ],
+   [
+    138.9,
+    232.9
+   ],
+   [
+    135.4,
+    234.0
+   ],
+   [
+    132.3,
+    235.1
+   ],
+   [
+    129.5,
+    236.2
+   ],
+   [
+    127.1,
+    237.3
+   ],
+   [
+    125.0,
+    238.4
+   ],
+   [
+    123.3,
+    239.5
+   ],
+   [
+    122.1,
+    240.6
+   ],
+   [
+    121.2,
+    241.9
+   ],
+   [
+    120.9,
+    243.2
+   ],
+   [
+    121.1,
+    244.6
+   ]
+  ]
+ ]
+}

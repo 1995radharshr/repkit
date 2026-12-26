@@ -1,0 +1,150 @@
+{
+ "id": "shotgunrow",
+ "name": "Shotgun row",
+ "grab": "The handle",
+ "n": 31,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works one lat at a time",
+   "p": "The orange glow is your lat. Drag the handle in and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Stagger your feet",
+   "p": "Opposite foot forward, hips back, back flat.",
+   "at": 0,
+   "view": {
+    "x": 82,
+    "y": 351,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Start palm down",
+   "p": "Arm long, with the cable pulling your shoulder forward.",
+   "at": 0,
+   "view": {
+    "x": 191,
+    "y": 268,
+    "z": 2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Turn your palm as you row",
+   "p": "Your hand rolls over as your elbow passes your ribs.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds and turn your palm back down. Then switch sides.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Twisting to help",
+     "Keep your chest facing the machine.",
+     0
+    ],
+    [
+     "Rocking back",
+     "Your body stays still. Only your arm moves.",
+     1
+    ],
+    [
+     "Elbow out, no turn",
+     "Keep it close and let your palm roll up.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    158.0,
+    251.0
+   ],
+   [
+    153.5,
+    254.4
+   ],
+   [
+    149.4,
+    256.6
+   ],
+   [
+    145.5,
+    258.1
+   ],
+   [
+    141.7,
+    258.8
+   ],
+   [
+    139.8,
+    259.0
+   ],
+   [
+    135.9,
+    259.2
+   ],
+   [
+    131.9,
+    259.1
+   ],
+   [
+    127.7,
+    258.7
+   ],
+   [
+    123.4,
+    258.1
+   ],
+   [
+    118.8,
+    257.3
+   ],
+   [
+    114.2,
+    256.1
+   ],
+   [
+    111.8,
+    255.4
+   ],
+   [
+    107.0,
+    253.8
+   ],
+   [
+    102.2,
+    251.7
+   ],
+   [
+    97.3,
+    249.4
+   ],
+   [
+    92.6,
+    246.6
+   ]
+  ]
+ ]
+}

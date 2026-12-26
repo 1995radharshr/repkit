@@ -1,0 +1,221 @@
+{
+ "id": "cablerevcrunch",
+ "name": "Cable reverse crunch",
+ "grab": "Your knees",
+ "n": 27,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your abs",
+   "p": "The orange glow is your lower abs. Drag your knees up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Straps on both ankles",
+   "p": "Low cable, lie back with your feet towards it.",
+   "at": 0,
+   "view": {
+    "x": 183,
+    "y": 279,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Knees bent, hands flat",
+   "p": "The cable should already pull a little.",
+   "at": 0,
+   "view": {
+    "x": 246,
+    "y": 306,
+    "z": 1.3
+   },
+   "hi": 1
+  },
+  {
+   "h": "Knees to your chest",
+   "p": "Let your hips roll off the floor.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Don’t let the cable pull you.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging your legs",
+     "Your hips lift you, not your feet.",
+     0
+    ],
+    [
+     "Hips staying down",
+     "They have to leave the floor.",
+     1
+    ],
+    [
+     "Legs dropping too far",
+     "Stop with your knees over your hips.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    232.8,
+    283.2
+   ],
+   [
+    237.5,
+    281.5
+   ],
+   [
+    239.8,
+    280.8
+   ],
+   [
+    244.6,
+    279.8
+   ],
+   [
+    247.1,
+    279.5
+   ],
+   [
+    251.9,
+    279.1
+   ],
+   [
+    256.7,
+    279.2
+   ],
+   [
+    259.1,
+    279.3
+   ],
+   [
+    263.8,
+    280.0
+   ],
+   [
+    268.3,
+    281.1
+   ],
+   [
+    270.6,
+    281.7
+   ],
+   [
+    274.9,
+    283.4
+   ],
+   [
+    279.0,
+    285.4
+   ],
+   [
+    281.0,
+    286.5
+   ],
+   [
+    284.7,
+    288.9
+   ],
+   [
+    286.5,
+    290.3
+   ],
+   [
+    289.8,
+    293.2
+   ]
+  ],
+  [
+   [
+    238.8,
+    276.1
+   ],
+   [
+    243.5,
+    274.4
+   ],
+   [
+    245.8,
+    273.8
+   ],
+   [
+    250.6,
+    272.8
+   ],
+   [
+    253.0,
+    272.4
+   ],
+   [
+    257.9,
+    272.0
+   ],
+   [
+    262.7,
+    272.1
+   ],
+   [
+    265.1,
+    272.3
+   ],
+   [
+    269.8,
+    272.9
+   ],
+   [
+    274.3,
+    274.0
+   ],
+   [
+    276.5,
+    274.7
+   ],
+   [
+    280.9,
+    276.3
+   ],
+   [
+    285.0,
+    278.3
+   ],
+   [
+    287.0,
+    279.4
+   ],
+   [
+    290.7,
+    281.9
+   ],
+   [
+    292.5,
+    283.2
+   ],
+   [
+    295.8,
+    286.1
+   ]
+  ]
+ ],
+ "still": 13
+}

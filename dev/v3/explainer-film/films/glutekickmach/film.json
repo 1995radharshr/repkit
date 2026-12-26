@@ -1,0 +1,150 @@
+{
+ "id": "glutekickmach",
+ "name": "Glute kickback machine",
+ "grab": "The plate",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 378
+ },
+ "pages": [
+  {
+   "h": "One side at a time",
+   "p": "The orange glow is your glutes. Drag the plate back and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Chest on the pad",
+   "p": "Hold the handles, one foot on the plate.",
+   "at": 0,
+   "view": {
+    "x": 220,
+    "y": 174,
+    "z": 1.3
+   },
+   "hi": 1
+  },
+  {
+   "h": "Middle tight",
+   "p": "Your back stays flat the whole time.",
+   "at": 0,
+   "view": {
+    "x": 187,
+    "y": 208,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Push the plate back",
+   "p": "Lead with your heel and squeeze.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Arching your back",
+     "Stop where your back would start to move.",
+     0
+    ],
+    [
+     "Stopping short",
+     "Push until your thigh is behind you.",
+     1
+    ],
+    [
+     "Letting it swing back",
+     "Bring your knee in slowly.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    254.5,
+    249.8
+   ],
+   [
+    247.4,
+    256.9
+   ],
+   [
+    239.9,
+    263.6
+   ],
+   [
+    232.2,
+    270.0
+   ],
+   [
+    224.3,
+    275.9
+   ],
+   [
+    216.1,
+    281.3
+   ],
+   [
+    207.7,
+    286.3
+   ],
+   [
+    199.1,
+    290.9
+   ],
+   [
+    190.3,
+    295.0
+   ],
+   [
+    181.4,
+    298.5
+   ],
+   [
+    172.3,
+    301.6
+   ],
+   [
+    163.2,
+    304.2
+   ],
+   [
+    154.0,
+    306.3
+   ],
+   [
+    144.7,
+    307.8
+   ],
+   [
+    135.4,
+    308.9
+   ],
+   [
+    126.1,
+    309.4
+   ],
+   [
+    116.8,
+    309.4
+   ]
+  ]
+ ]
+}

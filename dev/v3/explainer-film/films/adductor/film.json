@@ -1,0 +1,220 @@
+{
+ "id": "adductor",
+ "name": "Hip adduction",
+ "grab": "The pads",
+ "n": 23,
+ "each": 11,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your inner thighs",
+   "p": "The orange glow is the inside of your thighs. Drag the pads in and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Pads inside your knees",
+   "p": "Set them as wide as feels comfortable.",
+   "at": 0,
+   "view": {
+    "x": 201,
+    "y": 309,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Sit tall",
+   "p": "Back on the pad, hands on the handles.",
+   "at": 0,
+   "view": {
+    "x": 225,
+    "y": 242,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Squeeze them together",
+   "p": "Hold it for a second.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Open slowly",
+   "p": "Take about three seconds, back to a stretch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Rocking forward",
+     "Stay still, or go lighter.",
+     0
+    ],
+    [
+     "Stopping short",
+     "Bring the pads all the way together.",
+     1
+    ],
+    [
+     "Starting too wide",
+     "Start where you feel a mild stretch.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    284.6,
+    319.4
+   ],
+   [
+    282.4,
+    319.8
+   ],
+   [
+    277.9,
+    320.4
+   ],
+   [
+    275.6,
+    320.7
+   ],
+   [
+    270.9,
+    321.2
+   ],
+   [
+    268.6,
+    321.5
+   ],
+   [
+    266.2,
+    321.7
+   ],
+   [
+    261.4,
+    322.0
+   ],
+   [
+    258.9,
+    322.2
+   ],
+   [
+    256.5,
+    322.3
+   ],
+   [
+    251.6,
+    322.5
+   ],
+   [
+    249.1,
+    322.5
+   ],
+   [
+    246.6,
+    322.6
+   ],
+   [
+    241.6,
+    322.5
+   ],
+   [
+    239.1,
+    322.5
+   ],
+   [
+    234.2,
+    322.3
+   ],
+   [
+    231.7,
+    322.2
+   ]
+  ],
+  [
+   [
+    117.6,
+    298.6
+   ],
+   [
+    118.6,
+    299.4
+   ],
+   [
+    120.9,
+    300.9
+   ],
+   [
+    122.1,
+    301.6
+   ],
+   [
+    124.7,
+    303.0
+   ],
+   [
+    126.0,
+    303.7
+   ],
+   [
+    127.5,
+    304.4
+   ],
+   [
+    130.5,
+    305.8
+   ],
+   [
+    132.1,
+    306.4
+   ],
+   [
+    133.8,
+    307.0
+   ],
+   [
+    137.2,
+    308.2
+   ],
+   [
+    139.0,
+    308.8
+   ],
+   [
+    140.9,
+    309.4
+   ],
+   [
+    144.7,
+    310.5
+   ],
+   [
+    146.7,
+    311.0
+   ],
+   [
+    150.8,
+    312.0
+   ],
+   [
+    152.9,
+    312.4
+   ]
+  ]
+ ]
+}

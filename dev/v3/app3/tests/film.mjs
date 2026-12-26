@@ -1,0 +1,8 @@
+// The 3D explainer opens from an exercise's name, pulls with a finger, turns its pages and closes
+import {start,w,ok} from './lib.mjs';import {state} from './state.mjs';const t=await start('film'),g=await t.page(state({active:true}),393,735);
+await g.e(`S.active={start:Date.now()-6e4,name:'Pull',items:[{ex:'latpd',sets:[],target:3}]};UI.cur=0;U.rest=null;load();today()`);await w(300);await g.evaluate(()=>[...document.querySelectorAll('[data-do^=how]')].find(e=>e.offsetParent).click());await w(3500);
+await g.screenshot({path:'/tmp/rk/s/film-1.png'});const shot=()=>g.screenshot({clip:{x:0,y:130,width:393,height:330},encoding:'base64'});
+const head=()=>g.evaluate(()=>{const c=[...document.querySelectorAll('dialog h2,dialog h3,dialog b,dialog p')].map(e=>e.textContent.trim()).filter(Boolean);return c.join(' | ').slice(0,160)});
+await g.touchscreen.touchStart(150,250);await g.touchscreen.touchMove(150,270);await w(150);const a=await shot();await g.touchscreen.touchMove(150,340);await w(700);const b=await shot();ok('pulling moves the figure',a!==b);await g.touchscreen.touchEnd();
+const go=()=>g.evaluate(()=>{const l=[...document.querySelectorAll('dialog .go')].filter(e=>e.offsetParent&&e.getBoundingClientRect().left>=0&&e.getBoundingClientRect().right<=innerWidth);l.pop()?.click()});console.log('1',await head());await go();await w(1200);console.log('2',await head());await g.screenshot({path:'/tmp/rk/s/film-2.png'});
+await g.evaluate(()=>document.querySelector('#cl').click());await w(600);ok('closes back to the set',await g.evaluate(()=>!document.querySelector('dialog[open]')));await t.end();

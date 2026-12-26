@@ -1,0 +1,220 @@
+{
+ "id": "svend",
+ "name": "Svend press",
+ "grab": "The plates",
+ "n": 22,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your chest",
+   "p": "The orange glow is your chest. Drag the plates out and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Press two plates together",
+   "p": "Hold them flat between your palms at chest height.",
+   "at": 0,
+   "view": {
+    "x": 196,
+    "y": 136,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Squeeze the whole time",
+   "p": "The squeeze is the exercise. If you relax, they slip.",
+   "at": 0,
+   "view": {
+    "x": 206,
+    "y": 141,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Press straight out",
+   "p": "Keep squeezing until your arms are straight.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Come back slowly",
+   "p": "Take about three seconds, back to your chest, still squeezing.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Arms sinking",
+     "Keep the plates level with your chest.",
+     0
+    ],
+    [
+     "Leaning back",
+     "Stand tall and brace your middle.",
+     1
+    ],
+    [
+     "Shrugging",
+     "Keep your shoulders down.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    222.7,
+    140.1
+   ],
+   [
+    219.7,
+    140.2
+   ],
+   [
+    213.9,
+    140.5
+   ],
+   [
+    211.0,
+    140.6
+   ],
+   [
+    208.1,
+    140.7
+   ],
+   [
+    202.5,
+    140.9
+   ],
+   [
+    199.7,
+    140.9
+   ],
+   [
+    196.9,
+    140.9
+   ],
+   [
+    194.1,
+    140.8
+   ],
+   [
+    188.5,
+    140.6
+   ],
+   [
+    185.7,
+    140.3
+   ],
+   [
+    182.9,
+    140.1
+   ],
+   [
+    177.1,
+    139.3
+   ],
+   [
+    174.2,
+    138.9
+   ],
+   [
+    171.2,
+    138.3
+   ],
+   [
+    165.1,
+    137.1
+   ],
+   [
+    161.9,
+    136.4
+   ]
+  ],
+  [
+   [
+    168.4,
+    131.4
+   ],
+   [
+    165.5,
+    131.5
+   ],
+   [
+    159.9,
+    131.7
+   ],
+   [
+    157.2,
+    131.9
+   ],
+   [
+    154.6,
+    132.0
+   ],
+   [
+    149.6,
+    132.3
+   ],
+   [
+    147.1,
+    132.4
+   ],
+   [
+    144.7,
+    132.4
+   ],
+   [
+    142.4,
+    132.5
+   ],
+   [
+    137.9,
+    132.4
+   ],
+   [
+    135.7,
+    132.2
+   ],
+   [
+    133.5,
+    132.1
+   ],
+   [
+    129.4,
+    131.6
+   ],
+   [
+    127.4,
+    131.3
+   ],
+   [
+    125.5,
+    130.9
+   ],
+   [
+    121.9,
+    130.1
+   ],
+   [
+    120.3,
+    129.6
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "id": "sidebend",
+ "name": "Dumbbell side bend",
+ "grab": "The dumbbell",
+ "n": 26,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your side",
+   "p": "The orange glow is your side muscles. Drag the dumbbell up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Dumbbell in one hand",
+   "p": "Other hand by your head, feet hip width.",
+   "at": 0,
+   "view": {
+    "x": 143,
+    "y": 143,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Bend towards the weight",
+   "p": "Straight to the side. This is where you start.",
+   "at": 0,
+   "view": {
+    "x": 174,
+    "y": 151,
+    "z": 1.3
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pull yourself up",
+   "p": "Past straight, just a little.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Leaning forward",
+     "Move only sideways, as if between walls.",
+     0
+    ],
+    [
+     "Twisting",
+     "Keep your chest facing forward.",
+     1
+    ],
+    [
+     "Pushing your hips out",
+     "Keep them still and bend at your waist.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    104.2,
+    258.9
+   ],
+   [
+    105.5,
+    255.4
+   ],
+   [
+    106.2,
+    253.6
+   ],
+   [
+    107.8,
+    250.2
+   ],
+   [
+    108.6,
+    248.5
+   ],
+   [
+    110.4,
+    245.3
+   ],
+   [
+    111.4,
+    243.7
+   ],
+   [
+    113.4,
+    240.6
+   ],
+   [
+    114.5,
+    239.1
+   ],
+   [
+    116.7,
+    236.3
+   ],
+   [
+    119.1,
+    233.6
+   ],
+   [
+    120.3,
+    232.3
+   ],
+   [
+    122.9,
+    229.8
+   ],
+   [
+    124.2,
+    228.6
+   ],
+   [
+    127.0,
+    226.2
+   ],
+   [
+    128.5,
+    225.0
+   ],
+   [
+    131.4,
+    222.9
+   ]
+  ]
+ ]
+}

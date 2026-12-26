@@ -1,0 +1,220 @@
+{
+ "id": "cableshrug",
+ "name": "Cable shrug",
+ "grab": "The bar",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your upper traps",
+   "p": "The orange glow is your upper back, up to your neck. Drag the bar up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Pulley at the bottom",
+   "p": "Stand close, arms long.",
+   "at": 0,
+   "view": {
+    "x": 157,
+    "y": 262,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Neck long",
+   "p": "Look straight ahead.",
+   "at": 0,
+   "view": {
+    "x": 136,
+    "y": 161,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Shrug straight up",
+   "p": "Shoulders towards your ears. Hold for a second.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower it fully",
+   "p": "Take about three seconds, until you feel a stretch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Bending your elbows",
+     "Your arms are just hooks. Keep them long.",
+     0
+    ],
+    [
+     "Head poking forward",
+     "Keep your chin in and your neck long.",
+     1
+    ],
+    [
+     "Tiny movement",
+     "Go all the way up, and all the way down.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    106.9,
+    156.0
+   ],
+   [
+    106.7,
+    154.5
+   ],
+   [
+    106.7,
+    152.9
+   ],
+   [
+    106.7,
+    152.9
+   ],
+   [
+    106.6,
+    151.3
+   ],
+   [
+    106.6,
+    149.7
+   ],
+   [
+    106.6,
+    149.7
+   ],
+   [
+    106.7,
+    148.2
+   ],
+   [
+    106.8,
+    146.7
+   ],
+   [
+    106.9,
+    145.1
+   ],
+   [
+    107.1,
+    143.6
+   ],
+   [
+    107.1,
+    143.6
+   ],
+   [
+    107.3,
+    142.1
+   ],
+   [
+    107.6,
+    140.7
+   ],
+   [
+    107.6,
+    140.7
+   ],
+   [
+    107.9,
+    139.2
+   ],
+   [
+    108.3,
+    137.8
+   ]
+  ],
+  [
+   [
+    164.6,
+    166.7
+   ],
+   [
+    164.8,
+    165.2
+   ],
+   [
+    165.1,
+    163.7
+   ],
+   [
+    165.1,
+    163.7
+   ],
+   [
+    165.3,
+    162.1
+   ],
+   [
+    165.4,
+    160.6
+   ],
+   [
+    165.4,
+    160.6
+   ],
+   [
+    165.5,
+    159.0
+   ],
+   [
+    165.5,
+    157.5
+   ],
+   [
+    165.5,
+    155.9
+   ],
+   [
+    165.4,
+    154.4
+   ],
+   [
+    165.4,
+    154.4
+   ],
+   [
+    165.2,
+    152.8
+   ],
+   [
+    165.0,
+    151.3
+   ],
+   [
+    165.0,
+    151.3
+   ],
+   [
+    164.8,
+    149.7
+   ],
+   [
+    164.4,
+    148.2
+   ]
+  ]
+ ]
+}

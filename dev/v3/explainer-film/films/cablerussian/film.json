@@ -1,0 +1,220 @@
+{
+ "id": "cablerussian",
+ "name": "Cable Russian twist",
+ "grab": "The handle",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 428
+ },
+ "pages": [
+  {
+   "h": "It works your sides",
+   "p": "The orange glow is your side muscles. Drag the handle across and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Sit side on to the cable",
+   "p": "Low pulley, handle at your chest.",
+   "at": 0,
+   "view": {
+    "x": 197,
+    "y": 306,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lean back a little",
+   "p": "Feet flat, back long.",
+   "at": 0,
+   "view": {
+    "x": 256,
+    "y": 330,
+    "z": 1.3
+   },
+   "hi": 1
+  },
+  {
+   "h": "Turn away from the cable",
+   "p": "Your chest and hands turn together.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Only moving your arms",
+     "Turn your ribs, hands in front of you.",
+     0
+    ],
+    [
+     "Rounding your back",
+     "Sit tall and keep your chest up.",
+     1
+    ],
+    [
+     "Turning too far",
+     "Stop where your ribs stop.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    207.5,
+    303.1
+   ],
+   [
+    212.5,
+    302.9
+   ],
+   [
+    218.0,
+    303.0
+   ],
+   [
+    223.8,
+    303.1
+   ],
+   [
+    229.9,
+    303.5
+   ],
+   [
+    236.3,
+    304.0
+   ],
+   [
+    243.0,
+    304.6
+   ],
+   [
+    249.8,
+    305.4
+   ],
+   [
+    256.8,
+    306.3
+   ],
+   [
+    263.9,
+    307.3
+   ],
+   [
+    271.0,
+    308.5
+   ],
+   [
+    278.1,
+    309.7
+   ],
+   [
+    285.1,
+    311.1
+   ],
+   [
+    291.9,
+    312.6
+   ],
+   [
+    298.6,
+    314.2
+   ],
+   [
+    305.1,
+    315.8
+   ],
+   [
+    311.2,
+    317.5
+   ]
+  ],
+  [
+   [
+    187.3,
+    308.2
+   ],
+   [
+    189.0,
+    308.1
+   ],
+   [
+    191.4,
+    308.3
+   ],
+   [
+    194.2,
+    308.7
+   ],
+   [
+    197.6,
+    309.3
+   ],
+   [
+    201.5,
+    310.1
+   ],
+   [
+    205.9,
+    311.1
+   ],
+   [
+    210.7,
+    312.2
+   ],
+   [
+    216.0,
+    313.6
+   ],
+   [
+    221.6,
+    315.1
+   ],
+   [
+    227.5,
+    316.8
+   ],
+   [
+    233.7,
+    318.6
+   ],
+   [
+    240.1,
+    320.6
+   ],
+   [
+    246.7,
+    322.6
+   ],
+   [
+    253.4,
+    324.8
+   ],
+   [
+    260.2,
+    327.1
+   ],
+   [
+    267.0,
+    329.4
+   ]
+  ]
+ ]
+}

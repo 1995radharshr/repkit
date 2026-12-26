@@ -1,0 +1,150 @@
+{
+ "id": "cablekickback",
+ "name": "Cable triceps kickback",
+ "grab": "The handle",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works one arm at a time",
+   "p": "The orange glow is your triceps. Drag the handle back and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Hinge forward",
+   "p": "Facing a low cable, free hand on your thigh.",
+   "at": 0,
+   "view": {
+    "x": 121,
+    "y": 241,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Upper arm by your side",
+   "p": "Level with your back, elbow bent.",
+   "at": 0,
+   "view": {
+    "x": 127,
+    "y": 235,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Straighten your arm",
+   "p": "Squeeze for a second at the end.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds, back to 90 degrees. Then switch arms.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Elbow dropping",
+     "Keep your upper arm level with your back.",
+     0
+    ],
+    [
+     "Swinging your body",
+     "Only your forearm moves.",
+     1
+    ],
+    [
+     "Stopping short",
+     "Finish with your arm completely straight.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    129.4,
+    288.5
+   ],
+   [
+    124.6,
+    288.4
+   ],
+   [
+    119.9,
+    287.9
+   ],
+   [
+    115.3,
+    286.8
+   ],
+   [
+    110.8,
+    285.3
+   ],
+   [
+    106.4,
+    283.2
+   ],
+   [
+    102.3,
+    280.7
+   ],
+   [
+    98.3,
+    277.8
+   ],
+   [
+    94.6,
+    274.4
+   ],
+   [
+    91.2,
+    270.7
+   ],
+   [
+    88.1,
+    266.6
+   ],
+   [
+    85.4,
+    262.1
+   ],
+   [
+    83.1,
+    257.4
+   ],
+   [
+    81.1,
+    252.4
+   ],
+   [
+    79.6,
+    247.2
+   ],
+   [
+    78.5,
+    241.9
+   ],
+   [
+    78.1,
+    239.5
+   ]
+  ]
+ ]
+}

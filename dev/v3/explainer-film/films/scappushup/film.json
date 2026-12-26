@@ -1,0 +1,76 @@
+{
+ "id": "scappushup",
+ "name": "Scapular push-up",
+ "grab": "Your body",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It steadies your shoulders",
+   "p": "The orange glow is the muscle on the side of your ribs. Drag your body up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Start like a push-up",
+   "p": "Arms straight, hands under your shoulders.",
+   "at": 0,
+   "view": {
+    "x": 165,
+    "y": 229,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Elbows stay locked",
+   "p": "Only your shoulder blades move. It’s a tiny exercise.",
+   "at": 0,
+   "view": {
+    "x": 176,
+    "y": 228,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Push the floor away",
+   "p": "Spread your shoulder blades and round your upper back.",
+   "play": "pull"
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Let your chest sink between your shoulders, arms still straight.",
+   "play": "rise",
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Bending your elbows",
+     "Keep them locked. Only your blades move.",
+     0
+    ],
+    [
+     "Hips sagging",
+     "Squeeze your glutes, stay in one line.",
+     1
+    ],
+    [
+     "Dropping your head",
+     "Keep your neck long and look at the floor.",
+     2
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "id": "goodmorning",
+ "name": "Good morning",
+ "grab": "The bar",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -102,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 450
+ },
+ "pages": [
+  {
+   "h": "It works your hamstrings",
+   "p": "The orange glow is your hamstrings, with help from your glutes and lower back. Drag the bar and watch it move.",
+   "play": "rep"
+  },
+  {
+   "h": "Bar on your upper back",
+   "p": "Start light. Knees soft, big breath in.",
+   "at": 1,
+   "view": {
+    "x": 180,
+    "y": 107,
+    "z": 1.5
+   }
+  },
+  {
+   "h": "Push your hips back",
+   "p": "Flat back, soft knees. Take about three seconds.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Chest nearly level",
+   "p": "Go only as low as your back stays flat.",
+   "at": 0,
+   "view": {
+    "x": 180,
+    "y": 214,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Drive your hips forward",
+   "p": "Until you’re standing tall.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Rounding your back",
+     "Keep your chest proud and your back flat.",
+     0
+    ],
+    [
+     "Turning it into a squat",
+     "Hips go back, not down.",
+     1
+    ],
+    [
+     "Dropping too far",
+     "Stop when you feel the stretch.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    195.8,
+    196.0
+   ],
+   [
+    196.7,
+    186.8
+   ],
+   [
+    197.2,
+    177.7
+   ],
+   [
+    197.2,
+    169.0
+   ],
+   [
+    196.8,
+    160.7
+   ],
+   [
+    196.0,
+    152.5
+   ],
+   [
+    194.9,
+    144.7
+   ],
+   [
+    193.3,
+    137.3
+   ],
+   [
+    191.3,
+    130.3
+   ],
+   [
+    189.0,
+    123.8
+   ],
+   [
+    186.3,
+    117.9
+   ],
+   [
+    183.4,
+    112.5
+   ],
+   [
+    180.1,
+    107.6
+   ],
+   [
+    176.6,
+    103.3
+   ],
+   [
+    173.0,
+    99.6
+   ],
+   [
+    169.1,
+    96.4
+   ],
+   [
+    165.1,
+    93.9
+   ]
+  ],
+  [
+   [
+    254.9,
+    206.6
+   ],
+   [
+    255.6,
+    197.2
+   ],
+   [
+    255.9,
+    188.2
+   ],
+   [
+    255.7,
+    179.5
+   ],
+   [
+    255.1,
+    171.1
+   ],
+   [
+    254.4,
+    162.9
+   ],
+   [
+    253.2,
+    155.0
+   ],
+   [
+    251.7,
+    147.7
+   ],
+   [
+    249.7,
+    140.7
+   ],
+   [
+    247.4,
+    134.3
+   ],
+   [
+    244.8,
+    128.3
+   ],
+   [
+    241.8,
+    122.9
+   ],
+   [
+    238.6,
+    118.0
+   ],
+   [
+    235.1,
+    113.7
+   ],
+   [
+    231.5,
+    110.0
+   ],
+   [
+    227.6,
+    106.9
+   ],
+   [
+    223.6,
+    104.3
+   ]
+  ]
+ ],
+ "still": 0
+}

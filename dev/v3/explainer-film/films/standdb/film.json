@@ -1,0 +1,220 @@
+{
+ "id": "standdb",
+ "name": "Standing dumbbell press",
+ "grab": "The dumbbells",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -92,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your shoulders",
+   "p": "The orange glow is your front and side shoulders. Drag the dumbbells up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Start at ear level",
+   "p": "Palms facing forward, elbows a little in front.",
+   "at": 0,
+   "view": {
+    "x": 189,
+    "y": 167,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Shoulders down, core tight",
+   "p": "Squeeze your glutes before you press.",
+   "at": 0,
+   "view": {
+    "x": 201,
+    "y": 214,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Press up and slightly in",
+   "p": "Stop just before they touch.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, back to ear level.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Leaning back",
+     "Squeeze your glutes, ribs down.",
+     0
+    ],
+    [
+     "Elbows behind you",
+     "Keep them a little in front of your body.",
+     1
+    ],
+    [
+     "Stopping short",
+     "Finish with straight arms every time.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    255.8,
+    149.3
+   ],
+   [
+    256.2,
+    145.7
+   ],
+   [
+    256.5,
+    141.2
+   ],
+   [
+    256.8,
+    135.8
+   ],
+   [
+    257.0,
+    129.2
+   ],
+   [
+    256.8,
+    121.3
+   ],
+   [
+    256.1,
+    112.2
+   ],
+   [
+    254.7,
+    102.2
+   ],
+   [
+    252.6,
+    91.9
+   ],
+   [
+    249.7,
+    82.3
+   ],
+   [
+    246.5,
+    73.9
+   ],
+   [
+    243.0,
+    67.3
+   ],
+   [
+    239.8,
+    62.1
+   ],
+   [
+    236.7,
+    58.4
+   ],
+   [
+    234.0,
+    55.6
+   ],
+   [
+    231.7,
+    53.9
+   ],
+   [
+    229.6,
+    53.0
+   ]
+  ],
+  [
+   [
+    121.5,
+    133.7
+   ],
+   [
+    120.4,
+    129.8
+   ],
+   [
+    119.4,
+    125.2
+   ],
+   [
+    118.4,
+    119.7
+   ],
+   [
+    117.9,
+    113.0
+   ],
+   [
+    118.0,
+    105.1
+   ],
+   [
+    119.1,
+    96.2
+   ],
+   [
+    121.6,
+    86.6
+   ],
+   [
+    125.8,
+    77.1
+   ],
+   [
+    131.2,
+    68.4
+   ],
+   [
+    137.5,
+    61.2
+   ],
+   [
+    144.0,
+    55.7
+   ],
+   [
+    150.2,
+    51.7
+   ],
+   [
+    155.9,
+    48.9
+   ],
+   [
+    160.8,
+    47.1
+   ],
+   [
+    165.1,
+    46.1
+   ],
+   [
+    168.7,
+    45.8
+   ]
+  ]
+ ]
+}

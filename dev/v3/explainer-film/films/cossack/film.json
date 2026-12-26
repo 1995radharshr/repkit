@@ -1,0 +1,220 @@
+{
+ "id": "cossack",
+ "name": "Cossack squat",
+ "grab": "Your body",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -90,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 450
+ },
+ "pages": [
+  {
+   "h": "It works your thighs",
+   "p": "The orange glow is the front and inside of your thighs. Drag your body and watch it move.",
+   "play": "rep"
+  },
+  {
+   "h": "Stand very wide",
+   "p": "Toes turned out a little, hands together in front.",
+   "at": 1,
+   "view": {
+    "x": 186,
+    "y": 399,
+    "z": 1.2
+   }
+  },
+  {
+   "h": "Sink into one hip",
+   "p": "Take about three seconds. Your other leg stays straight.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "One deep, one long",
+   "p": "Heel down on the bent side, toes up on the straight side.",
+   "at": 0,
+   "view": {
+    "x": 224,
+    "y": 361,
+    "z": 1.3
+   },
+   "hi": 1
+  },
+  {
+   "h": "Push back to the middle",
+   "p": "Then go to the other side.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Heel lifting",
+     "Only go as deep as your heel stays down.",
+     0
+    ],
+    [
+     "Folding over",
+     "Keep your chest up.",
+     1
+    ],
+    [
+     "Bending your straight leg",
+     "Keep it long and feel the stretch.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    315.5,
+    306.9
+   ],
+   [
+    309.5,
+    301.1
+   ],
+   [
+    303.4,
+    295.3
+   ],
+   [
+    297.4,
+    289.5
+   ],
+   [
+    291.4,
+    283.7
+   ],
+   [
+    285.3,
+    277.9
+   ],
+   [
+    279.3,
+    272.2
+   ],
+   [
+    273.2,
+    266.4
+   ],
+   [
+    267.2,
+    260.6
+   ],
+   [
+    261.2,
+    254.8
+   ],
+   [
+    255.1,
+    249.0
+   ],
+   [
+    249.1,
+    243.2
+   ],
+   [
+    243.0,
+    237.4
+   ],
+   [
+    237.0,
+    231.6
+   ],
+   [
+    230.9,
+    225.8
+   ],
+   [
+    224.9,
+    220.1
+   ],
+   [
+    218.8,
+    214.3
+   ]
+  ],
+  [
+   [
+    261.0,
+    298.8
+   ],
+   [
+    255.0,
+    293.4
+   ],
+   [
+    248.9,
+    288.0
+   ],
+   [
+    242.8,
+    282.5
+   ],
+   [
+    236.8,
+    277.1
+   ],
+   [
+    230.7,
+    271.7
+   ],
+   [
+    224.6,
+    266.3
+   ],
+   [
+    218.6,
+    260.9
+   ],
+   [
+    212.5,
+    255.4
+   ],
+   [
+    206.4,
+    250.0
+   ],
+   [
+    200.4,
+    244.6
+   ],
+   [
+    194.3,
+    239.2
+   ],
+   [
+    188.3,
+    233.8
+   ],
+   [
+    182.2,
+    228.3
+   ],
+   [
+    176.1,
+    222.9
+   ],
+   [
+    170.1,
+    217.5
+   ],
+   [
+    164.0,
+    212.1
+   ]
+  ]
+ ],
+ "still": 0
+}

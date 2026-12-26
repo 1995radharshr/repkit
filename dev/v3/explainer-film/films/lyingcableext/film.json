@@ -1,0 +1,220 @@
+{
+ "id": "lyingcableext",
+ "name": "Lying cable triceps extension",
+ "grab": "The bar",
+ "n": 27,
+ "each": 11,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 364
+ },
+ "pages": [
+  {
+   "h": "It works your triceps",
+   "p": "The orange glow is your triceps. Drag the bar up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Head towards the cable",
+   "p": "Lie on a bench, pulley at the bottom behind you.",
+   "at": 0,
+   "view": {
+    "x": 150,
+    "y": 296,
+    "z": 1.2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Upper arms stay still",
+   "p": "Only your elbows bend, like a hinge.",
+   "at": 0,
+   "view": {
+    "x": 187,
+    "y": 253,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Straighten your arms",
+   "p": "The cable keeps pulling, even at the top.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, back towards your forehead.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Turning it into a press",
+     "Upper arms point at the ceiling.",
+     0
+    ],
+    [
+     "Elbows flaring out",
+     "Keep them close, pointing forward.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Bend your elbows all the way each time.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    225.8,
+    266.7
+   ],
+   [
+    227.0,
+    261.7
+   ],
+   [
+    227.4,
+    259.1
+   ],
+   [
+    227.8,
+    254.1
+   ],
+   [
+    227.8,
+    251.5
+   ],
+   [
+    227.4,
+    246.5
+   ],
+   [
+    226.4,
+    241.8
+   ],
+   [
+    225.7,
+    239.5
+   ],
+   [
+    223.9,
+    235.2
+   ],
+   [
+    221.6,
+    231.2
+   ],
+   [
+    220.2,
+    229.5
+   ],
+   [
+    217.2,
+    226.3
+   ],
+   [
+    213.8,
+    223.7
+   ],
+   [
+    212.0,
+    222.6
+   ],
+   [
+    208.1,
+    220.9
+   ],
+   [
+    206.1,
+    220.3
+   ],
+   [
+    200.6,
+    219.9
+   ]
+  ],
+  [
+   [
+    201.7,
+    258.1
+   ],
+   [
+    202.9,
+    253.1
+   ],
+   [
+    203.3,
+    250.6
+   ],
+   [
+    203.8,
+    245.5
+   ],
+   [
+    203.7,
+    242.9
+   ],
+   [
+    203.3,
+    238.0
+   ],
+   [
+    202.3,
+    233.2
+   ],
+   [
+    201.6,
+    230.9
+   ],
+   [
+    199.8,
+    226.6
+   ],
+   [
+    197.5,
+    222.7
+   ],
+   [
+    196.1,
+    220.9
+   ],
+   [
+    193.1,
+    217.7
+   ],
+   [
+    189.7,
+    215.1
+   ],
+   [
+    187.9,
+    214.0
+   ],
+   [
+    184.0,
+    212.3
+   ],
+   [
+    182.0,
+    211.7
+   ],
+   [
+    174.9,
+    210.7
+   ]
+  ]
+ ]
+}

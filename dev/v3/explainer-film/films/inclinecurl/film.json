@@ -1,0 +1,220 @@
+{
+ "id": "inclinecurl",
+ "name": "Incline dumbbell curl",
+ "grab": "The dumbbells",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -108,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 395
+ },
+ "pages": [
+  {
+   "h": "It works your biceps",
+   "p": "The orange glow is your biceps. Drag them up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Lean back on the bench",
+   "p": "Set it to about 55 degrees, head and back on the pad.",
+   "at": 0,
+   "view": {
+    "x": 226,
+    "y": 201,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Let your arms hang",
+   "p": "Straight down, behind your body.",
+   "at": 0,
+   "view": {
+    "x": 249,
+    "y": 256,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl, elbows still",
+   "p": "Turn your palms up as you go.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower it slowly",
+   "p": "Take about three seconds, until your arms are straight.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Elbows drifting forward",
+     "Keep them pointing at the floor.",
+     0
+    ],
+    [
+     "Coming off the bench",
+     "Your back stays on the pad.",
+     1
+    ],
+    [
+     "Not lowering all the way",
+     "Start each one from straight arms.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    292.3,
+    228.9
+   ],
+   [
+    294.4,
+    229.0
+   ],
+   [
+    297.9,
+    228.6
+   ],
+   [
+    301.4,
+    227.8
+   ],
+   [
+    304.5,
+    226.8
+   ],
+   [
+    307.0,
+    225.7
+   ],
+   [
+    308.7,
+    224.8
+   ],
+   [
+    309.5,
+    224.2
+   ],
+   [
+    309.5,
+    224.1
+   ],
+   [
+    308.7,
+    224.5
+   ],
+   [
+    307.1,
+    225.3
+   ],
+   [
+    304.6,
+    226.4
+   ],
+   [
+    301.5,
+    227.7
+   ],
+   [
+    297.8,
+    228.7
+   ],
+   [
+    293.9,
+    229.3
+   ],
+   [
+    290.4,
+    229.6
+   ],
+   [
+    289.7,
+    229.6
+   ]
+  ],
+  [
+   [
+    211.9,
+    214.5
+   ],
+   [
+    209.5,
+    213.7
+   ],
+   [
+    205.7,
+    212.0
+   ],
+   [
+    201.9,
+    209.9
+   ],
+   [
+    198.6,
+    207.7
+   ],
+   [
+    195.9,
+    205.7
+   ],
+   [
+    194.0,
+    204.2
+   ],
+   [
+    192.8,
+    203.2
+   ],
+   [
+    192.4,
+    203.1
+   ],
+   [
+    192.7,
+    203.6
+   ],
+   [
+    193.7,
+    204.9
+   ],
+   [
+    195.4,
+    206.8
+   ],
+   [
+    197.8,
+    209.0
+   ],
+   [
+    200.7,
+    211.3
+   ],
+   [
+    204.0,
+    213.2
+   ],
+   [
+    206.9,
+    214.6
+   ],
+   [
+    207.2,
+    214.8
+   ]
+  ]
+ ]
+}

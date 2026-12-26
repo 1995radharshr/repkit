@@ -1,0 +1,220 @@
+{
+ "id": "gbridge",
+ "name": "Glute bridge",
+ "grab": "Your hips",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your glutes",
+   "p": "The orange glow is your glutes. Drag your hips up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Lie back, feet flat",
+   "p": "Heels about a hand from your glutes.",
+   "at": 0,
+   "view": {
+    "x": 114,
+    "y": 266,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Arms on the floor",
+   "p": "Shoulders and head stay down.",
+   "at": 0,
+   "view": {
+    "x": 259,
+    "y": 258,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Drive your hips up",
+   "p": "Squeeze your glutes until your body is one straight line.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, until you nearly touch the floor.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Arching your lower back",
+     "Ribs down. Lift with your glutes.",
+     0
+    ],
+    [
+     "Stopping too low",
+     "Lift until you make one straight line.",
+     1
+    ],
+    [
+     "Feet too far away",
+     "Bring them closer, so your glutes work.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    181.2,
+    266.5
+   ],
+   [
+    181.2,
+    263.2
+   ],
+   [
+    181.2,
+    259.9
+   ],
+   [
+    181.2,
+    259.9
+   ],
+   [
+    181.4,
+    256.7
+   ],
+   [
+    181.7,
+    253.4
+   ],
+   [
+    181.7,
+    253.4
+   ],
+   [
+    182.1,
+    250.1
+   ],
+   [
+    182.6,
+    246.9
+   ],
+   [
+    183.2,
+    243.7
+   ],
+   [
+    184.0,
+    240.5
+   ],
+   [
+    184.0,
+    240.5
+   ],
+   [
+    184.8,
+    237.3
+   ],
+   [
+    185.8,
+    234.1
+   ],
+   [
+    185.8,
+    234.1
+   ],
+   [
+    186.9,
+    231.0
+   ],
+   [
+    188.1,
+    228.0
+   ]
+  ],
+  [
+   [
+    168.5,
+    263.1
+   ],
+   [
+    168.4,
+    259.8
+   ],
+   [
+    168.5,
+    256.5
+   ],
+   [
+    168.5,
+    256.5
+   ],
+   [
+    168.6,
+    253.3
+   ],
+   [
+    168.9,
+    250.0
+   ],
+   [
+    168.9,
+    250.0
+   ],
+   [
+    169.3,
+    246.7
+   ],
+   [
+    169.8,
+    243.5
+   ],
+   [
+    170.5,
+    240.2
+   ],
+   [
+    171.2,
+    237.0
+   ],
+   [
+    171.2,
+    237.0
+   ],
+   [
+    172.1,
+    233.9
+   ],
+   [
+    173.1,
+    230.7
+   ],
+   [
+    173.1,
+    230.7
+   ],
+   [
+    174.2,
+    227.6
+   ],
+   [
+    175.4,
+    224.6
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "id": "nordic",
+ "name": "Nordic curl",
+ "grab": "Your body",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -89,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your hamstrings",
+   "p": "The orange glow is your hamstrings. Drag your body and watch it move.",
+   "play": "rep"
+  },
+  {
+   "h": "Kneel, ankles held",
+   "p": "A pad, a strap or a partner. One straight line from knees to head.",
+   "at": 1,
+   "view": {
+    "x": 117,
+    "y": 325,
+    "z": 1.5
+   }
+  },
+  {
+   "h": "As slowly as you can",
+   "p": "Your body stays straight. Your hamstrings are the brakes.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Catch yourself",
+   "p": "Use your hands for the last part.",
+   "at": 0,
+   "view": {
+    "x": 299,
+    "y": 326,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Push back up",
+   "p": "Help with your hands as much as you need.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Bending at your hips",
+     "One straight line from knees to head.",
+     0
+    ],
+    [
+     "Dropping fast",
+     "Fight it. The slow part is the exercise.",
+     1
+    ],
+    [
+     "Arching your back",
+     "Squeeze your glutes and tuck your ribs.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    281.3,
+    252.5
+   ],
+   [
+    275.8,
+    243.9
+   ],
+   [
+    271.0,
+    234.9
+   ],
+   [
+    265.6,
+    226.3
+   ],
+   [
+    259.7,
+    218.1
+   ],
+   [
+    253.2,
+    210.3
+   ],
+   [
+    246.3,
+    203.1
+   ],
+   [
+    238.8,
+    196.3
+   ],
+   [
+    230.9,
+    190.2
+   ],
+   [
+    222.6,
+    184.6
+   ],
+   [
+    213.9,
+    179.7
+   ],
+   [
+    204.9,
+    175.3
+   ],
+   [
+    195.6,
+    171.7
+   ],
+   [
+    186.0,
+    168.7
+   ],
+   [
+    176.3,
+    166.4
+   ],
+   [
+    166.3,
+    164.8
+   ],
+   [
+    156.3,
+    163.9
+   ]
+  ],
+  [
+   [
+    303.1,
+    263.0
+   ],
+   [
+    297.3,
+    254.3
+   ],
+   [
+    292.5,
+    245.3
+   ],
+   [
+    287.2,
+    236.6
+   ],
+   [
+    281.2,
+    228.4
+   ],
+   [
+    274.8,
+    220.7
+   ],
+   [
+    267.8,
+    213.4
+   ],
+   [
+    260.3,
+    206.7
+   ],
+   [
+    252.4,
+    200.5
+   ],
+   [
+    244.1,
+    195.0
+   ],
+   [
+    235.4,
+    190.0
+   ],
+   [
+    226.4,
+    185.7
+   ],
+   [
+    217.1,
+    182.0
+   ],
+   [
+    207.5,
+    179.1
+   ],
+   [
+    197.8,
+    176.8
+   ],
+   [
+    187.9,
+    175.2
+   ],
+   [
+    177.8,
+    174.3
+   ]
+  ]
+ ],
+ "still": 6
+}

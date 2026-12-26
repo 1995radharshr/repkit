@@ -1,0 +1,220 @@
+{
+ "id": "shrug",
+ "name": "Dumbbell shrug",
+ "grab": "The dumbbells",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your upper traps",
+   "p": "The orange glow is your upper back, up to your neck. Drag the dumbbells up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Stand tall, arms long",
+   "p": "Palms facing your sides.",
+   "at": 0,
+   "view": {
+    "x": 202,
+    "y": 230,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Neck long",
+   "p": "Look straight ahead.",
+   "at": 0,
+   "view": {
+    "x": 196,
+    "y": 99,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Shrug straight up",
+   "p": "Shoulders towards your ears. Hold for a second.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower it fully",
+   "p": "Take about three seconds, until you feel a stretch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Bending your elbows",
+     "Your arms are just hooks. Keep them long.",
+     0
+    ],
+    [
+     "Head poking forward",
+     "Keep your chin in and your neck long.",
+     1
+    ],
+    [
+     "Tiny movement",
+     "Go all the way up, and all the way down.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    154.1,
+    94.0
+   ],
+   [
+    153.9,
+    92.1
+   ],
+   [
+    153.7,
+    90.2
+   ],
+   [
+    153.7,
+    90.2
+   ],
+   [
+    153.6,
+    88.2
+   ],
+   [
+    153.6,
+    86.3
+   ],
+   [
+    153.6,
+    86.3
+   ],
+   [
+    153.6,
+    84.4
+   ],
+   [
+    153.7,
+    82.5
+   ],
+   [
+    153.9,
+    80.6
+   ],
+   [
+    154.1,
+    78.8
+   ],
+   [
+    154.1,
+    78.8
+   ],
+   [
+    154.4,
+    76.9
+   ],
+   [
+    154.7,
+    75.1
+   ],
+   [
+    154.7,
+    75.1
+   ],
+   [
+    155.1,
+    73.3
+   ],
+   [
+    155.6,
+    71.6
+   ]
+  ],
+  [
+   [
+    237.3,
+    103.9
+   ],
+   [
+    237.7,
+    102.1
+   ],
+   [
+    238.0,
+    100.2
+   ],
+   [
+    238.0,
+    100.2
+   ],
+   [
+    238.2,
+    98.3
+   ],
+   [
+    238.4,
+    96.4
+   ],
+   [
+    238.4,
+    96.4
+   ],
+   [
+    238.5,
+    94.5
+   ],
+   [
+    238.5,
+    92.6
+   ],
+   [
+    238.4,
+    90.7
+   ],
+   [
+    238.3,
+    88.8
+   ],
+   [
+    238.3,
+    88.8
+   ],
+   [
+    238.1,
+    86.9
+   ],
+   [
+    237.8,
+    85.0
+   ],
+   [
+    237.8,
+    85.0
+   ],
+   [
+    237.4,
+    83.2
+   ],
+   [
+    237.0,
+    81.3
+   ]
+  ]
+ ]
+}

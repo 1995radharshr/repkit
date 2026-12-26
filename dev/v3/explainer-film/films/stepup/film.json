@@ -1,0 +1,151 @@
+{
+ "id": "stepup",
+ "name": "Step-up",
+ "grab": "Your body",
+ "n": 33,
+ "each": 17,
+ "w": 393,
+ "h": 470,
+ "still": 0,
+ "travel": -86,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your thighs",
+   "p": "The orange glow is the leg doing the work. Drag up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Whole foot on the box",
+   "p": "Heel too. The box should be about knee height or lower.",
+   "at": 0,
+   "view": {
+    "x": 184,
+    "y": 344,
+    "z": 2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hold the weights still",
+   "p": "Arms straight, one kettlebell in each hand.",
+   "at": 0,
+   "view": {
+    "x": 202,
+    "y": 284,
+    "z": 2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Drive through your heel",
+   "p": "Stand up tall. Let the front leg do it all.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Step down slowly",
+   "p": "Take about three seconds. Finish one leg, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Pushing off the floor",
+     "The front leg does the lifting.",
+     0
+    ],
+    [
+     "Folding forward",
+     "Lean a little, but keep your chest up.",
+     1
+    ],
+    [
+     "Heel hanging off",
+     "Put your whole foot on the box.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    251.5,
+    260.4
+   ],
+   [
+    249.5,
+    257.7
+   ],
+   [
+    246.9,
+    253.9
+   ],
+   [
+    243.6,
+    249.2
+   ],
+   [
+    239.8,
+    243.7
+   ],
+   [
+    235.5,
+    237.6
+   ],
+   [
+    231.0,
+    231.1
+   ],
+   [
+    226.2,
+    224.3
+   ],
+   [
+    221.3,
+    217.3
+   ],
+   [
+    216.4,
+    210.3
+   ],
+   [
+    211.6,
+    203.5
+   ],
+   [
+    207.1,
+    196.9
+   ],
+   [
+    202.8,
+    190.9
+   ],
+   [
+    199.0,
+    185.4
+   ],
+   [
+    195.7,
+    180.7
+   ],
+   [
+    193.0,
+    176.9
+   ],
+   [
+    191.1,
+    174.1
+   ]
+  ]
+ ]
+}

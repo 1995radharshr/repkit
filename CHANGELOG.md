@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.0 (26 Dec 2026)
+- New app in a new look: three pages (Today, My Plan, Me), white and quiet, 3D gym equipment as the picture on each page. Red only marks where you are, finished things are black iron.
+- Today: one exercise at a time, number wheels for weight and reps filled in from your last session, one tap per set, rest shown on the equipment, swap, notes and extra sets one step away.
+- My Plan: a barbell with a plate for every workout of the week, training days, scheduling and your own plans.
+- Me: progress, calendar, best sets, body data, cardio, backup and settings in one place.
+- All 278 exercises explained in 3D: a film you pull with your finger, the working muscle glowing orange, six short pages with the three easy mistakes. It opens from the exercise's name and from the library.
+- Exercise library by muscle with 3D figures instead of photos, search by name, muscle or equipment. It opens from Me and when you add an exercise.
+- First-run questions build a plan from your goal, days, time, equipment and experience.
+- Offline helper: new version name so phones update, the app opens from its saved copy when the signal is weak, and the last six opened films stay on the phone.
+- New home screen icon (phones that already have RepKit on the home screen keep the old one until it is added again).
+- Logic carried over line for line from 2.1.0: saving, records, auto progression, plans, voice lines, Google sign-in and cloud storage. Saved data format unchanged; checked with 2.1.0 and 3.0.0 reading the same data, both ways, and with an update from 2.1.0 in place.
+- The 2.x photos stay in `img/` but are no longer used. 2.1.0 is kept as the branch `v2.1.0`.
+
 ## 2.1.0 (24 Dec 2026)
 - The 6 Day plan is now "6 Day PPL": Push, Pull, Legs, Push, Pull, Legs (Sunday rest), 21–22 sets a day, starting weights filled in, rep ranges per exercise. The plan keeps its id, so your next day and schedules carry over; old 6 Day workouts stay in history.
 - Auto progression: targets come from your last session (needs two logged sets). Top of the range on every set: one step heavier, reps back to the bottom. Inside the range: one more rep. Below the range: same weight. Below it two sessions running: one step lighter. Bodyweight +1 rep, holds +5 s. Machine step sizes come from the plan (4.5 kg stacks, 5 kg machines, 2 kg kettlebells, else 2.5 kg). Settings > Auto progression turns it off; Today lists each exercise's next target.

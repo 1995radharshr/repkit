@@ -1,0 +1,150 @@
+{
+ "id": "dbrow",
+ "name": "One-arm dumbbell row",
+ "grab": "The dumbbell",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 382
+ },
+ "pages": [
+  {
+   "h": "It works your back",
+   "p": "The orange glow is your lat. Drag the dumbbell up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Hand and knee on bench",
+   "p": "Your other foot is out to the side, flat on the floor.",
+   "at": 0,
+   "view": {
+    "x": 207,
+    "y": 223,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Flat back, square hips",
+   "p": "Your back should be flat enough to rest a cup on.",
+   "at": 0,
+   "view": {
+    "x": 222,
+    "y": 141,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pull it to your hip",
+   "p": "Think elbow back, not hand up.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower it slowly",
+   "p": "Take about three seconds, to a full stretch. Then switch arms.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Twisting to lift it",
+     "Keep your chest facing the floor.",
+     0
+    ],
+    [
+     "Rounding your back",
+     "Brace first. If it still rounds, go lighter.",
+     1
+    ],
+    [
+     "Pulling to your chest",
+     "Bring it back to your hip instead.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    296.6,
+    217.1
+   ],
+   [
+    289.2,
+    211.8
+   ],
+   [
+    281.8,
+    205.2
+   ],
+   [
+    274.6,
+    197.4
+   ],
+   [
+    267.6,
+    187.8
+   ],
+   [
+    261.5,
+    176.9
+   ],
+   [
+    256.7,
+    164.8
+   ],
+   [
+    253.7,
+    151.9
+   ],
+   [
+    252.5,
+    139.1
+   ],
+   [
+    252.7,
+    127.1
+   ],
+   [
+    253.8,
+    116.6
+   ],
+   [
+    255.7,
+    107.8
+   ],
+   [
+    257.4,
+    100.9
+   ],
+   [
+    258.4,
+    95.7
+   ],
+   [
+    258.8,
+    92.1
+   ],
+   [
+    258.4,
+    89.8
+   ],
+   [
+    257.2,
+    88.9
+   ]
+  ]
+ ]
+}

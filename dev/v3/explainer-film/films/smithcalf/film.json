@@ -1,0 +1,220 @@
+{
+ "id": "smithcalf",
+ "name": "Smith machine calf raise",
+ "grab": "The bar",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your calves",
+   "p": "The orange glow is your calves. Drag the bar up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "On the balls of your feet",
+   "p": "Bar on your upper back, heels free.",
+   "at": 0,
+   "view": {
+    "x": 207,
+    "y": 394,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Stand tall",
+   "p": "Knees straight but not locked.",
+   "at": 0,
+   "view": {
+    "x": 214,
+    "y": 269,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Rise all the way up",
+   "p": "Stop on your toes and squeeze for a second.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, until you feel a stretch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Tiny movement",
+     "Go all the way up, and all the way down.",
+     0
+    ],
+    [
+     "Bending your knees",
+     "Keep them still. Only your heels move.",
+     1
+    ],
+    [
+     "Ankles rolling out",
+     "Keep your weight over your big toes.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    191.8,
+    391.9
+   ],
+   [
+    192.3,
+    389.7
+   ],
+   [
+    192.9,
+    387.5
+   ],
+   [
+    192.9,
+    387.5
+   ],
+   [
+    193.5,
+    385.4
+   ],
+   [
+    194.3,
+    383.3
+   ],
+   [
+    194.3,
+    383.3
+   ],
+   [
+    195.2,
+    381.3
+   ],
+   [
+    196.2,
+    379.5
+   ],
+   [
+    197.2,
+    377.8
+   ],
+   [
+    198.3,
+    376.1
+   ],
+   [
+    198.3,
+    376.1
+   ],
+   [
+    199.5,
+    374.7
+   ],
+   [
+    200.8,
+    373.4
+   ],
+   [
+    200.8,
+    373.4
+   ],
+   [
+    202.1,
+    372.2
+   ],
+   [
+    203.4,
+    371.2
+   ]
+  ],
+  [
+   [
+    222.9,
+    395.3
+   ],
+   [
+    223.3,
+    393.0
+   ],
+   [
+    223.9,
+    390.9
+   ],
+   [
+    223.9,
+    390.9
+   ],
+   [
+    224.6,
+    388.7
+   ],
+   [
+    225.4,
+    386.7
+   ],
+   [
+    225.4,
+    386.7
+   ],
+   [
+    226.2,
+    384.7
+   ],
+   [
+    227.2,
+    382.9
+   ],
+   [
+    228.3,
+    381.1
+   ],
+   [
+    229.4,
+    379.5
+   ],
+   [
+    229.4,
+    379.5
+   ],
+   [
+    230.6,
+    378.0
+   ],
+   [
+    231.8,
+    376.7
+   ],
+   [
+    231.8,
+    376.7
+   ],
+   [
+    233.1,
+    375.6
+   ],
+   [
+    234.4,
+    374.6
+   ]
+  ]
+ ]
+}

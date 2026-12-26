@@ -1,0 +1,220 @@
+{
+ "id": "donkey",
+ "name": "Donkey calf raise",
+ "grab": "Your heels",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 360
+ },
+ "pages": [
+  {
+   "h": "It works your calves",
+   "p": "The orange glow is your calves. Drag your heels up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Hinge forward",
+   "p": "Hands on the support, balls of your feet on the block.",
+   "at": 0,
+   "view": {
+    "x": 197,
+    "y": 336,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Legs straight, back flat",
+   "p": "The pad rests on your lower back.",
+   "at": 0,
+   "view": {
+    "x": 198,
+    "y": 201,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Rise all the way up",
+   "p": "Stop on your toes and squeeze for a second.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, until you feel a stretch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Tiny movement",
+     "Go all the way up, and all the way down.",
+     0
+    ],
+    [
+     "Bending your knees",
+     "Keep them still. Only your heels move.",
+     1
+    ],
+    [
+     "Rounding your back",
+     "Keep it flat from hips to shoulders.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    185.7,
+    333.0
+   ],
+   [
+    186.4,
+    330.6
+   ],
+   [
+    187.3,
+    328.2
+   ],
+   [
+    187.3,
+    328.2
+   ],
+   [
+    188.3,
+    325.9
+   ],
+   [
+    189.5,
+    323.7
+   ],
+   [
+    189.5,
+    323.7
+   ],
+   [
+    190.8,
+    321.6
+   ],
+   [
+    192.2,
+    319.6
+   ],
+   [
+    193.8,
+    317.8
+   ],
+   [
+    195.5,
+    316.1
+   ],
+   [
+    195.5,
+    316.1
+   ],
+   [
+    197.3,
+    314.5
+   ],
+   [
+    199.1,
+    313.1
+   ],
+   [
+    199.1,
+    313.1
+   ],
+   [
+    201.1,
+    311.9
+   ],
+   [
+    203.1,
+    310.9
+   ]
+  ],
+  [
+   [
+    208.5,
+    339.3
+   ],
+   [
+    209.2,
+    336.9
+   ],
+   [
+    210.1,
+    334.5
+   ],
+   [
+    210.1,
+    334.5
+   ],
+   [
+    211.1,
+    332.3
+   ],
+   [
+    212.3,
+    330.1
+   ],
+   [
+    212.3,
+    330.1
+   ],
+   [
+    213.6,
+    328.0
+   ],
+   [
+    215.0,
+    326.0
+   ],
+   [
+    216.6,
+    324.1
+   ],
+   [
+    218.3,
+    322.4
+   ],
+   [
+    218.3,
+    322.4
+   ],
+   [
+    220.0,
+    320.9
+   ],
+   [
+    221.9,
+    319.5
+   ],
+   [
+    221.9,
+    319.5
+   ],
+   [
+    223.9,
+    318.2
+   ],
+   [
+    225.9,
+    317.2
+   ]
+  ]
+ ]
+}

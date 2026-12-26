@@ -1,0 +1,75 @@
+{
+ "id": "ohhold",
+ "name": "Overhead hold",
+ "grab": "The plate",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your shoulders",
+   "p": "The orange glow is your shoulders and the top of your back.",
+   "play": "breathe"
+  },
+  {
+   "h": "Press it overhead",
+   "p": "A plate or a dumbbell, held in both hands.",
+   "at": 0,
+   "view": {
+    "x": 202,
+    "y": 74,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lock your arms",
+   "p": "Upper arms close to your ears.",
+   "at": 0,
+   "view": {
+    "x": 191,
+    "y": 119,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Ribs down and hold",
+   "p": "Squeeze your glutes and stand tall.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Slow and quiet. Bring it down with control.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Bending your elbows",
+     "Lock them, so your bones share the work.",
+     0
+    ],
+    [
+     "Arching your back",
+     "Ribs down, squeeze your glutes.",
+     1
+    ],
+    [
+     "Drifting forward",
+     "Keep it right over your shoulders.",
+     2
+    ]
+   ]
+  }
+ ]
+}

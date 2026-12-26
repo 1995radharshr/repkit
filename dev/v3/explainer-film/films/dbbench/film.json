@@ -1,0 +1,219 @@
+{
+ "id": "dbbench",
+ "name": "Dumbbell bench press",
+ "grab": "The dumbbells",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -123,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 380
+ },
+ "pages": [
+  {
+   "h": "It works your chest",
+   "p": "The orange glow is your chest. Drag the dumbbells up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Start over your chest",
+   "p": "Palms facing your feet, arms straight.",
+   "at": 1,
+   "view": {
+    "x": 273,
+    "y": 114,
+    "z": 1.6
+   }
+  },
+  {
+   "h": "Shoulders back and down",
+   "p": "Squeeze your shoulder blades together and keep them there.",
+   "at": 0,
+   "view": {
+    "x": 276,
+    "y": 221,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Press up and together",
+   "p": "Stop just before they touch.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, until they’re level with your chest.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Elbows straight out",
+     "Tuck them in to about 45 degrees.",
+     0
+    ],
+    [
+     "Hips coming up",
+     "If they lift off the bench, go lighter.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Bring it all the way down to your chest.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    295.3,
+    270.0
+   ],
+   [
+    303.6,
+    262.5
+   ],
+   [
+    302.8,
+    253.9
+   ],
+   [
+    301.5,
+    245.3
+   ],
+   [
+    299.9,
+    236.8
+   ],
+   [
+    298.1,
+    228.2
+   ],
+   [
+    296.3,
+    219.5
+   ],
+   [
+    294.8,
+    210.6
+   ],
+   [
+    293.6,
+    201.7
+   ],
+   [
+    292.8,
+    192.6
+   ],
+   [
+    292.3,
+    183.6
+   ],
+   [
+    292.2,
+    174.6
+   ],
+   [
+    292.3,
+    165.6
+   ],
+   [
+    292.8,
+    156.7
+   ],
+   [
+    293.5,
+    147.7
+   ],
+   [
+    294.4,
+    138.6
+   ],
+   [
+    295.7,
+    129.5
+   ]
+  ],
+  [
+   [
+    195.1,
+    204.8
+   ],
+   [
+    214.2,
+    204.3
+   ],
+   [
+    216.1,
+    197.4
+   ],
+   [
+    217.6,
+    190.7
+   ],
+   [
+    218.8,
+    184.1
+   ],
+   [
+    219.9,
+    177.4
+   ],
+   [
+    221.0,
+    170.5
+   ],
+   [
+    222.3,
+    163.5
+   ],
+   [
+    224.0,
+    156.4
+   ],
+   [
+    226.1,
+    149.3
+   ],
+   [
+    228.5,
+    142.1
+   ],
+   [
+    231.3,
+    135.0
+   ],
+   [
+    234.4,
+    127.9
+   ],
+   [
+    237.7,
+    120.8
+   ],
+   [
+    241.3,
+    113.7
+   ],
+   [
+    245.2,
+    106.6
+   ],
+   [
+    249.4,
+    99.4
+   ]
+  ]
+ ]
+}

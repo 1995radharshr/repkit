@@ -1,0 +1,220 @@
+{
+ "id": "lat",
+ "name": "Lateral raise",
+ "grab": "The dumbbells",
+ "n": 33,
+ "each": 17,
+ "w": 393,
+ "h": 470,
+ "travel": -104,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 410
+ },
+ "pages": [
+  {
+   "h": "It works your shoulders",
+   "p": "The orange glow is the side of your shoulders. Drag the dumbbells and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Go light",
+   "p": "This is a small muscle. Stand tall with a slight lean forward.",
+   "at": 0,
+   "view": {
+    "x": 212,
+    "y": 166,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Keep your elbows soft",
+   "p": "A small bend, and it stays the same the whole way.",
+   "at": 0,
+   "view": {
+    "x": 203,
+    "y": 203,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lead with your elbows",
+   "p": "Lift out to the side and stop at shoulder height.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower them slowly",
+   "p": "Take about three seconds. Don’t let them drop.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging them up",
+     "If you have to rock, it’s too heavy.",
+     0
+    ],
+    [
+     "Shrugging",
+     "Shoulders down, away from your ears.",
+     1
+    ],
+    [
+     "Going too high",
+     "Stop at shoulder height, to spare your neck.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    252.5,
+    179.9
+   ],
+   [
+    256.4,
+    178.8
+   ],
+   [
+    260.3,
+    177.4
+   ],
+   [
+    264.0,
+    175.6
+   ],
+   [
+    267.6,
+    173.4
+   ],
+   [
+    271.0,
+    170.7
+   ],
+   [
+    274.3,
+    167.5
+   ],
+   [
+    277.4,
+    164.0
+   ],
+   [
+    280.2,
+    160.3
+   ],
+   [
+    282.7,
+    156.2
+   ],
+   [
+    285.0,
+    151.9
+   ],
+   [
+    286.9,
+    147.4
+   ],
+   [
+    288.4,
+    142.8
+   ],
+   [
+    289.6,
+    138.0
+   ],
+   [
+    290.5,
+    133.1
+   ],
+   [
+    291.0,
+    128.0
+   ],
+   [
+    291.2,
+    123.0
+   ]
+  ],
+  [
+   [
+    159.3,
+    175.3
+   ],
+   [
+    155.1,
+    173.8
+   ],
+   [
+    150.9,
+    172.0
+   ],
+   [
+    146.9,
+    169.8
+   ],
+   [
+    143.1,
+    167.2
+   ],
+   [
+    139.3,
+    164.3
+   ],
+   [
+    135.7,
+    160.7
+   ],
+   [
+    132.3,
+    156.9
+   ],
+   [
+    129.1,
+    152.8
+   ],
+   [
+    126.3,
+    148.5
+   ],
+   [
+    123.7,
+    144.0
+   ],
+   [
+    121.5,
+    139.3
+   ],
+   [
+    119.6,
+    134.5
+   ],
+   [
+    118.1,
+    129.5
+   ],
+   [
+    116.9,
+    124.5
+   ],
+   [
+    116.0,
+    119.4
+   ],
+   [
+    115.5,
+    114.3
+   ]
+  ]
+ ]
+}

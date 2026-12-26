@@ -1,0 +1,75 @@
+{
+ "id": "calfhold",
+ "name": "Calf raise hold",
+ "grab": "Your body",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your calves",
+   "p": "The orange glow is your calves. They work hard just to keep you there.",
+   "play": "breathe"
+  },
+  {
+   "h": "On the balls of your feet",
+   "p": "Hold on lightly for balance.",
+   "at": 0,
+   "view": {
+    "x": 166,
+    "y": 377,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Rise all the way up",
+   "p": "As high as your ankles go.",
+   "at": 0,
+   "view": {
+    "x": 172,
+    "y": 328,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Weight over your big toes",
+   "p": "Knees straight, body tall.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Slow and quiet, for the whole hold.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Sinking down",
+     "Keep your heels as high as they go.",
+     0
+    ],
+    [
+     "Ankles rolling out",
+     "Keep your weight over your big toes.",
+     1
+    ],
+    [
+     "Bending your knees",
+     "Keep them straight and still.",
+     2
+    ]
+   ]
+  }
+ ]
+}

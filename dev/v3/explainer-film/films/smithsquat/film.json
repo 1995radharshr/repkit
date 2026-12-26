@@ -1,0 +1,220 @@
+{
+ "id": "smithsquat",
+ "name": "Smith machine squat",
+ "grab": "The bar",
+ "n": 32,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -98,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your thighs",
+   "p": "The orange glow is the front of your thighs. Drag the bar and watch it move.",
+   "play": "rep"
+  },
+  {
+   "h": "Feet a little in front",
+   "p": "Bar on your upper back, feet slightly ahead of it.",
+   "at": 1,
+   "view": {
+    "x": 164,
+    "y": 418,
+    "z": 1.4
+   }
+  },
+  {
+   "h": "Sit straight down",
+   "p": "Take about three seconds. The rails guide the bar.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Get your thighs level",
+   "p": "Lower is fine if your back stays flat.",
+   "at": 0,
+   "view": {
+    "x": 180,
+    "y": 339,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Drive up",
+   "p": "Push the floor away through your whole foot.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Feet too far back",
+     "Move them forward, heels down.",
+     0
+    ],
+    [
+     "Knees falling inwards",
+     "Push them out, in line with your toes.",
+     1
+    ],
+    [
+     "Stopping too high",
+     "Get your thighs level with the floor.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    205.6,
+    271.4
+   ],
+   [
+    205.3,
+    264.9
+   ],
+   [
+    205.1,
+    258.4
+   ],
+   [
+    204.8,
+    251.9
+   ],
+   [
+    204.6,
+    245.5
+   ],
+   [
+    204.4,
+    239.1
+   ],
+   [
+    204.2,
+    232.7
+   ],
+   [
+    204.0,
+    226.4
+   ],
+   [
+    203.8,
+    220.1
+   ],
+   [
+    203.7,
+    216.9
+   ],
+   [
+    203.5,
+    210.7
+   ],
+   [
+    203.3,
+    204.4
+   ],
+   [
+    203.1,
+    198.2
+   ],
+   [
+    202.9,
+    192.0
+   ],
+   [
+    202.8,
+    185.9
+   ],
+   [
+    202.6,
+    179.7
+   ],
+   [
+    202.5,
+    173.6
+   ]
+  ],
+  [
+   [
+    150.0,
+    264.4
+   ],
+   [
+    149.7,
+    257.9
+   ],
+   [
+    149.5,
+    251.4
+   ],
+   [
+    149.2,
+    245.0
+   ],
+   [
+    149.0,
+    238.5
+   ],
+   [
+    148.8,
+    232.1
+   ],
+   [
+    148.5,
+    225.8
+   ],
+   [
+    148.3,
+    219.4
+   ],
+   [
+    148.1,
+    213.1
+   ],
+   [
+    148.0,
+    210.0
+   ],
+   [
+    147.8,
+    203.7
+   ],
+   [
+    147.6,
+    197.5
+   ],
+   [
+    147.5,
+    191.2
+   ],
+   [
+    147.3,
+    185.1
+   ],
+   [
+    147.1,
+    178.9
+   ],
+   [
+    147.0,
+    172.8
+   ],
+   [
+    146.9,
+    166.7
+   ]
+  ]
+ ],
+ "still": 0
+}

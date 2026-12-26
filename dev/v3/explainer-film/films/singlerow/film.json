@@ -1,0 +1,150 @@
+{
+ "id": "singlerow",
+ "name": "Single-arm cable row",
+ "grab": "The handle",
+ "n": 24,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 364
+ },
+ "pages": [
+  {
+   "h": "It works your back",
+   "p": "The orange glow is your lat and middle back. Drag the handle in and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Sit tall, soft knees",
+   "p": "Rest your free hand on your thigh.",
+   "at": 0,
+   "view": {
+    "x": 145,
+    "y": 290,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Start with a long arm",
+   "p": "Let your shoulder reach forward a little.",
+   "at": 0,
+   "view": {
+    "x": 165,
+    "y": 239,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Row past your side",
+   "p": "Keep it close to your ribs, then squeeze.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Reach forward slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Twisting to help",
+     "Keep your chest facing the machine.",
+     0
+    ],
+    [
+     "Rocking back",
+     "If you have to swing, it’s too heavy.",
+     1
+    ],
+    [
+     "Pulling too high",
+     "Aim for your lower ribs, shoulder down.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    166.8,
+    265.1
+   ],
+   [
+    164.7,
+    267.4
+   ],
+   [
+    160.5,
+    271.6
+   ],
+   [
+    158.3,
+    273.5
+   ],
+   [
+    153.7,
+    276.9
+   ],
+   [
+    151.3,
+    278.3
+   ],
+   [
+    146.1,
+    280.9
+   ],
+   [
+    143.4,
+    282.0
+   ],
+   [
+    137.8,
+    284.0
+   ],
+   [
+    134.8,
+    284.7
+   ],
+   [
+    131.7,
+    285.4
+   ],
+   [
+    125.0,
+    286.1
+   ],
+   [
+    121.5,
+    286.2
+   ],
+   [
+    114.1,
+    285.8
+   ],
+   [
+    110.2,
+    285.4
+   ],
+   [
+    101.9,
+    283.5
+   ],
+   [
+    97.7,
+    282.1
+   ]
+  ]
+ ]
+}

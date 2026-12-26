@@ -1,0 +1,76 @@
+{
+ "id": "cablewrist",
+ "name": "Cable wrist curl",
+ "grab": "The bar",
+ "n": 13,
+ "each": 8,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your forearms",
+   "p": "The orange glow is the muscle that bends your wrists. Drag the bar up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Forearms on a bench",
+   "p": "Palms up, hands just over the edge. Your thighs work too.",
+   "at": 0,
+   "view": {
+    "x": 204,
+    "y": 208,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pulley at the bottom",
+   "p": "The cable pulls the whole time, even at the top.",
+   "at": 0,
+   "view": {
+    "x": 187,
+    "y": 213,
+    "z": 2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl your wrists up",
+   "p": "Only your hands move.",
+   "play": "pull"
+  },
+  {
+   "h": "Lower it slowly",
+   "p": "Take about three seconds, to a full stretch.",
+   "play": "rise",
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Arms lifting",
+     "Keep your forearms on the bench.",
+     0
+    ],
+    [
+     "Rocking your body",
+     "Only your wrists move.",
+     1
+    ],
+    [
+     "Tiny movement",
+     "Use the full bend of your wrists.",
+     2
+    ]
+   ]
+  }
+ ]
+}

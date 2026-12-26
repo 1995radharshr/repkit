@@ -1,0 +1,75 @@
+{
+ "id": "lsit",
+ "name": "L-sit",
+ "grab": "Your body",
+ "n": 13,
+ "each": 8,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 346
+ },
+ "pages": [
+  {
+   "h": "It works your abs",
+   "p": "The orange glow is your lower abs. They work hard just to hold your legs up.",
+   "play": "breathe"
+  },
+  {
+   "h": "Hands by your hips",
+   "p": "Press down until your arms are straight.",
+   "at": 0,
+   "view": {
+    "x": 311,
+    "y": 237,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Legs straight out",
+   "p": "Toes pointed, thighs tight.",
+   "at": 0,
+   "view": {
+    "x": 144,
+    "y": 287,
+    "z": 1.3
+   },
+   "hi": 1
+  },
+  {
+   "h": "Shoulders down and hold",
+   "p": "Push the bars away from you.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Slow and quiet, for the whole hold.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Legs sinking",
+     "Bend your knees, but keep them up.",
+     0
+    ],
+    [
+     "Shoulders by your ears",
+     "Push down and make your neck long.",
+     1
+    ],
+    [
+     "Knees bending",
+     "Tighten your thighs and reach.",
+     2
+    ]
+   ]
+  }
+ ]
+}

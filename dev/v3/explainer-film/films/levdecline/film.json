@@ -1,0 +1,220 @@
+{
+ "id": "levdecline",
+ "name": "Decline chest press machine",
+ "grab": "The handles",
+ "n": 20,
+ "each": 10,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 388
+ },
+ "pages": [
+  {
+   "h": "It works your lower chest",
+   "p": "The orange glow is your lower chest. Drag the handles forward and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Set the seat first",
+   "p": "The handles should line up with your lower chest.",
+   "at": 0,
+   "view": {
+    "x": 212,
+    "y": 138,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Shoulders back and down",
+   "p": "Squeeze your shoulder blades together and keep them there.",
+   "at": 0,
+   "view": {
+    "x": 225,
+    "y": 129,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Press out and down",
+   "p": "Follow the path of the machine.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Come back slowly",
+   "p": "Take about three seconds, until you feel your chest stretch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Shrugging",
+     "Keep your shoulders down and back.",
+     0
+    ],
+    [
+     "Elbows too high",
+     "Keep them a little below your shoulders.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Let the handles come all the way back.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    271.5,
+    155.2
+   ],
+   [
+    269.1,
+    156.5
+   ],
+   [
+    266.7,
+    157.8
+   ],
+   [
+    261.9,
+    160.7
+   ],
+   [
+    259.5,
+    162.3
+   ],
+   [
+    257.1,
+    163.9
+   ],
+   [
+    254.7,
+    165.6
+   ],
+   [
+    252.4,
+    167.4
+   ],
+   [
+    247.8,
+    171.1
+   ],
+   [
+    245.5,
+    173.0
+   ],
+   [
+    243.2,
+    175.1
+   ],
+   [
+    241.0,
+    177.1
+   ],
+   [
+    238.7,
+    179.3
+   ],
+   [
+    236.5,
+    181.5
+   ],
+   [
+    232.2,
+    186.1
+   ],
+   [
+    230.0,
+    188.4
+   ],
+   [
+    227.9,
+    190.8
+   ]
+  ],
+  [
+   [
+    127.7,
+    138.3
+   ],
+   [
+    125.2,
+    139.6
+   ],
+   [
+    122.8,
+    141.0
+   ],
+   [
+    118.0,
+    143.9
+   ],
+   [
+    115.6,
+    145.4
+   ],
+   [
+    113.2,
+    147.1
+   ],
+   [
+    110.8,
+    148.8
+   ],
+   [
+    108.4,
+    150.5
+   ],
+   [
+    103.8,
+    154.2
+   ],
+   [
+    101.5,
+    156.2
+   ],
+   [
+    99.2,
+    158.2
+   ],
+   [
+    97.0,
+    160.3
+   ],
+   [
+    94.7,
+    162.4
+   ],
+   [
+    92.5,
+    164.6
+   ],
+   [
+    88.2,
+    169.2
+   ],
+   [
+    86.0,
+    171.6
+   ],
+   [
+    83.8,
+    174.0
+   ]
+  ]
+ ]
+}

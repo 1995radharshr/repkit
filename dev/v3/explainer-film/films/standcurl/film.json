@@ -1,0 +1,150 @@
+{
+ "id": "standcurl",
+ "name": "Standing leg curl",
+ "grab": "The pad",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -65,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 428
+ },
+ "pages": [
+  {
+   "h": "It works one leg at a time",
+   "p": "The orange glow is your hamstrings. Drag the pad up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Pad behind your ankle",
+   "p": "Knee in line with the round joint on the machine.",
+   "at": 0,
+   "view": {
+    "x": 138,
+    "y": 356,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Thighs against the pad",
+   "p": "Hold the handles and stand still.",
+   "at": 0,
+   "view": {
+    "x": 130,
+    "y": 209,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl your heel up",
+   "p": "Towards your glutes. Squeeze for a second.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Finish one leg, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Knee swinging forward",
+     "Keep your thigh on the pad.",
+     0
+    ],
+    [
+     "Stopping short",
+     "Bring your heel as high as you can.",
+     1
+    ],
+    [
+     "Rocking your body",
+     "Stand still and go lighter.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    133.3,
+    404.8
+   ],
+   [
+    122.8,
+    403.6
+   ],
+   [
+    112.5,
+    401.2
+   ],
+   [
+    102.6,
+    397.4
+   ],
+   [
+    93.3,
+    392.4
+   ],
+   [
+    84.6,
+    386.3
+   ],
+   [
+    76.7,
+    379.1
+   ],
+   [
+    69.7,
+    371.0
+   ],
+   [
+    63.7,
+    361.9
+   ],
+   [
+    58.7,
+    352.2
+   ],
+   [
+    54.8,
+    341.8
+   ],
+   [
+    52.2,
+    330.9
+   ],
+   [
+    50.7,
+    319.7
+   ],
+   [
+    50.5,
+    308.3
+   ],
+   [
+    51.5,
+    296.9
+   ],
+   [
+    53.8,
+    285.6
+   ],
+   [
+    57.2,
+    274.6
+   ]
+  ]
+ ]
+}

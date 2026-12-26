@@ -1,0 +1,220 @@
+{
+ "id": "beltsquat",
+ "name": "Belt squat",
+ "grab": "The belt",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -97,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works thighs and glutes",
+   "p": "The orange glow is the front of your thighs and your glutes. Drag the belt and watch it move.",
+   "play": "rep"
+  },
+  {
+   "h": "Belt around your hips",
+   "p": "Clip it to the machine and stand tall.",
+   "at": 1,
+   "view": {
+    "x": 220,
+    "y": 180,
+    "z": 1.7
+   }
+  },
+  {
+   "h": "Sit straight down",
+   "p": "Take about three seconds. Hold the bar for balance.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Get your thighs level",
+   "p": "Lower is fine if your back stays flat.",
+   "at": 0,
+   "view": {
+    "x": 218,
+    "y": 279,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Stand through your heels",
+   "p": "Your back carries nothing, so push hard.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Knees falling inwards",
+     "Push them out, in line with your toes.",
+     0
+    ],
+    [
+     "Leaning on the bar",
+     "Use it for balance only. Chest up.",
+     1
+    ],
+    [
+     "Stopping too high",
+     "Get your thighs level with the floor.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    265.0,
+    280.4
+   ],
+   [
+    263.0,
+    274.3
+   ],
+   [
+    261.0,
+    268.2
+   ],
+   [
+    259.0,
+    262.1
+   ],
+   [
+    257.0,
+    256.1
+   ],
+   [
+    255.0,
+    250.0
+   ],
+   [
+    253.0,
+    243.9
+   ],
+   [
+    251.1,
+    237.9
+   ],
+   [
+    249.1,
+    231.8
+   ],
+   [
+    247.1,
+    225.7
+   ],
+   [
+    245.1,
+    219.7
+   ],
+   [
+    243.1,
+    213.6
+   ],
+   [
+    241.1,
+    207.5
+   ],
+   [
+    239.1,
+    201.4
+   ],
+   [
+    237.1,
+    195.4
+   ],
+   [
+    235.1,
+    189.3
+   ],
+   [
+    233.1,
+    183.2
+   ]
+  ],
+  [
+   [
+    238.4,
+    274.2
+   ],
+   [
+    236.4,
+    268.1
+   ],
+   [
+    234.4,
+    262.0
+   ],
+   [
+    232.4,
+    256.0
+   ],
+   [
+    230.4,
+    249.9
+   ],
+   [
+    228.4,
+    243.8
+   ],
+   [
+    226.4,
+    237.7
+   ],
+   [
+    224.4,
+    231.7
+   ],
+   [
+    222.4,
+    225.6
+   ],
+   [
+    220.4,
+    219.5
+   ],
+   [
+    218.4,
+    213.5
+   ],
+   [
+    216.4,
+    207.4
+   ],
+   [
+    214.4,
+    201.3
+   ],
+   [
+    212.4,
+    195.3
+   ],
+   [
+    210.4,
+    189.2
+   ],
+   [
+    208.4,
+    183.1
+   ],
+   [
+    206.4,
+    177.0
+   ]
+  ]
+ ],
+ "still": 0
+}

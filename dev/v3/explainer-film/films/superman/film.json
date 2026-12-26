@@ -1,0 +1,75 @@
+{
+ "id": "superman",
+ "name": "Superman hold",
+ "grab": "Your body",
+ "n": 13,
+ "each": 10,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your lower back",
+   "p": "The orange glow runs along your spine and into your glutes. It works hard just to hold you up.",
+   "play": "breathe"
+  },
+  {
+   "h": "Arms long, thumbs up",
+   "p": "Reach forward as if you’re trying to touch the wall.",
+   "at": 0,
+   "view": {
+    "x": 295,
+    "y": 211,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lift your legs too",
+   "p": "Knees straight, squeeze your glutes.",
+   "at": 0,
+   "view": {
+    "x": 97,
+    "y": 243,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Small lift, long body",
+   "p": "Chest and thighs just off the floor is enough.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Slow and quiet, until your chest starts to drop.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Looking up",
+     "Keep your neck long and look at the floor.",
+     0
+    ],
+    [
+     "Bending your knees",
+     "Straight legs, lifted from your hips.",
+     1
+    ],
+    [
+     "Barely off the floor",
+     "Lift your chest and your legs together.",
+     2
+    ]
+   ]
+  }
+ ]
+}

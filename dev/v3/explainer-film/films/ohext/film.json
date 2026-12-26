@@ -1,0 +1,220 @@
+{
+ "id": "ohext",
+ "name": "Overhead triceps extension",
+ "grab": "The dumbbell",
+ "n": 30,
+ "each": 12,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It stretches your triceps",
+   "p": "The orange glow is your triceps. Drag the dumbbell up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Hold one dumbbell upright",
+   "p": "Both palms under the top plate.",
+   "at": 0,
+   "view": {
+    "x": 222,
+    "y": 111,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Elbows point up",
+   "p": "Close to your head, ribs down.",
+   "at": 0,
+   "view": {
+    "x": 186,
+    "y": 101,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Straighten your arms",
+   "p": "Push it up over your head.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, down behind your head.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Elbows flaring out",
+     "Keep them close to your head.",
+     0
+    ],
+    [
+     "Arching your back",
+     "Squeeze your glutes, ribs down.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Lower it until your elbows are fully bent.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    233.5,
+    113.0
+   ],
+   [
+    234.8,
+    107.0
+   ],
+   [
+    235.6,
+    100.9
+   ],
+   [
+    235.7,
+    97.9
+   ],
+   [
+    235.6,
+    91.9
+   ],
+   [
+    234.9,
+    86.0
+   ],
+   [
+    233.5,
+    80.3
+   ],
+   [
+    231.6,
+    75.0
+   ],
+   [
+    230.5,
+    72.5
+   ],
+   [
+    227.8,
+    67.9
+   ],
+   [
+    224.6,
+    63.8
+   ],
+   [
+    220.9,
+    60.3
+   ],
+   [
+    216.9,
+    57.5
+   ],
+   [
+    212.7,
+    55.4
+   ],
+   [
+    210.4,
+    54.6
+   ],
+   [
+    205.8,
+    53.7
+   ],
+   [
+    200.9,
+    53.6
+   ]
+  ],
+  [
+   [
+    209.9,
+    109.3
+   ],
+   [
+    211.3,
+    103.3
+   ],
+   [
+    212.1,
+    97.3
+   ],
+   [
+    212.3,
+    94.3
+   ],
+   [
+    212.2,
+    88.2
+   ],
+   [
+    211.5,
+    82.3
+   ],
+   [
+    210.2,
+    76.7
+   ],
+   [
+    208.4,
+    71.4
+   ],
+   [
+    207.2,
+    68.9
+   ],
+   [
+    204.6,
+    64.2
+   ],
+   [
+    201.4,
+    60.1
+   ],
+   [
+    197.9,
+    56.7
+   ],
+   [
+    193.9,
+    53.9
+   ],
+   [
+    189.8,
+    51.8
+   ],
+   [
+    187.6,
+    51.1
+   ],
+   [
+    183.2,
+    50.1
+   ],
+   [
+    178.7,
+    50.1
+   ]
+  ]
+ ]
+}

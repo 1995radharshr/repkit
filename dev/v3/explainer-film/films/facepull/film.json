@@ -1,0 +1,220 @@
+{
+ "id": "facepull",
+ "name": "Face pull",
+ "grab": "The rope",
+ "n": 29,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 455
+ },
+ "pages": [
+  {
+   "h": "It works your shoulders",
+   "p": "The orange glow is the back of your shoulders. Drag the rope in and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Rope at face height",
+   "p": "Thumbs towards you, one foot forward.",
+   "at": 0,
+   "view": {
+    "x": 164,
+    "y": 175,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Step back, arms straight",
+   "p": "Stand tall and brace your middle.",
+   "at": 0,
+   "view": {
+    "x": 126,
+    "y": 230,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pull the rope to your eyes",
+   "p": "Pull the ends apart, elbows high and wide.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds, until your arms are straight.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Elbows dropping",
+     "Keep them level with your shoulders.",
+     0
+    ],
+    [
+     "Leaning back",
+     "If you have to lean, go lighter.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Bring your hands right beside your face.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    172.5,
+    161.2
+   ],
+   [
+    168.8,
+    159.2
+   ],
+   [
+    164.4,
+    157.2
+   ],
+   [
+    161.9,
+    156.1
+   ],
+   [
+    156.4,
+    154.2
+   ],
+   [
+    150.2,
+    152.3
+   ],
+   [
+    146.8,
+    151.4
+   ],
+   [
+    139.6,
+    149.8
+   ],
+   [
+    132.2,
+    148.5
+   ],
+   [
+    124.7,
+    147.5
+   ],
+   [
+    117.6,
+    146.8
+   ],
+   [
+    114.2,
+    146.5
+   ],
+   [
+    108.0,
+    146.2
+   ],
+   [
+    102.5,
+    146.0
+   ],
+   [
+    100.0,
+    146.0
+   ],
+   [
+    95.5,
+    145.9
+   ],
+   [
+    91.6,
+    146.0
+   ]
+  ],
+  [
+   [
+    222.5,
+    168.8
+   ],
+   [
+    223.0,
+    167.4
+   ],
+   [
+    223.5,
+    166.1
+   ],
+   [
+    223.7,
+    165.5
+   ],
+   [
+    223.8,
+    164.3
+   ],
+   [
+    223.6,
+    163.4
+   ],
+   [
+    223.2,
+    162.9
+   ],
+   [
+    221.9,
+    162.3
+   ],
+   [
+    219.8,
+    161.8
+   ],
+   [
+    216.8,
+    161.4
+   ],
+   [
+    212.9,
+    161.2
+   ],
+   [
+    210.7,
+    161.1
+   ],
+   [
+    206.0,
+    161.0
+   ],
+   [
+    200.9,
+    160.9
+   ],
+   [
+    198.3,
+    160.8
+   ],
+   [
+    193.1,
+    160.7
+   ],
+   [
+    188.1,
+    160.6
+   ]
+  ]
+ ]
+}

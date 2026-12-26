@@ -1,0 +1,220 @@
+{
+ "id": "arnold",
+ "name": "Arnold press",
+ "grab": "The dumbbells",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -129,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your shoulders",
+   "p": "The orange glow is your front and side shoulders. Drag the dumbbells up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Back on the pad",
+   "p": "Sit tall with your feet flat on the floor.",
+   "at": 0,
+   "view": {
+    "x": 201,
+    "y": 254,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Start palms facing you",
+   "p": "Dumbbells in front of your chin.",
+   "at": 0,
+   "view": {
+    "x": 181,
+    "y": 187,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Turn as you press",
+   "p": "Your palms face forward by the time your arms are straight.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, turning your palms back to you.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Arching off the pad",
+     "If your back lifts, go lighter.",
+     0
+    ],
+    [
+     "Forgetting to turn",
+     "Turn your palms out as you go up.",
+     1
+    ],
+    [
+     "Stopping short",
+     "Finish with straight arms every time.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    227.8,
+    192.7
+   ],
+   [
+    227.6,
+    189.6
+   ],
+   [
+    227.3,
+    185.6
+   ],
+   [
+    226.9,
+    180.4
+   ],
+   [
+    226.6,
+    173.4
+   ],
+   [
+    226.6,
+    163.9
+   ],
+   [
+    227.1,
+    151.4
+   ],
+   [
+    228.5,
+    136.0
+   ],
+   [
+    230.7,
+    118.9
+   ],
+   [
+    233.6,
+    102.8
+   ],
+   [
+    236.5,
+    89.6
+   ],
+   [
+    238.9,
+    80.0
+   ],
+   [
+    240.7,
+    73.4
+   ],
+   [
+    242.1,
+    68.9
+   ],
+   [
+    243.1,
+    65.9
+   ],
+   [
+    243.9,
+    63.9
+   ],
+   [
+    244.3,
+    62.5
+   ]
+  ],
+  [
+   [
+    134.6,
+    181.3
+   ],
+   [
+    132.2,
+    178.0
+   ],
+   [
+    129.6,
+    173.7
+   ],
+   [
+    126.7,
+    168.2
+   ],
+   [
+    123.7,
+    160.8
+   ],
+   [
+    120.7,
+    150.9
+   ],
+   [
+    118.5,
+    138.1
+   ],
+   [
+    118.4,
+    122.5
+   ],
+   [
+    121.5,
+    105.6
+   ],
+   [
+    127.6,
+    89.8
+   ],
+   [
+    135.6,
+    77.3
+   ],
+   [
+    143.8,
+    68.4
+   ],
+   [
+    151.2,
+    62.4
+   ],
+   [
+    157.4,
+    58.6
+   ],
+   [
+    162.5,
+    56.1
+   ],
+   [
+    166.7,
+    54.5
+   ],
+   [
+    170.1,
+    53.4
+   ]
+  ]
+ ]
+}

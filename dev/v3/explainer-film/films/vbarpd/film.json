@@ -1,0 +1,220 @@
+{
+ "id": "vbarpd",
+ "name": "V-bar pulldown",
+ "grab": "The handle",
+ "n": 32,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 96,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your back",
+   "p": "The orange glow is your lats. Drag the V-bar down and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Lock your legs in",
+   "p": "Set the pad snug on your thighs.",
+   "at": 0,
+   "view": {
+    "x": 199,
+    "y": 338,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Grip the V-bar",
+   "p": "Palms facing each other, arms long.",
+   "at": 0,
+   "view": {
+    "x": 175,
+    "y": 167,
+    "z": 2.1
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pull to your upper chest",
+   "p": "Chest up to meet it, elbows down by your sides.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Let it rise slowly",
+   "p": "Take about three seconds, until your arms are straight again.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging back",
+     "If you have to swing, it’s too heavy.",
+     0
+    ],
+    [
+     "Stopping short",
+     "Bring the handle all the way to your chest.",
+     1
+    ],
+    [
+     "Curling over it",
+     "Chest up, and pull the handle to you.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    145.1,
+    207.8
+   ],
+   [
+    144.8,
+    212.7
+   ],
+   [
+    144.6,
+    217.9
+   ],
+   [
+    144.5,
+    223.5
+   ],
+   [
+    144.4,
+    229.3
+   ],
+   [
+    144.2,
+    235.5
+   ],
+   [
+    143.9,
+    241.8
+   ],
+   [
+    143.5,
+    248.3
+   ],
+   [
+    142.7,
+    254.9
+   ],
+   [
+    142.3,
+    258.2
+   ],
+   [
+    141.1,
+    264.8
+   ],
+   [
+    139.7,
+    271.2
+   ],
+   [
+    138.1,
+    277.3
+   ],
+   [
+    136.2,
+    283.2
+   ],
+   [
+    134.2,
+    288.6
+   ],
+   [
+    131.9,
+    293.4
+   ],
+   [
+    129.7,
+    297.6
+   ]
+  ],
+  [
+   [
+    203.8,
+    214.2
+   ],
+   [
+    207.3,
+    219.5
+   ],
+   [
+    209.6,
+    225.1
+   ],
+   [
+    211.1,
+    230.8
+   ],
+   [
+    212.0,
+    236.8
+   ],
+   [
+    212.5,
+    243.0
+   ],
+   [
+    212.5,
+    249.4
+   ],
+   [
+    212.1,
+    255.9
+   ],
+   [
+    211.5,
+    262.5
+   ],
+   [
+    211.1,
+    265.8
+   ],
+   [
+    210.1,
+    272.4
+   ],
+   [
+    208.9,
+    278.8
+   ],
+   [
+    207.6,
+    285.0
+   ],
+   [
+    206.2,
+    290.9
+   ],
+   [
+    204.6,
+    296.4
+   ],
+   [
+    203.0,
+    301.2
+   ],
+   [
+    201.4,
+    305.5
+   ]
+  ]
+ ]
+}

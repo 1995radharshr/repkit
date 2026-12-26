@@ -1,0 +1,150 @@
+{
+ "id": "onecablelat",
+ "name": "Single-arm cable lateral raise",
+ "grab": "The handle",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works one shoulder",
+   "p": "The orange glow is the side of your shoulders. Drag the handle up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Hold the cable frame",
+   "p": "Stand side on, with the cable behind you.",
+   "at": 0,
+   "view": {
+    "x": 141,
+    "y": 180,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lean away a little",
+   "p": "That makes the start of each rep count too.",
+   "at": 0,
+   "view": {
+    "x": 204,
+    "y": 213,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Raise it out to the side",
+   "p": "Lead with your elbow, up to shoulder height.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging it up",
+     "Stay still. If you can’t, go lighter.",
+     0
+    ],
+    [
+     "Shrugging",
+     "Keep your shoulders away from your ears.",
+     1
+    ],
+    [
+     "Going too high",
+     "Stop level with your shoulders.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    248.6,
+    282.8
+   ],
+   [
+    254.4,
+    283.0
+   ],
+   [
+    260.8,
+    282.7
+   ],
+   [
+    267.9,
+    281.8
+   ],
+   [
+    275.6,
+    279.9
+   ],
+   [
+    284.0,
+    276.5
+   ],
+   [
+    292.7,
+    271.5
+   ],
+   [
+    301.2,
+    264.9
+   ],
+   [
+    309.0,
+    256.8
+   ],
+   [
+    315.9,
+    247.6
+   ],
+   [
+    321.6,
+    237.4
+   ],
+   [
+    326.0,
+    226.6
+   ],
+   [
+    329.1,
+    216.1
+   ],
+   [
+    331.0,
+    206.3
+   ],
+   [
+    332.1,
+    197.3
+   ],
+   [
+    332.5,
+    189.1
+   ],
+   [
+    332.5,
+    181.8
+   ]
+  ]
+ ]
+}

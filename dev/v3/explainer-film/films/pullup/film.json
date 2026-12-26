@@ -1,0 +1,220 @@
+{
+ "id": "pullup",
+ "name": "Pull-up",
+ "grab": "Your body",
+ "n": 33,
+ "each": 17,
+ "w": 393,
+ "h": 470,
+ "travel": -87,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your back",
+   "p": "The orange glow is your lats. Drag up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Take a wide grip",
+   "p": "A little wider than your shoulders, palms facing away.",
+   "at": 0,
+   "view": {
+    "x": 196,
+    "y": 104,
+    "z": 2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Start from a full hang",
+   "p": "Arms straight, shoulders pulled slightly down.",
+   "at": 0,
+   "view": {
+    "x": 196,
+    "y": 132,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pull your elbows down",
+   "p": "Think elbows to ribs. Stop with your chin over the bar.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower yourself slowly",
+   "p": "Take about three seconds, until your arms are straight again.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Stopping short",
+     "Chin over the bar counts. Halfway doesn’t.",
+     0
+    ],
+    [
+     "Kicking up",
+     "Keep your legs still and let your back do it.",
+     1
+    ],
+    [
+     "Reaching with your chin",
+     "Pull your chest up, not your neck.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    167.9,
+    151.8
+   ],
+   [
+    166.2,
+    147.2
+   ],
+   [
+    164.8,
+    141.7
+   ],
+   [
+    163.5,
+    136.1
+   ],
+   [
+    162.1,
+    130.5
+   ],
+   [
+    160.9,
+    125.0
+   ],
+   [
+    159.7,
+    119.5
+   ],
+   [
+    158.5,
+    114.0
+   ],
+   [
+    157.3,
+    108.6
+   ],
+   [
+    156.3,
+    103.2
+   ],
+   [
+    155.2,
+    97.8
+   ],
+   [
+    154.3,
+    92.4
+   ],
+   [
+    153.3,
+    87.1
+   ],
+   [
+    152.4,
+    81.6
+   ],
+   [
+    151.5,
+    76.1
+   ],
+   [
+    150.5,
+    70.4
+   ],
+   [
+    149.4,
+    64.4
+   ]
+  ],
+  [
+   [
+    223.4,
+    157.0
+   ],
+   [
+    222.4,
+    152.5
+   ],
+   [
+    221.2,
+    147.0
+   ],
+   [
+    220.0,
+    141.4
+   ],
+   [
+    218.8,
+    135.9
+   ],
+   [
+    217.5,
+    130.3
+   ],
+   [
+    216.3,
+    124.8
+   ],
+   [
+    215.0,
+    119.3
+   ],
+   [
+    213.8,
+    113.9
+   ],
+   [
+    212.5,
+    108.5
+   ],
+   [
+    211.2,
+    103.1
+   ],
+   [
+    209.9,
+    97.7
+   ],
+   [
+    208.7,
+    92.3
+   ],
+   [
+    207.4,
+    86.8
+   ],
+   [
+    206.1,
+    81.2
+   ],
+   [
+    204.8,
+    75.5
+   ],
+   [
+    203.6,
+    69.5
+   ]
+  ]
+ ]
+}

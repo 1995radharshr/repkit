@@ -1,0 +1,220 @@
+{
+ "id": "rotarytorso",
+ "name": "Rotary torso machine",
+ "grab": "The pads",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your sides",
+   "p": "The orange glow is your side muscles. Drag the pads across and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Chest against the pad",
+   "p": "Sit tall, arms round the handles.",
+   "at": 0,
+   "view": {
+    "x": 109,
+    "y": 212,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hips and knees stay still",
+   "p": "Hold the seat between your thighs.",
+   "at": 0,
+   "view": {
+    "x": 145,
+    "y": 306,
+    "z": 1.3
+   },
+   "hi": 1
+  },
+  {
+   "h": "Turn your ribs",
+   "p": "Slowly, as far as feels comfortable.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Hips turning too",
+     "Keep them square on the seat.",
+     0
+    ],
+    [
+     "Tiny movement",
+     "Turn all the way from side to side.",
+     1
+    ],
+    [
+     "Slouching",
+     "Sit tall with your chest on the pad.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    168.3,
+    204.3
+   ],
+   [
+    172.3,
+    204.3
+   ],
+   [
+    176.4,
+    204.1
+   ],
+   [
+    180.4,
+    203.9
+   ],
+   [
+    184.3,
+    203.6
+   ],
+   [
+    188.2,
+    203.2
+   ],
+   [
+    191.9,
+    202.7
+   ],
+   [
+    195.5,
+    202.2
+   ],
+   [
+    198.9,
+    201.5
+   ],
+   [
+    202.0,
+    200.8
+   ],
+   [
+    205.0,
+    200.1
+   ],
+   [
+    207.6,
+    199.2
+   ],
+   [
+    210.0,
+    198.4
+   ],
+   [
+    212.1,
+    197.4
+   ],
+   [
+    213.9,
+    196.5
+   ],
+   [
+    215.3,
+    195.5
+   ],
+   [
+    216.4,
+    194.5
+   ]
+  ],
+  [
+   [
+    143.7,
+    183.5
+   ],
+   [
+    140.3,
+    184.1
+   ],
+   [
+    137.3,
+    184.9
+   ],
+   [
+    134.4,
+    185.7
+   ],
+   [
+    131.9,
+    186.5
+   ],
+   [
+    129.6,
+    187.4
+   ],
+   [
+    127.7,
+    188.3
+   ],
+   [
+    126.1,
+    189.3
+   ],
+   [
+    124.9,
+    190.3
+   ],
+   [
+    124.0,
+    191.3
+   ],
+   [
+    123.4,
+    192.3
+   ],
+   [
+    123.2,
+    193.3
+   ],
+   [
+    123.4,
+    194.3
+   ],
+   [
+    123.9,
+    195.3
+   ],
+   [
+    124.8,
+    196.3
+   ],
+   [
+    126.0,
+    197.2
+   ],
+   [
+    127.6,
+    198.1
+   ]
+  ]
+ ]
+}

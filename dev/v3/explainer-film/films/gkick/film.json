@@ -1,0 +1,150 @@
+{
+ "id": "gkick",
+ "name": "Cable glute kickback",
+ "grab": "The ankle strap",
+ "n": 29,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 361
+ },
+ "pages": [
+  {
+   "h": "One side at a time",
+   "p": "The orange glow is your glutes. Drag the ankle strap back and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Strap on one ankle",
+   "p": "Face the cable and hold the frame.",
+   "at": 0,
+   "view": {
+    "x": 163,
+    "y": 374,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lean forward a little",
+   "p": "Standing knee soft, middle tight.",
+   "at": 0,
+   "view": {
+    "x": 156,
+    "y": 224,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Kick straight back",
+   "p": "Lead with your heel and squeeze.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Arching your back",
+     "Stop where your back would start to move.",
+     0
+    ],
+    [
+     "Leaning way over",
+     "Stay still. Only your leg moves.",
+     1
+    ],
+    [
+     "Bending your knee",
+     "Keep it nearly straight.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    162.6,
+    374.1
+   ],
+   [
+    156.4,
+    375.8
+   ],
+   [
+    150.2,
+    377.1
+   ],
+   [
+    147.0,
+    377.5
+   ],
+   [
+    140.7,
+    378.2
+   ],
+   [
+    134.4,
+    378.3
+   ],
+   [
+    131.2,
+    378.3
+   ],
+   [
+    124.9,
+    377.8
+   ],
+   [
+    118.7,
+    376.9
+   ],
+   [
+    112.5,
+    375.6
+   ],
+   [
+    106.5,
+    373.8
+   ],
+   [
+    103.5,
+    372.7
+   ],
+   [
+    97.6,
+    370.3
+   ],
+   [
+    91.9,
+    367.5
+   ],
+   [
+    89.1,
+    365.9
+   ],
+   [
+    83.7,
+    362.5
+   ],
+   [
+    78.5,
+    358.6
+   ]
+  ]
+ ]
+}

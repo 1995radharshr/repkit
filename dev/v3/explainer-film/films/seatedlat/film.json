@@ -1,0 +1,220 @@
+{
+ "id": "seatedlat",
+ "name": "Seated lateral raise",
+ "grab": "The dumbbells",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -106,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 350
+ },
+ "pages": [
+  {
+   "h": "It works your shoulders",
+   "p": "The orange glow is the side of your shoulders. Drag the dumbbells up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Sit on the end of a bench",
+   "p": "Sitting stops you from swinging.",
+   "at": 0,
+   "view": {
+    "x": 207,
+    "y": 223,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Arms down, soft elbows",
+   "p": "Palms facing in.",
+   "at": 0,
+   "view": {
+    "x": 200,
+    "y": 260,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Raise out to the sides",
+   "p": "Lead with your elbows, up to shoulder height.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Don’t let them drop.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging it up",
+     "Stay still. If you can’t, go lighter.",
+     0
+    ],
+    [
+     "Shrugging",
+     "Keep your shoulders away from your ears.",
+     1
+    ],
+    [
+     "Going too high",
+     "Stop level with your shoulders.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    245.8,
+    288.3
+   ],
+   [
+    250.9,
+    287.2
+   ],
+   [
+    256.4,
+    285.6
+   ],
+   [
+    262.2,
+    283.3
+   ],
+   [
+    268.4,
+    280.0
+   ],
+   [
+    274.8,
+    275.8
+   ],
+   [
+    281.4,
+    270.2
+   ],
+   [
+    287.8,
+    263.4
+   ],
+   [
+    293.9,
+    255.7
+   ],
+   [
+    299.3,
+    247.1
+   ],
+   [
+    304.1,
+    238.1
+   ],
+   [
+    308.0,
+    228.9
+   ],
+   [
+    311.1,
+    219.8
+   ],
+   [
+    313.4,
+    210.9
+   ],
+   [
+    315.1,
+    202.6
+   ],
+   [
+    316.2,
+    194.8
+   ],
+   [
+    316.9,
+    187.7
+   ]
+  ],
+  [
+   [
+    148.3,
+    281.6
+   ],
+   [
+    141.9,
+    279.8
+   ],
+   [
+    134.9,
+    277.4
+   ],
+   [
+    127.5,
+    274.1
+   ],
+   [
+    119.8,
+    269.9
+   ],
+   [
+    111.8,
+    264.7
+   ],
+   [
+    103.8,
+    258.2
+   ],
+   [
+    96.0,
+    250.4
+   ],
+   [
+    88.8,
+    241.8
+   ],
+   [
+    82.4,
+    232.4
+   ],
+   [
+    77.0,
+    222.7
+   ],
+   [
+    72.7,
+    212.9
+   ],
+   [
+    69.4,
+    203.4
+   ],
+   [
+    67.1,
+    194.2
+   ],
+   [
+    65.5,
+    185.6
+   ],
+   [
+    64.7,
+    177.7
+   ],
+   [
+    64.3,
+    170.5
+   ]
+  ]
+ ]
+}

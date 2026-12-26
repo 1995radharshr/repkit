@@ -1,0 +1,76 @@
+{
+ "id": "wristroller",
+ "name": "Wrist roller",
+ "grab": "The weight",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -200,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your forearms",
+   "p": "The orange glow is both sides of your forearms. Drag up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Arms straight out",
+   "p": "Palms down, hands either side of the string.",
+   "at": 0,
+   "view": {
+    "x": 141,
+    "y": 121,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Roll one hand at a time",
+   "p": "Twist, hold with that hand, then twist with the other.",
+   "at": 0,
+   "view": {
+    "x": 166,
+    "y": 124,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Roll it all the way up",
+   "p": "Until the weight touches the handle.",
+   "play": "pull"
+  },
+  {
+   "h": "Roll it back down slowly",
+   "p": "Don’t let the string drop.",
+   "play": "rise",
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Arms sinking",
+     "Keep them level. If you can’t, go lighter.",
+     0
+    ],
+    [
+     "Leaning back",
+     "Stand tall and brace your middle.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Roll it all the way up each time.",
+     2
+    ]
+   ]
+  }
+ ]
+}

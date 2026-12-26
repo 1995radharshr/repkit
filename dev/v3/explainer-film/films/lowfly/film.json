@@ -1,0 +1,220 @@
+{
+ "id": "lowfly",
+ "name": "Low cable fly",
+ "grab": "The handles",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 353
+ },
+ "pages": [
+  {
+   "h": "It works your upper chest",
+   "p": "The orange glow is your upper chest. Drag the handles up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Pulleys at the bottom",
+   "p": "Stand in the middle, one foot forward.",
+   "at": 0,
+   "view": {
+    "x": 179,
+    "y": 313,
+    "z": 1.1
+   },
+   "hi": 1
+  },
+  {
+   "h": "Palms face forward",
+   "p": "Arms low, with a small bend in your elbows.",
+   "at": 0,
+   "view": {
+    "x": 176,
+    "y": 248,
+    "z": 1.3
+   },
+   "hi": 1
+  },
+  {
+   "h": "Sweep up and in",
+   "p": "Finish at chest height with your hands together.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, back down by your sides.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Shrugging",
+     "Shoulders down as your hands come up.",
+     0
+    ],
+    [
+     "Curling the handles",
+     "Keep the same bend all the way.",
+     1
+    ],
+    [
+     "Leaning back",
+     "Stand tall. If you can’t, go lighter.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    243.2,
+    254.3
+   ],
+   [
+    240.0,
+    255.3
+   ],
+   [
+    236.0,
+    256.1
+   ],
+   [
+    231.1,
+    256.4
+   ],
+   [
+    225.3,
+    256.2
+   ],
+   [
+    218.5,
+    255.1
+   ],
+   [
+    210.6,
+    252.8
+   ],
+   [
+    202.0,
+    249.2
+   ],
+   [
+    193.1,
+    244.3
+   ],
+   [
+    184.3,
+    238.3
+   ],
+   [
+    176.2,
+    231.7
+   ],
+   [
+    169.1,
+    225.0
+   ],
+   [
+    163.1,
+    218.5
+   ],
+   [
+    158.1,
+    212.5
+   ],
+   [
+    154.0,
+    207.1
+   ],
+   [
+    150.7,
+    202.3
+   ],
+   [
+    148.0,
+    198.1
+   ]
+  ],
+  [
+   [
+    108.9,
+    242.2
+   ],
+   [
+    106.7,
+    243.3
+   ],
+   [
+    104.5,
+    244.2
+   ],
+   [
+    102.4,
+    244.8
+   ],
+   [
+    100.5,
+    244.9
+   ],
+   [
+    99.1,
+    244.3
+   ],
+   [
+    98.3,
+    242.6
+   ],
+   [
+    98.5,
+    239.8
+   ],
+   [
+    99.8,
+    235.9
+   ],
+   [
+    102.1,
+    230.9
+   ],
+   [
+    105.1,
+    225.3
+   ],
+   [
+    108.6,
+    219.5
+   ],
+   [
+    112.3,
+    213.9
+   ],
+   [
+    115.8,
+    208.7
+   ],
+   [
+    119.2,
+    204.0
+   ],
+   [
+    122.3,
+    199.8
+   ],
+   [
+    125.1,
+    196.1
+   ]
+  ]
+ ]
+}

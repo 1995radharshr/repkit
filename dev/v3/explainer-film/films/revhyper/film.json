@@ -1,0 +1,220 @@
+{
+ "id": "revhyper",
+ "name": "Reverse hyperextension",
+ "grab": "Your legs",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -130,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "Glutes and hamstrings",
+   "p": "The orange glow is your hamstrings and glutes. Drag your legs up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Hips at the edge",
+   "p": "Lie face down and hold the handles.",
+   "at": 0,
+   "view": {
+    "x": 247,
+    "y": 173,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Legs long",
+   "p": "Feet together under the pad, middle tight.",
+   "at": 0,
+   "view": {
+    "x": 190,
+    "y": 275,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Swing your legs up",
+   "p": "Squeeze your glutes until your legs are level.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Don’t let them drop.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Going too high",
+     "Stop level with your body.",
+     0
+    ],
+    [
+     "Throwing your legs",
+     "Start each one from still.",
+     1
+    ],
+    [
+     "Stopping short",
+     "Lift until your legs are level.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    176.1,
+    309.9
+   ],
+   [
+    164.1,
+    309.3
+   ],
+   [
+    152.3,
+    307.5
+   ],
+   [
+    140.8,
+    304.6
+   ],
+   [
+    129.6,
+    300.4
+   ],
+   [
+    119.0,
+    295.2
+   ],
+   [
+    108.9,
+    288.8
+   ],
+   [
+    99.4,
+    281.4
+   ],
+   [
+    90.7,
+    273.0
+   ],
+   [
+    82.7,
+    263.8
+   ],
+   [
+    75.6,
+    253.6
+   ],
+   [
+    69.4,
+    242.7
+   ],
+   [
+    64.2,
+    231.2
+   ],
+   [
+    60.0,
+    219.0
+   ],
+   [
+    56.8,
+    206.4
+   ],
+   [
+    54.6,
+    193.4
+   ],
+   [
+    53.6,
+    180.1
+   ]
+  ],
+  [
+   [
+    196.4,
+    317.8
+   ],
+   [
+    184.4,
+    317.2
+   ],
+   [
+    172.6,
+    315.5
+   ],
+   [
+    161.1,
+    312.5
+   ],
+   [
+    149.9,
+    308.4
+   ],
+   [
+    139.3,
+    303.1
+   ],
+   [
+    129.2,
+    296.8
+   ],
+   [
+    119.7,
+    289.4
+   ],
+   [
+    111.0,
+    281.0
+   ],
+   [
+    103.0,
+    271.7
+   ],
+   [
+    95.9,
+    261.6
+   ],
+   [
+    89.7,
+    250.7
+   ],
+   [
+    84.5,
+    239.1
+   ],
+   [
+    80.3,
+    227.0
+   ],
+   [
+    77.1,
+    214.4
+   ],
+   [
+    74.9,
+    201.4
+   ],
+   [
+    73.9,
+    188.1
+   ]
+  ]
+ ]
+}

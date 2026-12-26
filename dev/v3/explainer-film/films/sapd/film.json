@@ -1,0 +1,220 @@
+{
+ "id": "sapd",
+ "name": "Straight-arm pulldown",
+ "grab": "The bar",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 146,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your lats",
+   "p": "The orange glow is your lats. Drag the bar down and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Take a step back",
+   "p": "Lean forward a little from your hips, knees soft.",
+   "at": 0,
+   "view": {
+    "x": 104,
+    "y": 233,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Arms long, elbows soft",
+   "p": "Keep that small bend the whole way.",
+   "at": 0,
+   "view": {
+    "x": 183,
+    "y": 157,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Sweep it to your thighs",
+   "p": "Your arms move like one long lever.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Let it rise slowly",
+   "p": "Take about three seconds, until your hands are at eye level.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Bending your elbows",
+     "Keep them long, or your triceps take over.",
+     0
+    ],
+    [
+     "Rocking your body",
+     "Your body stays still. Only your arms move.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Bring the bar all the way to your thighs.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    177.1,
+    138.0
+   ],
+   [
+    178.7,
+    148.1
+   ],
+   [
+    179.4,
+    158.6
+   ],
+   [
+    179.3,
+    169.4
+   ],
+   [
+    178.1,
+    180.5
+   ],
+   [
+    176.1,
+    191.6
+   ],
+   [
+    173.1,
+    202.6
+   ],
+   [
+    169.3,
+    213.5
+   ],
+   [
+    164.6,
+    224.1
+   ],
+   [
+    159.0,
+    234.2
+   ],
+   [
+    152.7,
+    243.9
+   ],
+   [
+    145.7,
+    252.9
+   ],
+   [
+    138.0,
+    261.2
+   ],
+   [
+    129.8,
+    268.7
+   ],
+   [
+    121.1,
+    275.3
+   ],
+   [
+    112.0,
+    280.4
+   ],
+   [
+    102.5,
+    284.4
+   ]
+  ],
+  [
+   [
+    225.0,
+    149.1
+   ],
+   [
+    226.7,
+    159.2
+   ],
+   [
+    227.5,
+    169.7
+   ],
+   [
+    227.3,
+    180.6
+   ],
+   [
+    226.2,
+    191.6
+   ],
+   [
+    224.1,
+    202.7
+   ],
+   [
+    221.1,
+    213.7
+   ],
+   [
+    217.1,
+    224.6
+   ],
+   [
+    212.3,
+    235.1
+   ],
+   [
+    206.6,
+    245.3
+   ],
+   [
+    200.0,
+    254.9
+   ],
+   [
+    192.8,
+    263.8
+   ],
+   [
+    184.9,
+    272.1
+   ],
+   [
+    176.4,
+    279.5
+   ],
+   [
+    167.3,
+    286.0
+   ],
+   [
+    158.2,
+    291.1
+   ],
+   [
+    148.7,
+    295.1
+   ]
+  ]
+ ]
+}

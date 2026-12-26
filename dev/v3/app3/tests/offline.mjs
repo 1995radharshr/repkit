@@ -1,0 +1,8 @@
+// First visit with signal, then the server goes away: the app must open, show its pictures and log a set.
+import {start,w,ok} from './lib.mjs';import {state} from './state.mjs';const t=await start('off',false),g=await t.b.newPage();await g.setViewport({width:393,height:735,isMobile:true,hasTouch:true});
+await g.goto(t.url);await g.evaluate(s=>localStorage.setItem('repkit',s),JSON.stringify(state({active:true})));
+const n=await g.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const c=await caches.open((await caches.keys())[0]);return (await c.keys()).length});console.log('files kept on the phone',n);await g.reload();await w(1500);t.down();await g.reload();await w(3500);
+ok('opens with no signal',await g.evaluate(()=>!!document.querySelector('[data-do=log]')));ok('every picture on Today is there',await g.evaluate(()=>[...document.querySelectorAll('.page.on img:not([hidden])')].every(i=>i.naturalWidth>0)));
+await g.evaluate(()=>document.querySelector('[data-do=log]').click());await w(300);ok('logs a set with no signal',await g.evaluate(()=>JSON.parse(localStorage.getItem('repkit')).active.items[0].sets.length===3));await g.evaluate(()=>document.querySelector('[data-tab=me]').click());await w(500);await g.evaluate(()=>document.querySelector('[data-tab=plan]').click());await w(300);ok('My Plan too',await g.evaluate(()=>[...document.querySelectorAll('.page.on img:not([hidden])')].every(i=>i.naturalWidth>0)));
+// films: the last six opened stay, older ones go
+t.up?.();await t.end();

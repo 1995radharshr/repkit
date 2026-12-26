@@ -1,0 +1,220 @@
+{
+ "id": "dipmach",
+ "name": "Seated dip machine",
+ "grab": "The handles",
+ "n": 22,
+ "each": 9,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 371
+ },
+ "pages": [
+  {
+   "h": "It works your triceps",
+   "p": "The orange glow is your triceps. Drag the handles down and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Sit tall",
+   "p": "Back on the pad, handles by your sides.",
+   "at": 0,
+   "view": {
+    "x": 236,
+    "y": 227,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Elbows point back",
+   "p": "Shoulders down, chest up.",
+   "at": 0,
+   "view": {
+    "x": 200,
+    "y": 194,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Press to straight arms",
+   "p": "Squeeze for a second at the bottom.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Let them rise slowly",
+   "p": "Take about three seconds, until your elbows are at 90 degrees.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Shrugging",
+     "Keep your shoulders away from your ears.",
+     0
+    ],
+    [
+     "Leaning over it",
+     "Keep your back on the pad.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Let the handles come all the way up.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    209.6,
+    217.4
+   ],
+   [
+    209.8,
+    220.0
+   ],
+   [
+    210.0,
+    225.0
+   ],
+   [
+    210.0,
+    227.5
+   ],
+   [
+    210.1,
+    230.1
+   ],
+   [
+    210.0,
+    235.1
+   ],
+   [
+    209.8,
+    237.7
+   ],
+   [
+    209.7,
+    240.2
+   ],
+   [
+    209.5,
+    242.8
+   ],
+   [
+    209.0,
+    247.8
+   ],
+   [
+    208.7,
+    250.3
+   ],
+   [
+    208.3,
+    252.9
+   ],
+   [
+    207.4,
+    257.9
+   ],
+   [
+    206.9,
+    260.4
+   ],
+   [
+    206.4,
+    262.9
+   ],
+   [
+    205.2,
+    267.9
+   ],
+   [
+    204.6,
+    270.4
+   ]
+  ],
+  [
+   [
+    255.6,
+    241.5
+   ],
+   [
+    255.8,
+    244.1
+   ],
+   [
+    256.1,
+    249.2
+   ],
+   [
+    256.2,
+    251.7
+   ],
+   [
+    256.2,
+    254.2
+   ],
+   [
+    256.0,
+    259.3
+   ],
+   [
+    255.8,
+    261.8
+   ],
+   [
+    255.6,
+    264.3
+   ],
+   [
+    255.3,
+    266.8
+   ],
+   [
+    254.6,
+    271.7
+   ],
+   [
+    254.2,
+    274.2
+   ],
+   [
+    253.7,
+    276.7
+   ],
+   [
+    252.6,
+    281.5
+   ],
+   [
+    251.9,
+    284.0
+   ],
+   [
+    251.2,
+    286.4
+   ],
+   [
+    249.7,
+    291.2
+   ],
+   [
+    248.8,
+    293.6
+   ]
+  ]
+ ]
+}

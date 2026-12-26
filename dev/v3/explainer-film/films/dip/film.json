@@ -1,0 +1,220 @@
+{
+ "id": "dip",
+ "name": "Dip",
+ "grab": "Your body",
+ "n": 19,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your lower chest",
+   "p": "The orange glow is your lower chest, with help from your triceps. Drag your body up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Start with straight arms",
+   "p": "Hands beside your hips, shoulders down.",
+   "at": 0,
+   "view": {
+    "x": 175,
+    "y": 150,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lean forward a little",
+   "p": "That puts more of it on your chest.",
+   "at": 0,
+   "view": {
+    "x": 178,
+    "y": 174,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Press back up",
+   "p": "Until your arms are straight.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, until your shoulders are just below your elbows.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Stopping halfway",
+     "Get your shoulders level with your elbows.",
+     0
+    ],
+    [
+     "Shoulders by your ears",
+     "Push down and make your neck long.",
+     1
+    ],
+    [
+     "Swinging your legs",
+     "Cross your ankles and keep still.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    194.0,
+    138.7
+   ],
+   [
+    194.7,
+    135.6
+   ],
+   [
+    195.4,
+    132.5
+   ],
+   [
+    196.1,
+    129.4
+   ],
+   [
+    196.8,
+    126.3
+   ],
+   [
+    198.1,
+    120.1
+   ],
+   [
+    198.8,
+    117.0
+   ],
+   [
+    199.4,
+    113.8
+   ],
+   [
+    200.0,
+    110.7
+   ],
+   [
+    200.6,
+    107.6
+   ],
+   [
+    201.1,
+    104.5
+   ],
+   [
+    201.7,
+    101.3
+   ],
+   [
+    202.8,
+    95.1
+   ],
+   [
+    203.3,
+    92.0
+   ],
+   [
+    203.9,
+    88.8
+   ],
+   [
+    204.4,
+    85.5
+   ],
+   [
+    205.0,
+    82.2
+   ]
+  ],
+  [
+   [
+    133.4,
+    132.1
+   ],
+   [
+    134.1,
+    129.0
+   ],
+   [
+    134.8,
+    125.9
+   ],
+   [
+    135.6,
+    122.8
+   ],
+   [
+    136.3,
+    119.7
+   ],
+   [
+    137.7,
+    113.5
+   ],
+   [
+    138.4,
+    110.4
+   ],
+   [
+    139.1,
+    107.3
+   ],
+   [
+    139.8,
+    104.2
+   ],
+   [
+    140.5,
+    101.1
+   ],
+   [
+    141.1,
+    97.9
+   ],
+   [
+    141.8,
+    94.8
+   ],
+   [
+    143.2,
+    88.6
+   ],
+   [
+    143.9,
+    85.6
+   ],
+   [
+    144.5,
+    82.3
+   ],
+   [
+    145.0,
+    79.1
+   ],
+   [
+    145.6,
+    75.8
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "revcablecurl",
+ "name": "Reverse cable curl",
+ "grab": "The bar",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -88,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 428
+ },
+ "pages": [
+  {
+   "h": "It works your forearms",
+   "p": "The orange glow is the top of your forearms. Drag the bar up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Palms face down",
+   "p": "Hands about shoulder width on the bar.",
+   "at": 0,
+   "view": {
+    "x": 269,
+    "y": 231,
+    "z": 2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Wrists straight",
+   "p": "Keep your knuckles in line with your forearms.",
+   "at": 0,
+   "view": {
+    "x": 278,
+    "y": 206,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl with palms down",
+   "p": "Elbows by your sides the whole way.",
+   "play": "pull"
+  },
+  {
+   "h": "Lower it slowly",
+   "p": "Take about three seconds, until your arms are straight.",
+   "play": "rise",
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging it up",
+     "Stay still. If you can’t, go lighter.",
+     0
+    ],
+    [
+     "Elbows drifting forward",
+     "Keep them by your sides the whole time.",
+     1
+    ],
+    [
+     "Not lowering all the way",
+     "Start each one from straight arms.",
+     2
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "id": "jmpress",
+ "name": "JM press",
+ "grab": "The bar",
+ "n": 28,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -69,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 384
+ },
+ "pages": [
+  {
+   "h": "It works your triceps",
+   "p": "The orange glow is your triceps. Drag the bar up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "A close grip",
+   "p": "Hands a little inside your shoulders, bar over your upper chest.",
+   "at": 1,
+   "view": {
+    "x": 257,
+    "y": 118,
+    "z": 1.7
+   }
+  },
+  {
+   "h": "Elbows point forward",
+   "p": "They travel down and towards your feet.",
+   "at": 0,
+   "view": {
+    "x": 213,
+    "y": 206,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Press back up",
+   "p": "Half a press, half a skull crusher.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. The bar comes down towards your chin.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Lowering it to your chest",
+     "Aim for your chin, forearms folded back.",
+     0
+    ],
+    [
+     "Elbows flaring out",
+     "Keep them close, pointing forward.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Bend your elbows all the way each time.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    275.3,
+    193.5
+   ],
+   [
+    276.8,
+    184.8
+   ],
+   [
+    277.6,
+    180.6
+   ],
+   [
+    278.8,
+    172.5
+   ],
+   [
+    279.7,
+    164.8
+   ],
+   [
+    280.1,
+    161.2
+   ],
+   [
+    280.6,
+    154.4
+   ],
+   [
+    280.9,
+    148.2
+   ],
+   [
+    281.0,
+    142.7
+   ],
+   [
+    280.9,
+    140.2
+   ],
+   [
+    280.6,
+    135.7
+   ],
+   [
+    280.2,
+    132.0
+   ],
+   [
+    279.9,
+    130.5
+   ],
+   [
+    279.2,
+    128.0
+   ],
+   [
+    278.4,
+    126.3
+   ],
+   [
+    278.0,
+    125.8
+   ],
+   [
+    278.9,
+    125.9
+   ]
+  ],
+  [
+   [
+    236.6,
+    180.0
+   ],
+   [
+    238.0,
+    171.3
+   ],
+   [
+    238.6,
+    167.0
+   ],
+   [
+    239.6,
+    158.8
+   ],
+   [
+    240.4,
+    151.1
+   ],
+   [
+    240.7,
+    147.5
+   ],
+   [
+    241.0,
+    140.6
+   ],
+   [
+    241.2,
+    134.4
+   ],
+   [
+    241.0,
+    128.8
+   ],
+   [
+    240.9,
+    126.2
+   ],
+   [
+    240.5,
+    121.8
+   ],
+   [
+    239.9,
+    118.0
+   ],
+   [
+    239.6,
+    116.4
+   ],
+   [
+    238.8,
+    113.9
+   ],
+   [
+    237.9,
+    112.2
+   ],
+   [
+    237.4,
+    111.6
+   ],
+   [
+    234.1,
+    110.3
+   ]
+  ]
+ ]
+}

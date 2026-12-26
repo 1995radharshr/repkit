@@ -1,0 +1,76 @@
+{
+ "id": "cablepreacher",
+ "name": "Cable preacher curl",
+ "grab": "The bar",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -67,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 332
+ },
+ "pages": [
+  {
+   "h": "It works your biceps",
+   "p": "The orange glow is your biceps. Drag the bar up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Armpits over the pad",
+   "p": "Set the seat so the top edge sits right there.",
+   "at": 0,
+   "view": {
+    "x": 296,
+    "y": 191,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Upper arms on the pad",
+   "p": "They stay there the whole time.",
+   "at": 0,
+   "view": {
+    "x": 266,
+    "y": 228,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl up and squeeze",
+   "p": "The cable keeps pulling, even at the top.",
+   "play": "pull"
+  },
+  {
+   "h": "Lower it slowly",
+   "p": "Take about three seconds, to almost straight.",
+   "play": "rise",
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Stopping halfway down",
+     "Lower until your arms are almost straight.",
+     0
+    ],
+    [
+     "Lifting off the pad",
+     "If your elbows come up, go lighter.",
+     1
+    ],
+    [
+     "Dropping it",
+     "Lower it slowly, for your elbows.",
+     2
+    ]
+   ]
+  }
+ ]
+}

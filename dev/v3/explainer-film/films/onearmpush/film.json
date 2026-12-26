@@ -1,0 +1,150 @@
+{
+ "id": "onearmpush",
+ "name": "Single-arm cable pushdown",
+ "grab": "The handle",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works one arm at a time",
+   "p": "The orange glow is your triceps. Drag the handle down and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "One hand on the handle",
+   "p": "Your other hand rests on your hip.",
+   "at": 0,
+   "view": {
+    "x": 192,
+    "y": 230,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Elbow by your side",
+   "p": "It stays there the whole time.",
+   "at": 0,
+   "view": {
+    "x": 149,
+    "y": 240,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Push to a straight arm",
+   "p": "Squeeze for a second at the bottom.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Let it rise slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Elbows drifting forward",
+     "Keep them pinned to your sides.",
+     0
+    ],
+    [
+     "Leaning over it",
+     "If you have to lean, go lighter.",
+     1
+    ],
+    [
+     "Elbows flaring out",
+     "Keep them close to your ribs.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    191.7,
+    230.1
+   ],
+   [
+    192.0,
+    234.9
+   ],
+   [
+    191.9,
+    239.8
+   ],
+   [
+    191.4,
+    244.7
+   ],
+   [
+    190.5,
+    249.5
+   ],
+   [
+    189.2,
+    254.3
+   ],
+   [
+    187.6,
+    258.9
+   ],
+   [
+    185.6,
+    263.4
+   ],
+   [
+    183.3,
+    267.7
+   ],
+   [
+    180.7,
+    271.7
+   ],
+   [
+    177.7,
+    275.4
+   ],
+   [
+    174.6,
+    278.8
+   ],
+   [
+    171.2,
+    281.9
+   ],
+   [
+    167.5,
+    284.6
+   ],
+   [
+    163.8,
+    286.9
+   ],
+   [
+    159.8,
+    288.8
+   ],
+   [
+    155.8,
+    290.2
+   ]
+  ]
+ ]
+}

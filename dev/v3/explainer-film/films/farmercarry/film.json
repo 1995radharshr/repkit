@@ -1,0 +1,75 @@
+{
+ "id": "farmercarry",
+ "name": "Farmer's carry",
+ "grab": "Your walk",
+ "n": 32,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your grip",
+   "p": "The orange glow is your forearms, with help from the top of your shoulders.",
+   "play": "breathe"
+  },
+  {
+   "h": "Lift with your legs",
+   "p": "Bend your knees and keep your back flat.",
+   "at": 0,
+   "view": {
+    "x": 209,
+    "y": 271,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Stand tall first",
+   "p": "Shoulders back and down before you take a step.",
+   "at": 0,
+   "view": {
+    "x": 215,
+    "y": 124,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Short, steady steps",
+   "p": "Walk as if you’re carrying a full cup of tea.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Put them down before your fingers open.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Rounding forward",
+     "Chest up, eyes ahead.",
+     0
+    ],
+    [
+     "Shrugging",
+     "Let your arms hang long.",
+     1
+    ],
+    [
+     "Leaning to one side",
+     "Keep both dumbbells level.",
+     2
+    ]
+   ]
+  }
+ ]
+}

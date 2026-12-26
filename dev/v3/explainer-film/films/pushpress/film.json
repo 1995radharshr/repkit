@@ -1,0 +1,220 @@
+{
+ "id": "pushpress",
+ "name": "Push press",
+ "grab": "The bar",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -125,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your shoulders",
+   "p": "The orange glow is your shoulders. Your legs give you a head start. Drag the bar up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Bar on your shoulders",
+   "p": "Hands just outside your shoulders, elbows a little in front.",
+   "at": 0,
+   "view": {
+    "x": 198,
+    "y": 225,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Dip a little",
+   "p": "Bend your knees a few centimetres, chest up.",
+   "at": 0,
+   "view": {
+    "x": 170,
+    "y": 351,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Drive up, then press",
+   "p": "Push the floor away and let the bar fly into your press.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, back to your shoulders.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Leaning back",
+     "Squeeze your glutes, ribs down.",
+     0
+    ],
+    [
+     "Dipping too deep",
+     "It’s a quick dip, not a squat.",
+     1
+    ],
+    [
+     "Forgetting your legs",
+     "Without the dip, it’s just a heavy press.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    235.1,
+    206.9
+   ],
+   [
+    234.5,
+    205.5
+   ],
+   [
+    233.7,
+    202.0
+   ],
+   [
+    232.6,
+    197.3
+   ],
+   [
+    231.4,
+    191.9
+   ],
+   [
+    229.5,
+    184.9
+   ],
+   [
+    227.1,
+    176.7
+   ],
+   [
+    224.6,
+    168.4
+   ],
+   [
+    222.6,
+    158.4
+   ],
+   [
+    222.7,
+    146.6
+   ],
+   [
+    224.9,
+    133.6
+   ],
+   [
+    228.8,
+    120.6
+   ],
+   [
+    233.5,
+    108.6
+   ],
+   [
+    237.7,
+    98.0
+   ],
+   [
+    239.5,
+    89.5
+   ],
+   [
+    239.8,
+    84.1
+   ],
+   [
+    240.0,
+    82.0
+   ]
+  ],
+  [
+   [
+    151.5,
+    197.2
+   ],
+   [
+    150.9,
+    195.7
+   ],
+   [
+    150.0,
+    192.2
+   ],
+   [
+    148.9,
+    187.5
+   ],
+   [
+    147.7,
+    182.1
+   ],
+   [
+    145.6,
+    175.1
+   ],
+   [
+    143.2,
+    166.9
+   ],
+   [
+    140.6,
+    158.6
+   ],
+   [
+    138.7,
+    148.6
+   ],
+   [
+    138.8,
+    136.8
+   ],
+   [
+    141.1,
+    123.8
+   ],
+   [
+    145.2,
+    110.8
+   ],
+   [
+    150.3,
+    98.9
+   ],
+   [
+    154.9,
+    88.3
+   ],
+   [
+    156.9,
+    79.9
+   ],
+   [
+    157.3,
+    74.4
+   ],
+   [
+    157.5,
+    72.3
+   ]
+  ]
+ ]
+}

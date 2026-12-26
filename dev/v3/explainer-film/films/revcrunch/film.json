@@ -1,0 +1,221 @@
+{
+ "id": "revcrunch",
+ "name": "Reverse crunch",
+ "grab": "Your knees",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your abs",
+   "p": "The orange glow is your lower abs. Drag your knees up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Knees over your hips",
+   "p": "Bent at 90 degrees.",
+   "at": 0,
+   "view": {
+    "x": 210,
+    "y": 220,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hands flat on the floor",
+   "p": "They keep you steady.",
+   "at": 0,
+   "view": {
+    "x": 221,
+    "y": 291,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl your hips up",
+   "p": "Bring your knees towards your chest.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Don’t let your hips drop.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging your legs",
+     "Your hips lift you, not your feet.",
+     0
+    ],
+    [
+     "Hips staying down",
+     "They have to leave the floor.",
+     1
+    ],
+    [
+     "Legs dropping too far",
+     "Stop with your knees over your hips.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    205.9,
+    227.6
+   ],
+   [
+    210.4,
+    226.8
+   ],
+   [
+    214.9,
+    226.3
+   ],
+   [
+    219.4,
+    226.1
+   ],
+   [
+    223.9,
+    226.2
+   ],
+   [
+    228.3,
+    226.5
+   ],
+   [
+    232.7,
+    227.1
+   ],
+   [
+    237.0,
+    227.9
+   ],
+   [
+    241.3,
+    229.0
+   ],
+   [
+    245.4,
+    230.3
+   ],
+   [
+    249.4,
+    231.9
+   ],
+   [
+    253.3,
+    233.6
+   ],
+   [
+    257.0,
+    235.6
+   ],
+   [
+    260.6,
+    237.8
+   ],
+   [
+    264.0,
+    240.1
+   ],
+   [
+    267.3,
+    242.7
+   ],
+   [
+    270.3,
+    245.4
+   ]
+  ],
+  [
+   [
+    214.0,
+    213.3
+   ],
+   [
+    218.5,
+    212.6
+   ],
+   [
+    223.0,
+    212.1
+   ],
+   [
+    227.5,
+    211.9
+   ],
+   [
+    232.0,
+    211.9
+   ],
+   [
+    236.5,
+    212.3
+   ],
+   [
+    240.9,
+    212.8
+   ],
+   [
+    245.2,
+    213.7
+   ],
+   [
+    249.4,
+    214.7
+   ],
+   [
+    253.5,
+    216.1
+   ],
+   [
+    257.6,
+    217.6
+   ],
+   [
+    261.4,
+    219.4
+   ],
+   [
+    265.2,
+    221.3
+   ],
+   [
+    268.8,
+    223.5
+   ],
+   [
+    272.2,
+    225.9
+   ],
+   [
+    275.4,
+    228.4
+   ],
+   [
+    278.4,
+    231.1
+   ]
+  ]
+ ],
+ "still": 16
+}

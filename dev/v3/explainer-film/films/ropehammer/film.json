@@ -1,0 +1,150 @@
+{
+ "id": "ropehammer",
+ "name": "Rope hammer curl",
+ "grab": "The rope",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -88,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 423
+ },
+ "pages": [
+  {
+   "h": "It works your upper arms",
+   "p": "The orange glow is the outer part of your upper arm, plus your biceps. Drag the rope up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Thumbs up on the rope",
+   "p": "Hold the ends with your palms facing each other.",
+   "at": 0,
+   "view": {
+    "x": 268,
+    "y": 240,
+    "z": 2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Elbows by your sides",
+   "p": "They stay there the whole time.",
+   "at": 0,
+   "view": {
+    "x": 287,
+    "y": 192,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl to your shoulders",
+   "p": "Pull the ends apart a little at the top.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower it slowly",
+   "p": "Take about three seconds, until your arms are straight.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging it up",
+     "Stay still. If you can’t, go lighter.",
+     0
+    ],
+    [
+     "Elbows drifting forward",
+     "Keep them by your sides the whole time.",
+     1
+    ],
+    [
+     "Not lowering all the way",
+     "Start each one from straight arms.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    296.9,
+    198.5
+   ],
+   [
+    298.4,
+    198.8
+   ],
+   [
+    299.8,
+    199.0
+   ],
+   [
+    301.1,
+    199.1
+   ],
+   [
+    302.3,
+    199.3
+   ],
+   [
+    303.4,
+    199.4
+   ],
+   [
+    304.4,
+    199.4
+   ],
+   [
+    305.3,
+    199.5
+   ],
+   [
+    306.1,
+    199.5
+   ],
+   [
+    306.8,
+    199.6
+   ],
+   [
+    307.4,
+    199.6
+   ],
+   [
+    307.9,
+    199.5
+   ],
+   [
+    308.2,
+    199.5
+   ],
+   [
+    308.5,
+    199.5
+   ],
+   [
+    308.7,
+    199.4
+   ],
+   [
+    308.8,
+    199.3
+   ],
+   [
+    308.7,
+    199.2
+   ]
+  ]
+ ]
+}

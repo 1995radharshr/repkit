@@ -1,0 +1,75 @@
+{
+ "id": "splank",
+ "name": "Side plank",
+ "grab": "Your body",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your side",
+   "p": "The orange glow is your side muscles. The lower side holds you up.",
+   "play": "breathe"
+  },
+  {
+   "h": "Elbow under your shoulder",
+   "p": "Forearm flat on the floor.",
+   "at": 0,
+   "view": {
+    "x": 99,
+    "y": 288,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hips up, one straight line",
+   "p": "Head, hips and feet.",
+   "at": 0,
+   "view": {
+    "x": 181,
+    "y": 232,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Top hand on your hip",
+   "p": "Push the floor away and hold.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Slow and quiet. Hold one side, then switch.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Hips sagging",
+     "Lift them back into line, or stop there.",
+     0
+    ],
+    [
+     "Chest rolling down",
+     "Keep it facing straight ahead.",
+     1
+    ],
+    [
+     "Elbow too far out",
+     "Put it right under your shoulder.",
+     2
+    ]
+   ]
+  }
+ ]
+}

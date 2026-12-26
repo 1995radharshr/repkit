@@ -1,0 +1,220 @@
+{
+ "id": "highrow",
+ "name": "Lever high row",
+ "grab": "The handles",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 155,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 442
+ },
+ "pages": [
+  {
+   "h": "It works your upper back",
+   "p": "The orange glow is your lats and middle back. Drag the handles down and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Set the seat first",
+   "p": "You should just reach the handles with straight arms.",
+   "at": 0,
+   "view": {
+    "x": 167,
+    "y": 140,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Chest up, against the pad",
+   "p": "Sit tall with your feet flat.",
+   "at": 0,
+   "view": {
+    "x": 132,
+    "y": 231,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pull down and back",
+   "p": "Elbows towards your back pockets.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Let them rise slowly",
+   "p": "Take about three seconds, until your arms are straight again.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Leaning back",
+     "Stay tall against the pad.",
+     0
+    ],
+    [
+     "Shrugging",
+     "Start by pulling your shoulders down.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Bring your elbows all the way to your sides.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    111.3,
+    102.6
+   ],
+   [
+    99.3,
+    106.8
+   ],
+   [
+    90.0,
+    111.7
+   ],
+   [
+    82.4,
+    117.3
+   ],
+   [
+    76.6,
+    124.0
+   ],
+   [
+    72.6,
+    132.3
+   ],
+   [
+    71.1,
+    143.1
+   ],
+   [
+    72.2,
+    157.3
+   ],
+   [
+    73.5,
+    172.6
+   ],
+   [
+    73.0,
+    186.8
+   ],
+   [
+    71.0,
+    199.3
+   ],
+   [
+    68.1,
+    209.8
+   ],
+   [
+    65.0,
+    217.9
+   ],
+   [
+    62.4,
+    223.8
+   ],
+   [
+    60.6,
+    227.6
+   ],
+   [
+    59.9,
+    230.0
+   ],
+   [
+    60.5,
+    231.6
+   ]
+  ],
+  [
+   [
+    222.8,
+    121.7
+   ],
+   [
+    226.4,
+    128.7
+   ],
+   [
+    228.2,
+    135.5
+   ],
+   [
+    229.4,
+    142.6
+   ],
+   [
+    230.4,
+    150.4
+   ],
+   [
+    231.6,
+    159.6
+   ],
+   [
+    233.0,
+    171.0
+   ],
+   [
+    233.2,
+    185.0
+   ],
+   [
+    230.5,
+    199.6
+   ],
+   [
+    225.1,
+    212.9
+   ],
+   [
+    217.8,
+    224.6
+   ],
+   [
+    209.5,
+    234.1
+   ],
+   [
+    201.3,
+    241.3
+   ],
+   [
+    194.0,
+    246.4
+   ],
+   [
+    188.3,
+    249.5
+   ],
+   [
+    184.4,
+    251.4
+   ],
+   [
+    182.2,
+    252.5
+   ]
+  ]
+ ]
+}

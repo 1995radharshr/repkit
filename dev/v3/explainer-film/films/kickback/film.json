@@ -1,0 +1,150 @@
+{
+ "id": "kickback",
+ "name": "Triceps kickback",
+ "grab": "The dumbbell",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works one arm at a time",
+   "p": "The orange glow is your triceps. Drag the dumbbell back and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Hinge forward",
+   "p": "Free hand on your thigh, back flat.",
+   "at": 0,
+   "view": {
+    "x": 189,
+    "y": 164,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Upper arm by your side",
+   "p": "Level with your back, elbow bent.",
+   "at": 0,
+   "view": {
+    "x": 197,
+    "y": 157,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Straighten your arm",
+   "p": "Squeeze for a second at the end.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, back to 90 degrees. Then switch arms.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Elbow dropping",
+     "Keep your upper arm level with your back.",
+     0
+    ],
+    [
+     "Swinging your body",
+     "Only your forearm moves.",
+     1
+    ],
+    [
+     "Stopping short",
+     "Finish with your arm completely straight.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    200.8,
+    229.7
+   ],
+   [
+    194.4,
+    229.7
+   ],
+   [
+    187.9,
+    229.0
+   ],
+   [
+    181.6,
+    227.6
+   ],
+   [
+    175.4,
+    225.5
+   ],
+   [
+    169.4,
+    222.8
+   ],
+   [
+    163.7,
+    219.5
+   ],
+   [
+    158.3,
+    215.5
+   ],
+   [
+    153.3,
+    211.0
+   ],
+   [
+    148.6,
+    205.9
+   ],
+   [
+    144.4,
+    200.4
+   ],
+   [
+    140.7,
+    194.3
+   ],
+   [
+    137.5,
+    187.9
+   ],
+   [
+    134.8,
+    181.1
+   ],
+   [
+    132.7,
+    174.0
+   ],
+   [
+    131.2,
+    166.8
+   ],
+   [
+    130.7,
+    163.6
+   ]
+  ]
+ ]
+}

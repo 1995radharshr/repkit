@@ -1,0 +1,76 @@
+{
+ "id": "calfpress",
+ "name": "Calf press machine",
+ "grab": "The plate",
+ "n": 16,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 305
+ },
+ "pages": [
+  {
+   "h": "It works your calves",
+   "p": "The orange glow is your calves. Drag the plate away and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "On the balls of your feet",
+   "p": "Heels free, legs nearly straight.",
+   "at": 0,
+   "view": {
+    "x": 99,
+    "y": 224,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Back on the pad",
+   "p": "Hands on the handles.",
+   "at": 0,
+   "view": {
+    "x": 223,
+    "y": 216,
+    "z": 1.3
+   },
+   "hi": 1
+  },
+  {
+   "h": "Push with your toes",
+   "p": "Squeeze for a second at the end.",
+   "play": "pull"
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds, until you feel a stretch.",
+   "play": "rise",
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Tiny movement",
+     "Go all the way up, and all the way down.",
+     0
+    ],
+    [
+     "Bending your knees",
+     "Keep them still. Only your heels move.",
+     1
+    ],
+    [
+     "Bouncing at the bottom",
+     "Pause for a second in the stretch.",
+     2
+    ]
+   ]
+  }
+ ]
+}

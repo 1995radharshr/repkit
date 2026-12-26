@@ -1,0 +1,220 @@
+{
+ "id": "slbridge",
+ "name": "Single-leg glute bridge",
+ "grab": "Your hips",
+ "n": 22,
+ "each": 11,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "One side at a time",
+   "p": "The orange glow is your glutes. Drag your hips up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "One foot flat",
+   "p": "The other leg is long and in the air.",
+   "at": 0,
+   "view": {
+    "x": 134,
+    "y": 310,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hips level",
+   "p": "Both sides stay the same height.",
+   "at": 0,
+   "view": {
+    "x": 188,
+    "y": 307,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Drive your hips up",
+   "p": "Squeeze your glutes until your body is one straight line.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "One hip dropping",
+     "Keep your hips level, like a table.",
+     0
+    ],
+    [
+     "Arching your lower back",
+     "Ribs down. Lift with your glutes.",
+     1
+    ],
+    [
+     "Stopping too low",
+     "Lift until you make one straight line.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    193.1,
+    308.9
+   ],
+   [
+    193.0,
+    307.1
+   ],
+   [
+    193.0,
+    303.5
+   ],
+   [
+    193.1,
+    301.8
+   ],
+   [
+    193.2,
+    300.0
+   ],
+   [
+    193.5,
+    296.5
+   ],
+   [
+    193.7,
+    294.7
+   ],
+   [
+    193.9,
+    292.9
+   ],
+   [
+    194.2,
+    291.2
+   ],
+   [
+    194.9,
+    287.7
+   ],
+   [
+    195.3,
+    286.0
+   ],
+   [
+    195.7,
+    284.2
+   ],
+   [
+    196.6,
+    280.8
+   ],
+   [
+    197.2,
+    279.1
+   ],
+   [
+    197.7,
+    277.4
+   ],
+   [
+    199.0,
+    274.1
+   ],
+   [
+    199.7,
+    272.5
+   ]
+  ],
+  [
+   [
+    182.3,
+    304.9
+   ],
+   [
+    182.3,
+    303.2
+   ],
+   [
+    182.3,
+    299.6
+   ],
+   [
+    182.3,
+    297.9
+   ],
+   [
+    182.4,
+    296.1
+   ],
+   [
+    182.7,
+    292.5
+   ],
+   [
+    182.9,
+    290.8
+   ],
+   [
+    183.2,
+    289.0
+   ],
+   [
+    183.4,
+    287.3
+   ],
+   [
+    184.1,
+    283.8
+   ],
+   [
+    184.5,
+    282.0
+   ],
+   [
+    184.9,
+    280.3
+   ],
+   [
+    185.9,
+    276.9
+   ],
+   [
+    186.4,
+    275.2
+   ],
+   [
+    187.0,
+    273.5
+   ],
+   [
+    188.2,
+    270.2
+   ],
+   [
+    188.9,
+    268.5
+   ]
+  ]
+ ]
+}

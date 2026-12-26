@@ -1,0 +1,76 @@
+{
+ "id": "overheadcurl",
+ "name": "Overhead cable curl",
+ "grab": "The handles",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 380
+ },
+ "pages": [
+  {
+   "h": "It works your biceps",
+   "p": "The orange glow is your biceps. Drag the handles in and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Stand between two cables",
+   "p": "Pulleys set high, above your head.",
+   "at": 0,
+   "view": {
+    "x": 198,
+    "y": 224,
+    "z": 1.2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Arms up in a wide V",
+   "p": "Palms up, elbows a little above your shoulders.",
+   "at": 0,
+   "view": {
+    "x": 195,
+    "y": 169,
+    "z": 1.3
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl towards your head",
+   "p": "Only your forearms move.",
+   "play": "pull"
+  },
+  {
+   "h": "Lower it slowly",
+   "p": "Take about three seconds, until your arms are straight.",
+   "play": "rise",
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Elbows dropping",
+     "Keep them above your shoulders.",
+     0
+    ],
+    [
+     "Leaning forward",
+     "Stand tall between the cables.",
+     1
+    ],
+    [
+     "Stopping halfway back",
+     "Let your arms straighten each time.",
+     2
+    ]
+   ]
+  }
+ ]
+}

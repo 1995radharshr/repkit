@@ -1,0 +1,220 @@
+{
+ "id": "dblunge",
+ "name": "Dumbbell lunge",
+ "grab": "The dumbbells",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -114,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works thighs and glutes",
+   "p": "The orange glow is the front of your thighs and your glutes. Drag the dumbbells and watch it move.",
+   "play": "rep"
+  },
+  {
+   "h": "Dumbbells at your sides",
+   "p": "Stand tall, feet hip width.",
+   "at": 1,
+   "view": {
+    "x": 283,
+    "y": 221,
+    "z": 1.5
+   }
+  },
+  {
+   "h": "Step forward and down",
+   "p": "Take a long step and drop your back knee.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Both knees bent",
+   "p": "Front thigh level, back knee just off the floor.",
+   "at": 0,
+   "view": {
+    "x": 141,
+    "y": 361,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Push back to standing",
+   "p": "Drive off your front foot, then switch legs.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Leaning over",
+     "Keep your chest up and your body tall.",
+     0
+    ],
+    [
+     "Step too short",
+     "Step far enough to keep your heel down.",
+     1
+    ],
+    [
+     "Stopping too high",
+     "Your back knee should nearly touch down.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    188.0,
+    341.8
+   ],
+   [
+    195.9,
+    334.6
+   ],
+   [
+    203.8,
+    327.5
+   ],
+   [
+    211.7,
+    320.3
+   ],
+   [
+    219.7,
+    313.2
+   ],
+   [
+    227.6,
+    306.0
+   ],
+   [
+    235.5,
+    298.9
+   ],
+   [
+    243.5,
+    291.7
+   ],
+   [
+    251.4,
+    284.6
+   ],
+   [
+    259.3,
+    277.4
+   ],
+   [
+    267.3,
+    270.3
+   ],
+   [
+    275.2,
+    263.2
+   ],
+   [
+    283.1,
+    256.0
+   ],
+   [
+    291.1,
+    248.9
+   ],
+   [
+    299.0,
+    241.8
+   ],
+   [
+    306.9,
+    234.7
+   ],
+   [
+    314.9,
+    227.6
+   ]
+  ],
+  [
+   [
+    125.0,
+    327.8
+   ],
+   [
+    133.0,
+    320.6
+   ],
+   [
+    140.9,
+    313.4
+   ],
+   [
+    148.8,
+    306.3
+   ],
+   [
+    156.7,
+    299.1
+   ],
+   [
+    164.7,
+    292.0
+   ],
+   [
+    172.6,
+    284.8
+   ],
+   [
+    180.5,
+    277.7
+   ],
+   [
+    188.5,
+    270.6
+   ],
+   [
+    196.4,
+    263.4
+   ],
+   [
+    204.3,
+    256.3
+   ],
+   [
+    212.3,
+    249.2
+   ],
+   [
+    220.2,
+    242.0
+   ],
+   [
+    228.1,
+    234.9
+   ],
+   [
+    236.1,
+    227.8
+   ],
+   [
+    244.0,
+    220.7
+   ],
+   [
+    251.9,
+    213.5
+   ]
+  ]
+ ],
+ "still": 0
+}

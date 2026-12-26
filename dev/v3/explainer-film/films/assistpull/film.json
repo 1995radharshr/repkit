@@ -1,0 +1,220 @@
+{
+ "id": "assistpull",
+ "name": "Assisted pull-up machine",
+ "grab": "Your body",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -85,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your lats",
+   "p": "The orange glow is your lats. The pad pushes up, so you lift less than your full weight.",
+   "play": "rep"
+  },
+  {
+   "h": "Kneel on the pad",
+   "p": "More weight on the stack means more help, not less.",
+   "at": 0,
+   "view": {
+    "x": 160,
+    "y": 310,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Start from a full hang",
+   "p": "Hands wider than your shoulders, arms straight.",
+   "at": 0,
+   "view": {
+    "x": 158,
+    "y": 140,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pull your chest up",
+   "p": "Drive your elbows down towards your sides.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower yourself slowly",
+   "p": "Take about three seconds, until your arms are straight again.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Stopping short",
+     "Get your chin over the bar.",
+     0
+    ],
+    [
+     "Sitting back",
+     "Keep your hips under your shoulders.",
+     1
+    ],
+    [
+     "Reaching with your chin",
+     "Pull your chest up, not your neck.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    132.0,
+    151.3
+   ],
+   [
+    130.4,
+    146.4
+   ],
+   [
+    128.9,
+    141.1
+   ],
+   [
+    127.4,
+    135.7
+   ],
+   [
+    126.0,
+    130.4
+   ],
+   [
+    124.6,
+    125.0
+   ],
+   [
+    123.2,
+    119.7
+   ],
+   [
+    121.9,
+    114.4
+   ],
+   [
+    120.6,
+    109.2
+   ],
+   [
+    119.4,
+    103.9
+   ],
+   [
+    118.2,
+    98.7
+   ],
+   [
+    117.0,
+    93.5
+   ],
+   [
+    115.9,
+    88.3
+   ],
+   [
+    114.8,
+    83.1
+   ],
+   [
+    113.7,
+    77.7
+   ],
+   [
+    112.6,
+    72.3
+   ],
+   [
+    111.4,
+    66.6
+   ]
+  ],
+  [
+   [
+    184.0,
+    157.7
+   ],
+   [
+    182.8,
+    152.8
+   ],
+   [
+    181.4,
+    147.5
+   ],
+   [
+    180.0,
+    142.2
+   ],
+   [
+    178.6,
+    136.8
+   ],
+   [
+    177.3,
+    131.5
+   ],
+   [
+    175.9,
+    126.2
+   ],
+   [
+    174.5,
+    120.9
+   ],
+   [
+    173.1,
+    115.6
+   ],
+   [
+    171.6,
+    110.3
+   ],
+   [
+    170.2,
+    105.1
+   ],
+   [
+    168.8,
+    99.9
+   ],
+   [
+    167.4,
+    94.6
+   ],
+   [
+    166.0,
+    89.3
+   ],
+   [
+    164.6,
+    84.0
+   ],
+   [
+    163.2,
+    78.5
+   ],
+   [
+    161.8,
+    72.8
+   ]
+  ]
+ ]
+}

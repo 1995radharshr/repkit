@@ -1,0 +1,220 @@
+{
+ "id": "pendulum",
+ "name": "Pendulum squat",
+ "grab": "The pads",
+ "n": 17,
+ "each": 8,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your thighs",
+   "p": "The orange glow is the front of your thighs. Drag the pads and watch it move.",
+   "play": "rep"
+  },
+  {
+   "h": "Back on the pad",
+   "p": "Shoulders under the pads, feet in the middle of the plate.",
+   "at": 1,
+   "view": {
+    "x": 160,
+    "y": 180,
+    "z": 1.4
+   }
+  },
+  {
+   "h": "Sink along the arc",
+   "p": "Take about three seconds. Let your knees travel forward.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Go deep",
+   "p": "Heels down, back still on the pad.",
+   "at": 0,
+   "view": {
+    "x": 136,
+    "y": 256,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Push with your whole foot",
+   "p": "Stop just before your knees lock.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Stopping too high",
+     "The deep part is where it works most.",
+     0
+    ],
+    [
+     "Locking your knees hard",
+     "Stop just before they are straight.",
+     1
+    ],
+    [
+     "Knees falling inwards",
+     "Push them out, in line with your toes.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    168.3,
+    199.2
+   ],
+   [
+    168.5,
+    196.2
+   ],
+   [
+    168.9,
+    193.2
+   ],
+   [
+    169.3,
+    190.1
+   ],
+   [
+    169.7,
+    187.1
+   ],
+   [
+    170.2,
+    184.2
+   ],
+   [
+    170.8,
+    181.2
+   ],
+   [
+    171.4,
+    178.2
+   ],
+   [
+    172.1,
+    175.2
+   ],
+   [
+    172.8,
+    172.3
+   ],
+   [
+    173.6,
+    169.3
+   ],
+   [
+    174.5,
+    166.4
+   ],
+   [
+    175.4,
+    163.5
+   ],
+   [
+    176.4,
+    160.6
+   ],
+   [
+    177.4,
+    157.7
+   ],
+   [
+    178.5,
+    154.9
+   ],
+   [
+    179.6,
+    152.1
+   ]
+  ],
+  [
+   [
+    144.3,
+    191.5
+   ],
+   [
+    144.5,
+    188.5
+   ],
+   [
+    144.9,
+    185.5
+   ],
+   [
+    145.2,
+    182.4
+   ],
+   [
+    145.7,
+    179.4
+   ],
+   [
+    146.2,
+    176.5
+   ],
+   [
+    146.8,
+    173.5
+   ],
+   [
+    147.4,
+    170.5
+   ],
+   [
+    148.1,
+    167.5
+   ],
+   [
+    148.8,
+    164.6
+   ],
+   [
+    149.6,
+    161.6
+   ],
+   [
+    150.5,
+    158.7
+   ],
+   [
+    151.4,
+    155.8
+   ],
+   [
+    152.3,
+    152.9
+   ],
+   [
+    153.4,
+    150.0
+   ],
+   [
+    154.4,
+    147.2
+   ],
+   [
+    155.6,
+    144.4
+   ]
+  ]
+ ],
+ "still": 0
+}

@@ -1,0 +1,220 @@
+{
+ "id": "kneelrow",
+ "name": "Kneeling high-pulley row",
+ "grab": "The rope",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 75,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 435
+ },
+ "pages": [
+  {
+   "h": "It works your lats",
+   "p": "The orange glow is your lats and middle back. Drag the rope in and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Kneel facing the cable",
+   "p": "Hips over your knees, middle braced.",
+   "at": 0,
+   "view": {
+    "x": 139,
+    "y": 367,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Reach up and forward",
+   "p": "Arms long, so you feel your sides stretch.",
+   "at": 0,
+   "view": {
+    "x": 186,
+    "y": 213,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pull down to your chest",
+   "p": "Elbows down and back, chest up.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Reach back up slowly",
+   "p": "Take about three seconds, until your arms are straight again.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Rocking back",
+     "If your body has to swing, go lighter.",
+     0
+    ],
+    [
+     "Rounding over",
+     "Keep your chest up as the rope comes in.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Bring your hands all the way to your chest.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    169.0,
+    204.8
+   ],
+   [
+    162.6,
+    201.3
+   ],
+   [
+    153.9,
+    204.6
+   ],
+   [
+    152.8,
+    206.0
+   ],
+   [
+    151.8,
+    207.7
+   ],
+   [
+    150.7,
+    212.1
+   ],
+   [
+    153.9,
+    224.7
+   ],
+   [
+    151.3,
+    231.2
+   ],
+   [
+    149.1,
+    238.2
+   ],
+   [
+    147.3,
+    246.0
+   ],
+   [
+    145.2,
+    253.7
+   ],
+   [
+    142.4,
+    260.3
+   ],
+   [
+    139.1,
+    266.2
+   ],
+   [
+    135.3,
+    271.5
+   ],
+   [
+    131.1,
+    276.3
+   ],
+   [
+    126.7,
+    280.6
+   ],
+   [
+    122.1,
+    284.4
+   ]
+  ],
+  [
+   [
+    202.0,
+    211.4
+   ],
+   [
+    202.9,
+    209.3
+   ],
+   [
+    214.6,
+    216.6
+   ],
+   [
+    214.2,
+    218.1
+   ],
+   [
+    213.9,
+    220.0
+   ],
+   [
+    215.1,
+    224.8
+   ],
+   [
+    216.1,
+    237.0
+   ],
+   [
+    216.0,
+    244.0
+   ],
+   [
+    214.6,
+    251.1
+   ],
+   [
+    211.9,
+    258.8
+   ],
+   [
+    208.3,
+    266.2
+   ],
+   [
+    204.6,
+    272.6
+   ],
+   [
+    200.7,
+    278.3
+   ],
+   [
+    196.9,
+    283.6
+   ],
+   [
+    193.0,
+    288.5
+   ],
+   [
+    189.1,
+    292.9
+   ],
+   [
+    185.2,
+    296.9
+   ]
+  ]
+ ]
+}

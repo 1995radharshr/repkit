@@ -1,0 +1,220 @@
+{
+ "id": "inchammer",
+ "name": "Incline hammer curl",
+ "grab": "The dumbbells",
+ "n": 33,
+ "each": 17,
+ "w": 393,
+ "h": 470,
+ "travel": -102,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 354
+ },
+ "pages": [
+  {
+   "h": "It works your upper arms",
+   "p": "The orange glow is your biceps and the muscle under it. Drag the dumbbells up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Lie back on the bench",
+   "p": "Set it to about 60 degrees and let your arms hang straight down.",
+   "at": 0,
+   "view": {
+    "x": 252,
+    "y": 180,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Palms face each other",
+   "p": "Hold the dumbbells like two hammers.",
+   "at": 0,
+   "view": {
+    "x": 246,
+    "y": 279,
+    "z": 2.2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl, elbows still",
+   "p": "Your upper arms stay where they are. Only your forearms move.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower them slowly",
+   "p": "Take about three seconds, down to a full stretch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Elbows sliding forward",
+     "Keep them back, so your arms do all the work.",
+     0
+    ],
+    [
+     "Swinging off the bench",
+     "Back on the pad. If you can’t, go lighter.",
+     1
+    ],
+    [
+     "Not going all the way down",
+     "Let your arms hang straight every time.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    280.7,
+    286.6
+   ],
+   [
+    276.4,
+    286.2
+   ],
+   [
+    274.0,
+    284.3
+   ],
+   [
+    272.1,
+    280.7
+   ],
+   [
+    270.2,
+    275.7
+   ],
+   [
+    268.2,
+    269.6
+   ],
+   [
+    266.0,
+    262.7
+   ],
+   [
+    263.5,
+    255.4
+   ],
+   [
+    260.7,
+    247.9
+   ],
+   [
+    257.7,
+    240.2
+   ],
+   [
+    254.4,
+    232.5
+   ],
+   [
+    251.1,
+    224.6
+   ],
+   [
+    247.8,
+    216.8
+   ],
+   [
+    244.9,
+    208.7
+   ],
+   [
+    242.8,
+    200.5
+   ],
+   [
+    242.1,
+    192.3
+   ],
+   [
+    245.6,
+    184.8
+   ]
+  ],
+  [
+   [
+    211.0,
+    271.1
+   ],
+   [
+    201.1,
+    269.5
+   ],
+   [
+    189.9,
+    265.6
+   ],
+   [
+    179.1,
+    260.0
+   ],
+   [
+    169.4,
+    253.3
+   ],
+   [
+    161.0,
+    245.7
+   ],
+   [
+    154.2,
+    237.9
+   ],
+   [
+    149.2,
+    230.0
+   ],
+   [
+    145.8,
+    222.3
+   ],
+   [
+    144.2,
+    215.0
+   ],
+   [
+    144.4,
+    208.0
+   ],
+   [
+    146.4,
+    201.4
+   ],
+   [
+    150.1,
+    195.0
+   ],
+   [
+    155.4,
+    188.8
+   ],
+   [
+    161.9,
+    182.5
+   ],
+   [
+    169.0,
+    176.1
+   ],
+   [
+    173.7,
+    168.8
+   ]
+  ]
+ ]
+}

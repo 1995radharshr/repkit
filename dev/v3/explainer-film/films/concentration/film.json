@@ -1,0 +1,76 @@
+{
+ "id": "concentration",
+ "name": "Concentration curl",
+ "grab": "The dumbbell",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 409
+ },
+ "pages": [
+  {
+   "h": "It works one arm at a time",
+   "p": "The orange glow is your biceps. Drag the dumbbell up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Elbow against your thigh",
+   "p": "Rest it on the inside, not on top.",
+   "at": 0,
+   "view": {
+    "x": 268,
+    "y": 257,
+    "z": 2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lean over a little",
+   "p": "Your other hand rests on your other leg.",
+   "at": 0,
+   "view": {
+    "x": 213,
+    "y": 201,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl to your shoulder",
+   "p": "Slow, with a hard squeeze at the top.",
+   "play": "pull"
+  },
+  {
+   "h": "Lower it slowly",
+   "p": "Take about three seconds, until your arm is straight. Then switch arms.",
+   "play": "rise",
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Sitting up to help",
+     "Lean over. Only your forearm moves.",
+     0
+    ],
+    [
+     "Elbow coming off your thigh",
+     "Keep it pressed against your leg.",
+     1
+    ],
+    [
+     "Not lowering all the way",
+     "Start each one from straight arms.",
+     2
+    ]
+   ]
+  }
+ ]
+}

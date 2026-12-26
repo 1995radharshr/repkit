@@ -1,0 +1,16 @@
+/* RepKit explainer: one figure, one glowing muscle, one view. Orange belongs to the muscle alone. Uses the colours and type of the page it sits in. */
+.fm{display:flex;flex-direction:column;height:100%;overflow:hidden}
+.fm-stage{position:relative;isolation:isolate;flex:1 1 0;min-height:200px;overflow:hidden;touch-action:none;cursor:grab;-webkit-mask:linear-gradient(#0000,#000 34px calc(100% - 16px),#0000);mask:linear-gradient(#0000,#000 34px calc(100% - 16px),#0000);background:linear-gradient(#fff,#f3f3f6 34%,#f8f8fa 66%,#fff);user-select:none;-webkit-user-select:none;outline-offset:-4px}
+.fm-stage:active{cursor:grabbing}
+.fm-pic{position:absolute;left:0;top:0;width:393px;height:470px;transform-origin:0 0;will-change:transform;mix-blend-mode:multiply}
+.fm-pic>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.fm-pic img{transition:opacity .3s}.fm-pic canvas{transition:opacity .3s}
+.fm .segs{position:static;padding:2px var(--m) 0;flex:none}.fm .segs i{transition:background .25s}
+.fm-text{padding:16px var(--m) 0;flex:none;min-height:124px}.fm-text h2{font-size:28px;line-height:1.08;letter-spacing:-.027em}.fm-text p{margin-top:6px;font-size:17px;line-height:1.32;color:var(--ink2);text-wrap:pretty}
+.fm .pair{flex:none;margin:12px var(--m) 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}.fm .pair .alt[hidden]{display:none}
+.fm-bad{display:grid;gap:6px;margin-top:12px}.fm-bad button{padding:9px 16px;border-radius:18px;background:var(--fill);transition:background .18s,color .18s}.fm-bad b{display:block;font-weight:600}.fm-bad span{display:block;font-size:15px;line-height:1.3;color:var(--ink2);transition:color .18s}
+.fm-bad [aria-pressed=true]{background:var(--ink);color:#fff}.fm-bad [aria-pressed=true] span{color:#c4c4c9}
+.fm-tag{position:absolute;left:var(--m);bottom:14px;padding:6px 13px;border-radius:15px;background:#1d1d1fe6;color:#fff;font-size:15px;font-weight:500;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .3s cubic-bezier(.22,1,.36,1)}.fm-tag.on{opacity:1;transform:none}
+@media(max-height:660px){.fm-stage{min-height:150px}.fm-text{min-height:106px;padding-top:12px}.fm-text h2{font-size:25px}.fm-text p{font-size:16px}.fm-bad span{display:none}.fm-bad [aria-pressed=true] span{display:block}}
+
+.fm-pic svg{overflow:visible}.fm-pic svg g{transition:opacity .3s}.fm-pic path{fill:none;stroke:#1d1d1f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.fm-pic path.w{stroke-dasharray:.1 5}.fm-pic circle{fill:#1d1d1f}
+.fm-tag.n{min-width:44px;height:44px;border-radius:22px;padding:0;display:grid;place-items:center;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}

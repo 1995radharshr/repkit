@@ -1,0 +1,75 @@
+{
+ "id": "hang",
+ "name": "Dead hang",
+ "grab": "Your body",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your grip",
+   "p": "The orange glow is your forearms. They work hard just to hold on.",
+   "play": "breathe"
+  },
+  {
+   "h": "Wrap your thumbs around",
+   "p": "Hands a bit wider than your shoulders.",
+   "at": 0,
+   "view": {
+    "x": 196,
+    "y": 105,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Shoulders slightly down",
+   "p": "Long arms, but don’t sink into your joints.",
+   "at": 0,
+   "view": {
+    "x": 196,
+    "y": 136,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hang still",
+   "p": "Legs together, middle lightly braced.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Slow and quiet. Step down before your hands slip.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Shoulders up by your ears",
+     "Pull them slightly down and keep them there.",
+     0
+    ],
+    [
+     "Swinging",
+     "Squeeze your legs together and go still.",
+     1
+    ],
+    [
+     "Bent arms",
+     "Let your arms go long and just hang.",
+     2
+    ]
+   ]
+  }
+ ]
+}

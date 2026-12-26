@@ -1,0 +1,220 @@
+{
+ "id": "frontraise",
+ "name": "Front raise",
+ "grab": "The dumbbells",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -121,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your shoulders",
+   "p": "The orange glow is the front of your shoulders. Drag the dumbbells up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Start at your thighs",
+   "p": "Palms facing you, soft elbows.",
+   "at": 0,
+   "view": {
+    "x": 226,
+    "y": 265,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Stand tall and brace",
+   "p": "Your body stays still the whole time.",
+   "at": 0,
+   "view": {
+    "x": 252,
+    "y": 200,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Raise to eye level",
+   "p": "Straight in front of you.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, back to your thighs.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging it up",
+     "Stay still. If you can’t, go lighter.",
+     0
+    ],
+    [
+     "Going too high",
+     "Stop at about eye level.",
+     1
+    ],
+    [
+     "Shrugging",
+     "Keep your shoulders away from your ears.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    254.9,
+    270.6
+   ],
+   [
+    249.3,
+    269.1
+   ],
+   [
+    243.2,
+    266.8
+   ],
+   [
+    236.6,
+    263.7
+   ],
+   [
+    229.7,
+    259.5
+   ],
+   [
+    222.5,
+    254.1
+   ],
+   [
+    215.4,
+    247.1
+   ],
+   [
+    208.7,
+    238.6
+   ],
+   [
+    202.5,
+    228.9
+   ],
+   [
+    197.0,
+    218.3
+   ],
+   [
+    192.5,
+    207.3
+   ],
+   [
+    189.0,
+    196.2
+   ],
+   [
+    186.5,
+    185.5
+   ],
+   [
+    184.8,
+    175.2
+   ],
+   [
+    183.9,
+    165.8
+   ],
+   [
+    183.6,
+    157.1
+   ],
+   [
+    183.7,
+    149.2
+   ]
+  ],
+  [
+   [
+    197.2,
+    259.6
+   ],
+   [
+    191.5,
+    258.0
+   ],
+   [
+    185.2,
+    255.7
+   ],
+   [
+    178.6,
+    252.6
+   ],
+   [
+    171.6,
+    248.4
+   ],
+   [
+    164.5,
+    243.0
+   ],
+   [
+    157.4,
+    236.0
+   ],
+   [
+    150.6,
+    227.4
+   ],
+   [
+    144.6,
+    217.8
+   ],
+   [
+    139.5,
+    207.3
+   ],
+   [
+    135.4,
+    196.4
+   ],
+   [
+    132.5,
+    185.4
+   ],
+   [
+    130.7,
+    174.8
+   ],
+   [
+    129.7,
+    164.7
+   ],
+   [
+    129.4,
+    155.3
+   ],
+   [
+    129.6,
+    146.8
+   ],
+   [
+    130.2,
+    139.0
+   ]
+  ]
+ ]
+}

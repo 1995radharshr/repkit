@@ -1,0 +1,220 @@
+{
+ "id": "cablepress",
+ "name": "Standing cable chest press",
+ "grab": "The handles",
+ "n": 23,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 398
+ },
+ "pages": [
+  {
+   "h": "It works your chest",
+   "p": "The orange glow is your chest. Drag the handles forward and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Back to the cables",
+   "p": "One foot forward, middle braced.",
+   "at": 0,
+   "view": {
+    "x": 150,
+    "y": 325,
+    "z": 1.1
+   },
+   "hi": 1
+  },
+  {
+   "h": "Start beside your chest",
+   "p": "Elbows bent, a little below your shoulders.",
+   "at": 0,
+   "view": {
+    "x": 142,
+    "y": 215,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Press them together",
+   "p": "Finish with straight arms in front of your chest.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Come back slowly",
+   "p": "Take about three seconds, until your hands are beside your chest.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Shrugging",
+     "Keep your shoulders down and back.",
+     0
+    ],
+    [
+     "Falling into it",
+     "Lean forward only a little and stay there.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Bring your hands back to your chest.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    186.0,
+    220.7
+   ],
+   [
+    184.8,
+    221.9
+   ],
+   [
+    181.9,
+    224.1
+   ],
+   [
+    180.1,
+    225.2
+   ],
+   [
+    175.7,
+    226.9
+   ],
+   [
+    172.9,
+    227.4
+   ],
+   [
+    169.8,
+    227.7
+   ],
+   [
+    162.5,
+    227.1
+   ],
+   [
+    158.4,
+    226.3
+   ],
+   [
+    154.2,
+    225.2
+   ],
+   [
+    145.8,
+    222.1
+   ],
+   [
+    141.8,
+    220.3
+   ],
+   [
+    138.1,
+    218.6
+   ],
+   [
+    131.3,
+    215.2
+   ],
+   [
+    128.4,
+    213.6
+   ],
+   [
+    123.2,
+    211.0
+   ],
+   [
+    121.0,
+    209.9
+   ]
+  ],
+  [
+   [
+    76.8,
+    210.0
+   ],
+   [
+    75.1,
+    211.1
+   ],
+   [
+    71.6,
+    213.3
+   ],
+   [
+    69.7,
+    214.4
+   ],
+   [
+    65.8,
+    216.1
+   ],
+   [
+    63.8,
+    216.8
+   ],
+   [
+    62.0,
+    217.1
+   ],
+   [
+    59.1,
+    217.0
+   ],
+   [
+    58.1,
+    216.5
+   ],
+   [
+    57.5,
+    215.7
+   ],
+   [
+    57.5,
+    213.5
+   ],
+   [
+    58.0,
+    212.1
+   ],
+   [
+    58.8,
+    210.8
+   ],
+   [
+    60.8,
+    208.3
+   ],
+   [
+    62.0,
+    207.1
+   ],
+   [
+    64.3,
+    205.2
+   ],
+   [
+    65.5,
+    204.4
+   ]
+  ]
+ ]
+}

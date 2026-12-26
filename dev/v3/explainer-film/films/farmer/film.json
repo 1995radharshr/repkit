@@ -1,0 +1,75 @@
+{
+ "id": "farmer",
+ "name": "Farmer hold",
+ "grab": "The dumbbells",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your grip",
+   "p": "The orange glow is your forearms, with help from the top of your shoulders.",
+   "play": "breathe"
+  },
+  {
+   "h": "Lift with your legs",
+   "p": "Bend your knees and keep your back flat.",
+   "at": 0,
+   "view": {
+    "x": 206,
+    "y": 271,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Squeeze the handles",
+   "p": "Hold them right in the middle, wrists straight.",
+   "at": 0,
+   "view": {
+    "x": 211,
+    "y": 231,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Stand tall and still",
+   "p": "Shoulders back and down, middle braced.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Put them down before your fingers open.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Rounding forward",
+     "Chest up, shoulders back.",
+     0
+    ],
+    [
+     "Shrugging",
+     "Let your arms hang long.",
+     1
+    ],
+    [
+     "Leaning to one side",
+     "Keep both dumbbells level.",
+     2
+    ]
+   ]
+  }
+ ]
+}

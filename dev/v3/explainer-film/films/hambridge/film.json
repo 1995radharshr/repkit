@@ -1,0 +1,75 @@
+{
+ "id": "hambridge",
+ "name": "Hamstring bridge hold",
+ "grab": "Your body",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your hamstrings",
+   "p": "The orange glow is your hamstrings. They work hard just to keep you there.",
+   "play": "breathe"
+  },
+  {
+   "h": "Heels on the floor",
+   "p": "Feet further out than a normal bridge, toes up.",
+   "at": 0,
+   "view": {
+    "x": 74,
+    "y": 262,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lift your hips",
+   "p": "Dig your heels in until you make a straight line.",
+   "at": 0,
+   "view": {
+    "x": 187,
+    "y": 240,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hold that line",
+   "p": "Arms relaxed on the floor.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Slow and quiet, for the whole hold.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Hips sagging",
+     "Squeeze your glutes, dig your heels in.",
+     0
+    ],
+    [
+     "Arching your lower back",
+     "Ribs down. Lift with your glutes.",
+     1
+    ],
+    [
+     "Feet too close",
+     "Walk them further out.",
+     2
+    ]
+   ]
+  }
+ ]
+}

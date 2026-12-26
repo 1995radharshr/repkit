@@ -1,0 +1,220 @@
+{
+ "id": "ballcurl",
+ "name": "Stability ball leg curl",
+ "grab": "The ball",
+ "n": 24,
+ "each": 11,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your hamstrings",
+   "p": "The orange glow is your hamstrings. Drag the ball up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Heels on the ball",
+   "p": "Lie back, arms on the floor.",
+   "at": 0,
+   "view": {
+    "x": 75,
+    "y": 185,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hips up first",
+   "p": "And they stay up the whole time.",
+   "at": 0,
+   "view": {
+    "x": 201,
+    "y": 256,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Roll the ball in",
+   "p": "Pull with your heels and let your hips rise.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Roll it out slowly",
+   "p": "Take about three seconds. Your hips don’t touch down.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Hips dropping",
+     "Squeeze your glutes and keep them high.",
+     0
+    ],
+    [
+     "Stopping short",
+     "Roll in until your feet are flat on it.",
+     1
+    ],
+    [
+     "Arching your lower back",
+     "Ribs down. Lift with your glutes.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    78.2,
+    186.7
+   ],
+   [
+    81.2,
+    186.2
+   ],
+   [
+    87.1,
+    185.4
+   ],
+   [
+    90.1,
+    185.1
+   ],
+   [
+    96.1,
+    184.6
+   ],
+   [
+    99.1,
+    184.4
+   ],
+   [
+    105.0,
+    184.2
+   ],
+   [
+    108.0,
+    184.2
+   ],
+   [
+    114.0,
+    184.3
+   ],
+   [
+    116.9,
+    184.5
+   ],
+   [
+    119.9,
+    184.7
+   ],
+   [
+    125.9,
+    185.2
+   ],
+   [
+    128.8,
+    185.6
+   ],
+   [
+    134.8,
+    186.5
+   ],
+   [
+    137.8,
+    187.0
+   ],
+   [
+    143.7,
+    188.3
+   ],
+   [
+    146.7,
+    189.0
+   ]
+  ],
+  [
+   [
+    72.3,
+    183.7
+   ],
+   [
+    75.3,
+    183.3
+   ],
+   [
+    81.2,
+    182.5
+   ],
+   [
+    84.2,
+    182.1
+   ],
+   [
+    90.2,
+    181.6
+   ],
+   [
+    93.2,
+    181.5
+   ],
+   [
+    99.1,
+    181.3
+   ],
+   [
+    102.1,
+    181.3
+   ],
+   [
+    108.0,
+    181.4
+   ],
+   [
+    111.0,
+    181.6
+   ],
+   [
+    114.0,
+    181.7
+   ],
+   [
+    120.0,
+    182.3
+   ],
+   [
+    122.9,
+    182.7
+   ],
+   [
+    128.9,
+    183.5
+   ],
+   [
+    131.9,
+    184.1
+   ],
+   [
+    137.8,
+    185.3
+   ],
+   [
+    140.8,
+    186.1
+   ]
+  ]
+ ]
+}

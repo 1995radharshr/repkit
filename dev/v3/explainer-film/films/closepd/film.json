@@ -1,0 +1,220 @@
+{
+ "id": "closepd",
+ "name": "Close-grip pulldown",
+ "grab": "The handle",
+ "n": 32,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 98,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your lats",
+   "p": "The orange glow is your lats. Drag the handle down and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Lock your legs in",
+   "p": "Set the pad snug on your thighs.",
+   "at": 0,
+   "view": {
+    "x": 203,
+    "y": 338,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Palms face each other",
+   "p": "A close grip gives your lats a longer stretch.",
+   "at": 0,
+   "view": {
+    "x": 169,
+    "y": 161,
+    "z": 2.1
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pull to your upper chest",
+   "p": "Lean back a little and keep your elbows close.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Let it rise slowly",
+   "p": "Take about three seconds, until your arms are straight again.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging back",
+     "If you have to swing, it’s too heavy.",
+     0
+    ],
+    [
+     "Stopping short",
+     "Bring the handle all the way to your chest.",
+     1
+    ],
+    [
+     "Curling over it",
+     "Chest up, and pull the handle to you.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    143.6,
+    202.1
+   ],
+   [
+    144.3,
+    207.2
+   ],
+   [
+    144.8,
+    212.7
+   ],
+   [
+    145.1,
+    218.5
+   ],
+   [
+    145.2,
+    224.5
+   ],
+   [
+    145.2,
+    230.8
+   ],
+   [
+    144.8,
+    237.3
+   ],
+   [
+    144.2,
+    243.9
+   ],
+   [
+    143.2,
+    250.5
+   ],
+   [
+    142.6,
+    253.9
+   ],
+   [
+    141.0,
+    260.4
+   ],
+   [
+    139.1,
+    266.9
+   ],
+   [
+    136.8,
+    273.0
+   ],
+   [
+    134.3,
+    278.8
+   ],
+   [
+    131.6,
+    284.1
+   ],
+   [
+    128.6,
+    288.8
+   ],
+   [
+    125.6,
+    292.9
+   ]
+  ],
+  [
+   [
+    193.3,
+    209.6
+   ],
+   [
+    197.1,
+    215.2
+   ],
+   [
+    199.7,
+    221.0
+   ],
+   [
+    201.3,
+    227.0
+   ],
+   [
+    202.3,
+    233.1
+   ],
+   [
+    202.8,
+    239.5
+   ],
+   [
+    202.7,
+    246.0
+   ],
+   [
+    202.1,
+    252.6
+   ],
+   [
+    201.2,
+    259.3
+   ],
+   [
+    200.6,
+    262.6
+   ],
+   [
+    199.2,
+    269.2
+   ],
+   [
+    197.5,
+    275.7
+   ],
+   [
+    195.5,
+    281.9
+   ],
+   [
+    193.4,
+    287.7
+   ],
+   [
+    191.1,
+    293.1
+   ],
+   [
+    188.6,
+    297.9
+   ],
+   [
+    186.1,
+    302.0
+   ]
+  ]
+ ]
+}

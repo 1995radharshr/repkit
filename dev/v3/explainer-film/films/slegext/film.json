@@ -1,0 +1,150 @@
+{
+ "id": "slegext",
+ "name": "Single-leg extension",
+ "grab": "The pad",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 415
+ },
+ "pages": [
+  {
+   "h": "It works one leg at a time",
+   "p": "The orange glow is the front of your thighs. Drag the pad up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "One leg on the pad",
+   "p": "Knee in line with the round joint on the machine.",
+   "at": 0,
+   "view": {
+    "x": 137,
+    "y": 293,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Sit tall",
+   "p": "Back on the pad, hands on the handles.",
+   "at": 0,
+   "view": {
+    "x": 199,
+    "y": 230,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Kick up to straight",
+   "p": "Squeeze your thigh for a second.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Finish one leg, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Hips lifting off the seat",
+     "Pull yourself down with the handles.",
+     0
+    ],
+    [
+     "Stopping short",
+     "Finish with your leg straight.",
+     1
+    ],
+    [
+     "Letting it drop",
+     "Lower slowly. Stop before they touch.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    144.2,
+    384.1
+   ],
+   [
+    136.1,
+    385.7
+   ],
+   [
+    128.1,
+    386.3
+   ],
+   [
+    120.1,
+    386.0
+   ],
+   [
+    112.3,
+    384.7
+   ],
+   [
+    104.7,
+    382.6
+   ],
+   [
+    97.5,
+    379.5
+   ],
+   [
+    90.6,
+    375.5
+   ],
+   [
+    84.2,
+    370.8
+   ],
+   [
+    78.3,
+    365.2
+   ],
+   [
+    73.0,
+    358.9
+   ],
+   [
+    68.3,
+    352.0
+   ],
+   [
+    64.3,
+    344.5
+   ],
+   [
+    61.0,
+    336.4
+   ],
+   [
+    58.4,
+    327.9
+   ],
+   [
+    56.7,
+    319.1
+   ],
+   [
+    55.7,
+    310.0
+   ]
+  ]
+ ]
+}

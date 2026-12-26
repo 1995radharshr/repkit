@@ -1,0 +1,220 @@
+{
+ "id": "abduction",
+ "name": "Hip abduction",
+ "grab": "The pads",
+ "n": 23,
+ "each": 11,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your side glutes",
+   "p": "The orange glow is the outside of your glutes. Drag the pads out and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Pads outside your knees",
+   "p": "Start with your legs together.",
+   "at": 0,
+   "view": {
+    "x": 142,
+    "y": 307,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Sit tall",
+   "p": "Back on the pad, hands on the handles.",
+   "at": 0,
+   "view": {
+    "x": 204,
+    "y": 238,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Push your knees out",
+   "p": "As wide as you can, then squeeze.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds. Don’t let the weights touch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Throwing yourself forward",
+     "Stay still, or go lighter.",
+     0
+    ],
+    [
+     "Tiny movement",
+     "Open as wide as your hips allow.",
+     1
+    ],
+    [
+     "Letting it snap shut",
+     "Control it all the way in.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    171.8,
+    314.4
+   ],
+   [
+    173.9,
+    314.8
+   ],
+   [
+    178.3,
+    315.5
+   ],
+   [
+    180.5,
+    315.8
+   ],
+   [
+    185.0,
+    316.4
+   ],
+   [
+    187.3,
+    316.6
+   ],
+   [
+    189.6,
+    316.9
+   ],
+   [
+    194.3,
+    317.3
+   ],
+   [
+    196.6,
+    317.5
+   ],
+   [
+    199.0,
+    317.7
+   ],
+   [
+    203.7,
+    317.9
+   ],
+   [
+    206.1,
+    318.0
+   ],
+   [
+    208.5,
+    318.1
+   ],
+   [
+    213.3,
+    318.2
+   ],
+   [
+    215.7,
+    318.3
+   ],
+   [
+    220.5,
+    318.3
+   ],
+   [
+    222.9,
+    318.2
+   ]
+  ],
+  [
+   [
+    111.7,
+    298.8
+   ],
+   [
+    110.1,
+    298.2
+   ],
+   [
+    107.2,
+    297.0
+   ],
+   [
+    105.8,
+    296.4
+   ],
+   [
+    103.1,
+    295.1
+   ],
+   [
+    101.9,
+    294.5
+   ],
+   [
+    100.7,
+    293.8
+   ],
+   [
+    98.5,
+    292.5
+   ],
+   [
+    97.5,
+    291.8
+   ],
+   [
+    96.6,
+    291.1
+   ],
+   [
+    94.9,
+    289.7
+   ],
+   [
+    94.2,
+    289.0
+   ],
+   [
+    93.5,
+    288.3
+   ],
+   [
+    92.2,
+    286.8
+   ],
+   [
+    91.7,
+    286.1
+   ],
+   [
+    90.9,
+    284.6
+   ],
+   [
+    90.6,
+    283.9
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "id": "sidejack",
+ "name": "Side jackknife",
+ "grab": "Your feet",
+ "n": 26,
+ "each": 11,
+ "w": 393,
+ "h": 470,
+ "travel": -73,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your side",
+   "p": "The orange glow is your side muscles. Drag your feet up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Lie on your side",
+   "p": "Legs long, one hand by your head.",
+   "at": 0,
+   "view": {
+    "x": 81,
+    "y": 206,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lower arm on the floor",
+   "p": "For balance only.",
+   "at": 0,
+   "view": {
+    "x": 127,
+    "y": 286,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Fold at your side",
+   "p": "Legs and shoulder lift together.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Pulling your neck",
+     "Hands only rest there. Look up.",
+     0
+    ],
+    [
+     "Folding forward",
+     "Keep your body in one straight line.",
+     1
+    ],
+    [
+     "Tiny movement",
+     "Lift your legs and your shoulder clearly.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    334.0,
+    246.4
+   ],
+   [
+    333.8,
+    240.1
+   ],
+   [
+    333.5,
+    237.0
+   ],
+   [
+    332.8,
+    230.8
+   ],
+   [
+    332.4,
+    227.7
+   ],
+   [
+    331.3,
+    221.5
+   ],
+   [
+    330.6,
+    218.4
+   ],
+   [
+    329.1,
+    212.2
+   ],
+   [
+    328.2,
+    209.2
+   ],
+   [
+    326.3,
+    203.1
+   ],
+   [
+    324.0,
+    197.1
+   ],
+   [
+    322.8,
+    194.2
+   ],
+   [
+    320.2,
+    188.3
+   ],
+   [
+    318.8,
+    185.5
+   ],
+   [
+    315.8,
+    179.8
+   ],
+   [
+    314.2,
+    177.0
+   ],
+   [
+    310.8,
+    171.5
+   ]
+  ],
+  [
+   [
+    328.7,
+    271.1
+   ],
+   [
+    328.0,
+    264.9
+   ],
+   [
+    327.6,
+    261.8
+   ],
+   [
+    326.5,
+    255.7
+   ],
+   [
+    325.9,
+    252.6
+   ],
+   [
+    324.4,
+    246.6
+   ],
+   [
+    323.6,
+    243.6
+   ],
+   [
+    321.7,
+    237.6
+   ],
+   [
+    320.7,
+    234.7
+   ],
+   [
+    318.4,
+    228.9
+   ],
+   [
+    315.9,
+    223.2
+   ],
+   [
+    314.6,
+    220.4
+   ],
+   [
+    311.8,
+    214.8
+   ],
+   [
+    310.2,
+    212.1
+   ],
+   [
+    307.1,
+    206.8
+   ],
+   [
+    305.4,
+    204.1
+   ],
+   [
+    301.9,
+    199.0
+   ]
+  ]
+ ]
+}

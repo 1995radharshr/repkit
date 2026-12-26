@@ -1,0 +1,220 @@
+{
+ "id": "declinepushup",
+ "name": "Decline push-up",
+ "grab": "Your body",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your upper chest",
+   "p": "The orange glow is your upper chest. Drag your body up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Feet on a bench",
+   "p": "Hands on the floor, a little wider than your shoulders.",
+   "at": 0,
+   "view": {
+    "x": 300,
+    "y": 186,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "One straight line",
+   "p": "Head to heels. Squeeze your glutes and your middle.",
+   "at": 0,
+   "view": {
+    "x": 167,
+    "y": 228,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Push the floor away",
+   "p": "Finish with straight arms.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, until your chest is a fist off the floor.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Hips sagging",
+     "Squeeze your glutes, stay in one line.",
+     0
+    ],
+    [
+     "Elbows straight out",
+     "Point them back at about 45 degrees.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Get your chest close to the floor.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    147.8,
+    241.2
+   ],
+   [
+    147.2,
+    238.3
+   ],
+   [
+    146.5,
+    235.3
+   ],
+   [
+    146.5,
+    235.3
+   ],
+   [
+    145.9,
+    232.3
+   ],
+   [
+    145.4,
+    229.3
+   ],
+   [
+    145.4,
+    229.3
+   ],
+   [
+    144.9,
+    226.4
+   ],
+   [
+    144.5,
+    223.4
+   ],
+   [
+    144.0,
+    220.4
+   ],
+   [
+    143.7,
+    217.4
+   ],
+   [
+    143.7,
+    217.4
+   ],
+   [
+    143.3,
+    214.4
+   ],
+   [
+    143.0,
+    211.4
+   ],
+   [
+    143.0,
+    211.4
+   ],
+   [
+    142.7,
+    208.4
+   ],
+   [
+    142.4,
+    205.4
+   ]
+  ],
+  [
+   [
+    127.8,
+    233.5
+   ],
+   [
+    127.1,
+    230.5
+   ],
+   [
+    126.4,
+    227.5
+   ],
+   [
+    126.4,
+    227.5
+   ],
+   [
+    125.7,
+    224.5
+   ],
+   [
+    125.1,
+    221.5
+   ],
+   [
+    125.1,
+    221.5
+   ],
+   [
+    124.6,
+    218.5
+   ],
+   [
+    124.1,
+    215.5
+   ],
+   [
+    123.6,
+    212.5
+   ],
+   [
+    123.2,
+    209.5
+   ],
+   [
+    123.2,
+    209.5
+   ],
+   [
+    122.9,
+    206.5
+   ],
+   [
+    122.5,
+    203.5
+   ],
+   [
+    122.5,
+    203.5
+   ],
+   [
+    122.2,
+    200.5
+   ],
+   [
+    122.0,
+    197.5
+   ]
+  ]
+ ]
+}

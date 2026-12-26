@@ -1,0 +1,220 @@
+{
+ "id": "revpecdeck",
+ "name": "Reverse pec deck",
+ "grab": "The handles",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your shoulders",
+   "p": "The orange glow is the back of your shoulders. Drag the handles back and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Chest against the pad",
+   "p": "Set the seat so the handles are at shoulder height.",
+   "at": 0,
+   "view": {
+    "x": 196,
+    "y": 290,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Arms out in front",
+   "p": "Soft elbows, shoulders down.",
+   "at": 0,
+   "view": {
+    "x": 235,
+    "y": 232,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Sweep your arms back",
+   "p": "Out wide, until they’re in line with your shoulders.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds, back to the front.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Shrugging",
+     "Keep your shoulders away from your ears.",
+     0
+    ],
+    [
+     "Leaning back",
+     "Your chest stays on the pad.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Open until your arms make a T.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    194.9,
+    216.8
+   ],
+   [
+    185.6,
+    216.4
+   ],
+   [
+    176.1,
+    216.1
+   ],
+   [
+    166.5,
+    215.9
+   ],
+   [
+    157.0,
+    216.0
+   ],
+   [
+    147.5,
+    216.3
+   ],
+   [
+    138.2,
+    216.7
+   ],
+   [
+    129.1,
+    217.3
+   ],
+   [
+    120.3,
+    218.1
+   ],
+   [
+    112.0,
+    219.1
+   ],
+   [
+    104.1,
+    220.2
+   ],
+   [
+    96.7,
+    221.5
+   ],
+   [
+    90.0,
+    222.9
+   ],
+   [
+    83.9,
+    224.5
+   ],
+   [
+    78.6,
+    226.1
+   ],
+   [
+    74.3,
+    227.9
+   ],
+   [
+    71.1,
+    229.8
+   ]
+  ],
+  [
+   [
+    303.9,
+    233.3
+   ],
+   [
+    309.0,
+    235.0
+   ],
+   [
+    313.4,
+    236.8
+   ],
+   [
+    316.8,
+    238.6
+   ],
+   [
+    319.5,
+    240.5
+   ],
+   [
+    321.2,
+    242.5
+   ],
+   [
+    322.1,
+    244.5
+   ],
+   [
+    322.0,
+    246.5
+   ],
+   [
+    321.1,
+    248.4
+   ],
+   [
+    319.3,
+    250.4
+   ],
+   [
+    316.6,
+    252.3
+   ],
+   [
+    313.0,
+    254.2
+   ],
+   [
+    308.5,
+    255.9
+   ],
+   [
+    303.3,
+    257.6
+   ],
+   [
+    297.3,
+    259.2
+   ],
+   [
+    290.6,
+    260.6
+   ],
+   [
+    283.4,
+    261.8
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "flexhang",
+ "name": "Flexed-arm hang",
+ "grab": "Your body",
+ "n": 13,
+ "each": 9,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works arms and back",
+   "p": "The orange glow shows both. They work hard just to keep you there.",
+   "play": "breathe"
+  },
+  {
+   "h": "Step up to the top",
+   "p": "Use a box, so you start with your chin over the bar.",
+   "at": 0,
+   "view": {
+    "x": 218,
+    "y": 120,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Elbows tight",
+   "p": "Palms facing you, chest close to the bar.",
+   "at": 0,
+   "view": {
+    "x": 220,
+    "y": 117,
+    "z": 1.8
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hold it there",
+   "p": "Body straight, legs still.",
+   "play": "breathe"
+  },
+  {
+   "h": "Come down slowly",
+   "p": "When your chin drops to the bar, lower with control.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Sinking below the bar",
+     "Once your chin drops, the hold is over.",
+     0
+    ],
+    [
+     "Reaching with your chin",
+     "Keep your chest up, not your chin.",
+     1
+    ],
+    [
+     "Kicking your legs",
+     "Keep them still and squeeze your middle.",
+     2
+    ]
+   ]
+  }
+ ]
+}

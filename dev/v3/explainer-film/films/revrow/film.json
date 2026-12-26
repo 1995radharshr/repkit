@@ -1,0 +1,220 @@
+{
+ "id": "revrow",
+ "name": "Reverse-grip barbell row",
+ "grab": "The bar",
+ "n": 24,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 420
+ },
+ "pages": [
+  {
+   "h": "It works your lats",
+   "p": "The orange glow is your lats, with help from your biceps. Drag the bar up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Palms face forward",
+   "p": "Hands about shoulder width, thumbs pointing out.",
+   "at": 0,
+   "view": {
+    "x": 220,
+    "y": 266,
+    "z": 2
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hinge at your hips",
+   "p": "Push them back, knees soft, back flat.",
+   "at": 0,
+   "view": {
+    "x": 191,
+    "y": 194,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Row to your waist",
+   "p": "Keep your elbows close to your sides.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower it slowly",
+   "p": "Take about three seconds, until your arms are straight again.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Standing too tall",
+     "Fold forward more, or your lats barely work.",
+     0
+    ],
+    [
+     "Rounding your back",
+     "Brace first. If it still rounds, go lighter.",
+     1
+    ],
+    [
+     "Pulling too high",
+     "Aim low, near your waist.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    166.6,
+    197.4
+   ],
+   [
+    163.4,
+    195.4
+   ],
+   [
+    157.5,
+    191.2
+   ],
+   [
+    154.8,
+    189.0
+   ],
+   [
+    150.0,
+    184.4
+   ],
+   [
+    147.8,
+    181.9
+   ],
+   [
+    143.9,
+    176.9
+   ],
+   [
+    142.1,
+    174.3
+   ],
+   [
+    138.9,
+    169.1
+   ],
+   [
+    137.4,
+    166.5
+   ],
+   [
+    136.0,
+    163.8
+   ],
+   [
+    133.6,
+    158.4
+   ],
+   [
+    132.4,
+    155.7
+   ],
+   [
+    130.4,
+    150.4
+   ],
+   [
+    129.5,
+    147.7
+   ],
+   [
+    128.1,
+    142.3
+   ],
+   [
+    127.5,
+    139.6
+   ]
+  ],
+  [
+   [
+    236.0,
+    236.0
+   ],
+   [
+    233.1,
+    234.2
+   ],
+   [
+    227.7,
+    230.2
+   ],
+   [
+    225.2,
+    228.1
+   ],
+   [
+    220.5,
+    223.5
+   ],
+   [
+    218.3,
+    221.1
+   ],
+   [
+    214.3,
+    216.1
+   ],
+   [
+    212.5,
+    213.4
+   ],
+   [
+    209.1,
+    208.1
+   ],
+   [
+    207.5,
+    205.4
+   ],
+   [
+    206.0,
+    202.6
+   ],
+   [
+    203.3,
+    197.1
+   ],
+   [
+    202.0,
+    194.4
+   ],
+   [
+    199.7,
+    188.8
+   ],
+   [
+    198.7,
+    186.1
+   ],
+   [
+    196.9,
+    180.5
+   ],
+   [
+    196.2,
+    177.8
+   ]
+  ]
+ ]
+}

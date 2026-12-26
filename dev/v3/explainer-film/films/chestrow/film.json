@@ -1,0 +1,220 @@
+{
+ "id": "chestrow",
+ "name": "Chest-supported row",
+ "grab": "The dumbbells",
+ "n": 21,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -67,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 395
+ },
+ "pages": [
+  {
+   "h": "It works your middle back",
+   "p": "The orange glow is your lats and the middle of your back. Drag them up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Lie chest down",
+   "p": "Bench at about 40 degrees, toes on the floor for balance.",
+   "at": 0,
+   "view": {
+    "x": 206,
+    "y": 180,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Let your arms hang",
+   "p": "Straight down, palms facing in, neck long.",
+   "at": 0,
+   "view": {
+    "x": 238,
+    "y": 191,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Row past your ribs",
+   "p": "Pull your elbows back and squeeze. Your chest stays on the pad.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower them slowly",
+   "p": "Take about three seconds, until your arms are straight again.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Chest off the pad",
+     "If you have to arch up, it’s too heavy.",
+     0
+    ],
+    [
+     "Shrugging",
+     "Keep your shoulders away from your ears.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Your elbows should end up behind your ribs.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    169.4,
+    170.3
+   ],
+   [
+    165.2,
+    167.3
+   ],
+   [
+    161.3,
+    164.3
+   ],
+   [
+    154.7,
+    157.9
+   ],
+   [
+    151.9,
+    154.5
+   ],
+   [
+    149.4,
+    150.9
+   ],
+   [
+    145.7,
+    143.3
+   ],
+   [
+    144.4,
+    139.2
+   ],
+   [
+    143.4,
+    134.9
+   ],
+   [
+    142.9,
+    130.5
+   ],
+   [
+    142.8,
+    126.0
+   ],
+   [
+    143.5,
+    116.9
+   ],
+   [
+    144.3,
+    112.5
+   ],
+   [
+    145.3,
+    108.1
+   ],
+   [
+    147.8,
+    100.1
+   ],
+   [
+    149.1,
+    96.5
+   ],
+   [
+    150.5,
+    93.2
+   ]
+  ],
+  [
+   [
+    274.0,
+    217.5
+   ],
+   [
+    272.1,
+    215.7
+   ],
+   [
+    270.1,
+    213.5
+   ],
+   [
+    265.8,
+    208.1
+   ],
+   [
+    263.5,
+    204.9
+   ],
+   [
+    261.2,
+    201.4
+   ],
+   [
+    256.7,
+    193.4
+   ],
+   [
+    254.6,
+    188.9
+   ],
+   [
+    252.6,
+    184.2
+   ],
+   [
+    250.8,
+    179.2
+   ],
+   [
+    249.3,
+    174.1
+   ],
+   [
+    246.9,
+    163.6
+   ],
+   [
+    246.1,
+    158.4
+   ],
+   [
+    245.5,
+    153.4
+   ],
+   [
+    244.9,
+    144.0
+   ],
+   [
+    244.8,
+    139.7
+   ],
+   [
+    244.7,
+    135.8
+   ]
+  ]
+ ]
+}

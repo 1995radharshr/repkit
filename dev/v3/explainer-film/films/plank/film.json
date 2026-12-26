@@ -1,0 +1,75 @@
+{
+ "id": "plank",
+ "name": "Plank",
+ "grab": "Your hips",
+ "n": 13,
+ "each": 17,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your middle",
+   "p": "The orange glow is your abs and sides. They work hard just to keep you still.",
+   "play": "breathe"
+  },
+  {
+   "h": "Elbows under shoulders",
+   "p": "Forearms flat on the mat, looking at the floor.",
+   "at": 0,
+   "view": {
+    "x": 94,
+    "y": 236,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "Squeeze your glutes",
+   "p": "It keeps your hips level and takes the load off your lower back.",
+   "at": 0,
+   "view": {
+    "x": 169,
+    "y": 215,
+    "z": 1.9
+   },
+   "hi": 1
+  },
+  {
+   "h": "One straight line",
+   "p": "Head, hips and heels should line up. Pull your ribs down.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Slow and quiet. Stop when your hips start to sink.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Hips sinking",
+     "Squeeze your glutes, or stop there.",
+     0
+    ],
+    [
+     "Hips too high",
+     "Your abs switch off. Bring them level.",
+     1
+    ],
+    [
+     "Head hanging",
+     "Look at the floor just ahead of your hands.",
+     2
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "wallsit",
+ "name": "Wall sit",
+ "grab": "Your body",
+ "n": 13,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": 40,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works your thighs",
+   "p": "The orange glow is the front of your thighs. They work hard just to keep you there.",
+   "play": "breathe"
+  },
+  {
+   "h": "Back flat on the wall",
+   "p": "Slide down until your thighs are level.",
+   "at": 0,
+   "view": {
+    "x": 222,
+    "y": 282,
+    "z": 1.4
+   },
+   "hi": 1
+  },
+  {
+   "h": "Knees over your ankles",
+   "p": "Step your feet out until your shins are straight up.",
+   "at": 0,
+   "view": {
+    "x": 143,
+    "y": 375,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Hands off your legs",
+   "p": "Let them hang and look straight ahead.",
+   "play": "breathe"
+  },
+  {
+   "h": "Keep breathing",
+   "p": "Slow and quiet, for the whole hold.",
+   "play": "breathe"
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Sitting too high",
+     "Slide down until your thighs are level.",
+     0
+    ],
+    [
+     "Feet too close",
+     "Step out until knees are over ankles.",
+     1
+    ],
+    [
+     "Pushing on your thighs",
+     "Hands off. Your legs do the work.",
+     2
+    ]
+   ]
+  }
+ ]
+}

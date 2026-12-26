@@ -1,0 +1,118 @@
+{
+ "id": "latpd",
+ "name": "Lat pulldown",
+ "grab": "The bar",
+ "n": 49,
+ "each": 25,
+ "w": 393,
+ "h": 470,
+ "travel": 146,
+ "home": {
+  "x": 214,
+  "y": 262,
+  "z": 1,
+  "need": 398
+ },
+ "pages": [
+  {
+   "h": "It works your back",
+   "p": "The orange glow is your lats. Drag the bar down and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Lock your legs in",
+   "p": "Set the pad snug on your thighs, so you can’t lift off the seat.",
+   "at": 0,
+   "view": {
+    "x": 236,
+    "y": 322,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Take a wide grip",
+   "p": "A little wider than your shoulders, palms facing away.",
+   "at": 0,
+   "view": {
+    "x": 204,
+    "y": 150,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Pull your elbows down",
+   "p": "Lean back a little and keep still. Stop with the bar at your upper chest.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Let it rise slowly",
+   "p": "Take about three seconds, until your arms are straight.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Swinging back",
+     "If you have to swing, the weight is too heavy.",
+     0
+    ],
+    [
+     "Stopping short",
+     "Bring the bar all the way to your upper chest.",
+     1
+    ],
+    [
+     "Pulling behind your neck",
+     "Hard on your shoulders. Keep the bar in front.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [120.6, 168.4],
+   [114.7, 177.2],
+   [110.8, 185.4],
+   [107.9, 193.5],
+   [105.6, 201.6],
+   [103.7, 209.8],
+   [102.3, 218.1],
+   [101.1, 226.4],
+   [100.1, 234.8],
+   [99.4, 243.3],
+   [98.8, 251.7],
+   [98.4, 260],
+   [98, 267.9],
+   [97.7, 275.3],
+   [97.4, 281.9],
+   [97.1, 287.5],
+   [96.7, 291.9]
+  ],
+  [
+   [253.8, 180.9],
+   [259.7, 190.8],
+   [263.1, 199.7],
+   [265.4, 208.3],
+   [266.9, 216.8],
+   [267.6, 225.2],
+   [267.7, 233.6],
+   [267.1, 242],
+   [265.9, 250.4],
+   [263.9, 258.7],
+   [261.1, 267],
+   [257.6, 274.9],
+   [253.2, 282.5],
+   [248.1, 289.4],
+   [242.3, 295.5],
+   [236.1, 300.6],
+   [230, 304.4]
+  ]
+ ]
+}

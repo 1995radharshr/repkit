@@ -1,0 +1,220 @@
+{
+ "id": "dbsquat",
+ "name": "Dumbbell squat",
+ "grab": "The dumbbells",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -130,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 462
+ },
+ "pages": [
+  {
+   "h": "It works thighs and glutes",
+   "p": "The orange glow is the front of your thighs and your glutes. Drag the dumbbells and watch it move.",
+   "play": "rep"
+  },
+  {
+   "h": "Dumbbells at your sides",
+   "p": "Arms long, palms facing you.",
+   "at": 1,
+   "view": {
+    "x": 218,
+    "y": 205,
+    "z": 1.5
+   }
+  },
+  {
+   "h": "Hips back and down",
+   "p": "Take about three seconds. Your knees go the same way as your toes.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Get your thighs level",
+   "p": "Arms stay straight down by your legs.",
+   "at": 0,
+   "view": {
+    "x": 194,
+    "y": 323,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Drive up",
+   "p": "Push the floor away through your whole foot.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Knees falling inwards",
+     "Push them out, in line with your toes.",
+     0
+    ],
+    [
+     "Tipping forward",
+     "Chest up. If you can’t, go lighter.",
+     1
+    ],
+    [
+     "Stopping too high",
+     "Get your thighs level with the floor.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    243.2,
+    352.2
+   ],
+   [
+    243.5,
+    343.3
+   ],
+   [
+    243.7,
+    334.3
+   ],
+   [
+    244.0,
+    325.5
+   ],
+   [
+    244.4,
+    316.8
+   ],
+   [
+    244.8,
+    308.2
+   ],
+   [
+    245.2,
+    299.7
+   ],
+   [
+    245.8,
+    291.4
+   ],
+   [
+    246.3,
+    283.1
+   ],
+   [
+    246.9,
+    275.0
+   ],
+   [
+    247.6,
+    267.1
+   ],
+   [
+    248.2,
+    259.3
+   ],
+   [
+    248.9,
+    251.6
+   ],
+   [
+    249.6,
+    244.0
+   ],
+   [
+    250.4,
+    236.6
+   ],
+   [
+    251.1,
+    229.3
+   ],
+   [
+    251.9,
+    222.1
+   ]
+  ],
+  [
+   [
+    165.6,
+    336.2
+   ],
+   [
+    165.9,
+    327.3
+   ],
+   [
+    166.2,
+    318.4
+   ],
+   [
+    166.5,
+    309.5
+   ],
+   [
+    166.8,
+    300.8
+   ],
+   [
+    167.2,
+    292.2
+   ],
+   [
+    167.7,
+    283.7
+   ],
+   [
+    168.2,
+    275.3
+   ],
+   [
+    168.7,
+    267.1
+   ],
+   [
+    169.3,
+    259.0
+   ],
+   [
+    169.9,
+    251.1
+   ],
+   [
+    170.6,
+    243.3
+   ],
+   [
+    171.3,
+    235.6
+   ],
+   [
+    172.0,
+    228.0
+   ],
+   [
+    172.7,
+    220.6
+   ],
+   [
+    173.5,
+    213.3
+   ],
+   [
+    174.2,
+    206.1
+   ]
+  ]
+ ],
+ "still": 0
+}

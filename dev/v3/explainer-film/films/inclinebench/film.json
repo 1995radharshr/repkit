@@ -1,0 +1,220 @@
+{
+ "id": "inclinebench",
+ "name": "Incline bench press",
+ "grab": "The bar",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": -107,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 400
+ },
+ "pages": [
+  {
+   "h": "It works your upper chest",
+   "p": "The orange glow is your upper chest. Drag the bar up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Bench at 30 degrees",
+   "p": "Higher than that and your shoulders take over.",
+   "at": 0,
+   "view": {
+    "x": 169,
+    "y": 250,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Grip wider than shoulders",
+   "p": "Wrists straight, thumbs wrapped around the bar.",
+   "at": 0,
+   "view": {
+    "x": 184,
+    "y": 231,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Press straight up",
+   "p": "Finish with the bar over your shoulders.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds, until it touches your chest.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Elbows straight out",
+     "Tuck them in to about 45 degrees.",
+     0
+    ],
+    [
+     "Arching off the pad",
+     "Keep your back flat on the bench.",
+     1
+    ],
+    [
+     "Stopping halfway",
+     "Bring it all the way down to your chest.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    248.5,
+    242.5
+   ],
+   [
+    248.2,
+    236.8
+   ],
+   [
+    247.9,
+    230.7
+   ],
+   [
+    247.8,
+    224.5
+   ],
+   [
+    247.9,
+    218.0
+   ],
+   [
+    248.0,
+    211.5
+   ],
+   [
+    248.2,
+    204.8
+   ],
+   [
+    248.5,
+    198.0
+   ],
+   [
+    248.9,
+    191.2
+   ],
+   [
+    249.4,
+    184.3
+   ],
+   [
+    249.9,
+    177.4
+   ],
+   [
+    250.4,
+    170.4
+   ],
+   [
+    251.0,
+    163.5
+   ],
+   [
+    251.7,
+    156.4
+   ],
+   [
+    252.3,
+    149.4
+   ],
+   [
+    253.0,
+    142.4
+   ],
+   [
+    253.7,
+    135.3
+   ]
+  ],
+  [
+   [
+    120.3,
+    219.1
+   ],
+   [
+    120.0,
+    213.3
+   ],
+   [
+    119.8,
+    207.3
+   ],
+   [
+    119.8,
+    201.1
+   ],
+   [
+    119.8,
+    194.6
+   ],
+   [
+    119.9,
+    188.1
+   ],
+   [
+    120.2,
+    181.4
+   ],
+   [
+    120.5,
+    174.6
+   ],
+   [
+    120.9,
+    167.8
+   ],
+   [
+    121.4,
+    160.9
+   ],
+   [
+    121.9,
+    154.0
+   ],
+   [
+    122.5,
+    147.1
+   ],
+   [
+    123.1,
+    140.1
+   ],
+   [
+    123.7,
+    133.1
+   ],
+   [
+    124.4,
+    126.1
+   ],
+   [
+    125.1,
+    119.0
+   ],
+   [
+    125.9,
+    111.9
+   ]
+  ]
+ ]
+}

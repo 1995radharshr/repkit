@@ -1,0 +1,220 @@
+{
+ "id": "seatedcurl",
+ "name": "Seated leg curl",
+ "grab": "The pad",
+ "n": 33,
+ "each": 13,
+ "w": 393,
+ "h": 470,
+ "travel": 60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 343
+ },
+ "pages": [
+  {
+   "h": "It works your hamstrings",
+   "p": "The orange glow is your hamstrings. Drag the pad down and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Knees at the joint",
+   "p": "Line them up with the round joint on the machine.",
+   "at": 0,
+   "view": {
+    "x": 142,
+    "y": 273,
+    "z": 1.7
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lock the thigh pad down",
+   "p": "Snug, so your legs can’t lift.",
+   "at": 0,
+   "view": {
+    "x": 178,
+    "y": 272,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Curl your heels under you",
+   "p": "Squeeze for a second.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Return slowly",
+   "p": "Take about three seconds, until your legs are nearly straight.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Stopping short",
+     "Bring your heels as far under as you can.",
+     0
+    ],
+    [
+     "Hips lifting",
+     "Keep your back and hips on the pad.",
+     1
+    ],
+    [
+     "Letting it fly back",
+     "Control it all the way out.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    76.3,
+    292.6
+   ],
+   [
+    78.3,
+    301.3
+   ],
+   [
+    81.1,
+    309.6
+   ],
+   [
+    84.8,
+    317.5
+   ],
+   [
+    89.4,
+    324.9
+   ],
+   [
+    94.7,
+    331.7
+   ],
+   [
+    100.7,
+    337.7
+   ],
+   [
+    107.3,
+    343.0
+   ],
+   [
+    114.5,
+    347.5
+   ],
+   [
+    122.2,
+    351.0
+   ],
+   [
+    130.2,
+    353.7
+   ],
+   [
+    138.5,
+    355.3
+   ],
+   [
+    146.9,
+    356.0
+   ],
+   [
+    155.4,
+    355.7
+   ],
+   [
+    163.8,
+    354.4
+   ],
+   [
+    172.1,
+    352.1
+   ],
+   [
+    180.2,
+    348.8
+   ]
+  ],
+  [
+   [
+    56.3,
+    285.9
+   ],
+   [
+    58.2,
+    294.6
+   ],
+   [
+    61.1,
+    302.9
+   ],
+   [
+    64.8,
+    310.8
+   ],
+   [
+    69.3,
+    318.2
+   ],
+   [
+    74.7,
+    324.9
+   ],
+   [
+    80.7,
+    331.0
+   ],
+   [
+    87.3,
+    336.3
+   ],
+   [
+    94.5,
+    340.8
+   ],
+   [
+    102.1,
+    344.3
+   ],
+   [
+    110.2,
+    347.0
+   ],
+   [
+    118.4,
+    348.6
+   ],
+   [
+    126.9,
+    349.3
+   ],
+   [
+    135.4,
+    349.0
+   ],
+   [
+    143.8,
+    347.7
+   ],
+   [
+    152.1,
+    345.4
+   ],
+   [
+    160.1,
+    342.1
+   ]
+  ]
+ ]
+}

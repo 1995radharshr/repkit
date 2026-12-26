@@ -1,0 +1,150 @@
+{
+ "id": "obliquecrunch",
+ "name": "Oblique crunch",
+ "grab": "Your shoulder",
+ "n": 18,
+ "each": 7,
+ "w": 393,
+ "h": 470,
+ "travel": -60,
+ "home": {
+  "x": 196,
+  "y": 231,
+  "z": 1,
+  "need": 300
+ },
+ "pages": [
+  {
+   "h": "It works your side",
+   "p": "The orange glow is your side muscles. Drag your shoulder up and watch it build.",
+   "play": "rep"
+  },
+  {
+   "h": "Lie on your side",
+   "p": "Knees bent, one hand by your head.",
+   "at": 0,
+   "view": {
+    "x": 81,
+    "y": 207,
+    "z": 1.5
+   },
+   "hi": 1
+  },
+  {
+   "h": "Lower arm on the floor",
+   "p": "For balance only.",
+   "at": 0,
+   "view": {
+    "x": 124,
+    "y": 286,
+    "z": 1.6
+   },
+   "hi": 1
+  },
+  {
+   "h": "Shoulder towards your hip",
+   "p": "Squeeze your side for a second.",
+   "play": "pull",
+   "path": 1
+  },
+  {
+   "h": "Lower slowly",
+   "p": "Take about three seconds. Finish one side, then switch.",
+   "play": "rise",
+   "path": -1,
+   "count": 1
+  },
+  {
+   "h": "Easy to get wrong",
+   "bad": [
+    [
+     "Pulling your neck",
+     "Hands only rest there. Look up.",
+     0
+    ],
+    [
+     "Tiny movement",
+     "Lift your shoulder clearly off the floor.",
+     1
+    ],
+    [
+     "Rolling onto your back",
+     "Stay on your side.",
+     2
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  [
+   [
+    112.9,
+    213.7
+   ],
+   [
+    114.3,
+    212.2
+   ],
+   [
+    115.6,
+    210.7
+   ],
+   [
+    117.1,
+    209.2
+   ],
+   [
+    118.5,
+    207.8
+   ],
+   [
+    120.0,
+    206.4
+   ],
+   [
+    121.6,
+    205.1
+   ],
+   [
+    123.2,
+    203.8
+   ],
+   [
+    124.8,
+    202.6
+   ],
+   [
+    128.1,
+    200.3
+   ],
+   [
+    129.8,
+    199.2
+   ],
+   [
+    131.6,
+    198.2
+   ],
+   [
+    133.3,
+    197.2
+   ],
+   [
+    135.1,
+    196.3
+   ],
+   [
+    136.9,
+    195.4
+   ],
+   [
+    138.8,
+    194.6
+   ],
+   [
+    140.6,
+    193.9
+   ]
+  ]
+ ]
+}
