@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.2.1 (27 Dec 2026)
+- Fixed: a workout removed or closed while it was running stayed on Today and in My Plan. Finish, and today's sheet in My Plan, now offer to take it off the plan, with Undo and "Put ... back". Offered only when it is the workout the plan had for that day.
+- Fixed: taking an exercise out of a plan day didn't reach the workout already running, or dated copies of that day. Both follow now. Sets already logged stay.
+- New: Remove beside Swap takes one exercise out of the workout you are in.
+- When a plan has the same day more than once (push, pull and legs, each twice), removing an exercise asks whether it should go from that day only or from every one of them.
+- Fixed: an app left open past midnight kept showing yesterday, and Remove then did nothing without saying so. The pages are drawn again when the date changes, and a Remove tapped just after midnight still counts.
+- Fixed: a date holding two dated workouts needed two removals. A dated workout opened and closed without a set is no longer lost. Taking an earlier day out of your own plan keeps your place in it.
+- Saved data: one new optional field, `sched` on the running workout (which dated workout it came from), and `w` on a removal (removed together with the one after it). 3.2.0 opens both without errors.
+- New test `rmfix.mjs`.
+- Offline helper renamed to `repkit-3.2.1` so phones update.
+
 ## 3.2.0 (27 Dec 2026)
 - New: remove a planned workout from today or a coming date (My Plan, open the day, Remove; or Change on Today). The date becomes free, that one workout is dropped from this round of the plan, and every other workout keeps its date. If a missed day pushes the plan along, the removed workout is still skipped, once. Undo, or "Put ... back" from the day. Works for plan days and for workouts you dated yourself. Logged workouts are never touched.
 - New: following a plan asks when it starts (today, tomorrow, Monday, any date) and which days of the week it falls on. A plan that starts later waits as "Next plan" in My Plan while the current one carries on, takes over by itself on the day, and can be changed or called off until then.

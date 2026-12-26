@@ -2,7 +2,13 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.2.0** (27 Dec 2026)
+**Version 3.2.1** (27 Dec 2026)
+
+## What's new in 3.2.1
+- **Fix: what you remove is now gone from Today and My Plan straight away**, also in the middle of a workout. Tap Finish, then Remove, and the whole workout comes off the plan. Before, closing it left it on both pages.
+- **Remove one exercise while you train**: the button sits beside Swap. Sets you have already logged stay.
+- **Taking an exercise out of your plan** now also takes it out of the workout you are in. If your plan has that day twice, RepKit asks whether you mean one or both.
+- **Fix: after midnight** an app left open no longer shows yesterday as today.
 
 ## What's new in 3.2
 - **Remove a planned workout**, today's or any coming one. Open the day in My Plan and tap Remove, or use Change on Today. The day becomes free, that one workout is dropped, and your other workouts keep their days. Undo is right there, and the day itself offers to put it back later. Workouts you have logged can't be touched by this.
