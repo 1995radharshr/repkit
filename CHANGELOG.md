@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.2.0 (27 Dec 2026)
+- New: remove a planned workout from today or a coming date (My Plan, open the day, Remove; or Change on Today). The date becomes free, that one workout is dropped from this round of the plan, and every other workout keeps its date. If a missed day pushes the plan along, the removed workout is still skipped, once. Undo, or "Put ... back" from the day. Works for plan days and for workouts you dated yourself. Logged workouts are never touched.
+- New: following a plan asks when it starts (today, tomorrow, Monday, any date) and which days of the week it falls on. A plan that starts later waits as "Next plan" in My Plan while the current one carries on, takes over by itself on the day, and can be changed or called off until then.
+- Removed: Tap out from 3.1, on Today, in My Plan and in the calendar. "Rest today" and "Rest that day" are back as in 3.0. Saved tapped-out days load without errors and are kept but not used; a day tapped out today stays a rest day with the same workout next.
+- While you train, My Plan no longer lists today's workout again for tomorrow.
+- Resting on a day with a workout you dated yourself no longer pulls a plan day into its place.
+- Saved data: new optional fields `cut` ({date: {t, items}}) and `queue` ({id, start, days}). 2.1.0 and 3.1.1 open them without errors and keep them. Google backup joins removals date by date, the latest word on each date wins.
+- Tests: `remove.mjs` and `oldnew.mjs` are new, `tapout.mjs` is gone.
+- Offline helper renamed to `repkit-3.2.0` so phones update.
+
 ## 3.1.1 (27 Dec 2026)
 - Fixed: with Google backup on, a change to your own plan made with no signal was undone by the older copy in Google when the app next opened with signal. The same happened when a plan was deleted. The bug was in 2.1.0, 3.0.0 and 3.1.0. Workouts were never affected.
 - How it works now: each of your own plans carries the time it was last changed, and the latest change wins, on whichever phone it was made. Undoing a delete, or opening a backup that has the plan, brings it back. The plan you are following is never taken away.

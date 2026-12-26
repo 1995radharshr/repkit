@@ -1,5 +1,5 @@
 // Google backup, end to end, with a stand-in for Google's servers (nothing real is contacted): two phones, no signal, plan edits and deletes,
-// workouts, tapped-out days, and phones that still run an older version.   node tests/google.mjs [older app folder ...]
+// workouts, removed workouts, start dates, and phones that still run an older version.   node tests/google.mjs [older app folder ...]
 import {start,w,ok,errs} from './lib.mjs';import {state} from './state.mjs';import fs from 'fs';import path from 'path';
 const MOD={app:`export const initializeApp=c=>c`,
  auth:`export const getAuth=()=>({}),getRedirectResult=async()=>null,signOut=async()=>{};export class GoogleAuthProvider{};export const onAuthStateChanged=(a,f)=>{setTimeout(()=>f({uid:'u1',displayName:'Test',email:'t@example.com'}),30)}`,
@@ -20,9 +20,9 @@ async function offlineEdit(dir){const G=mk(),a=await phone(s,G,mine(),dir);await
 for(const d of process.argv.slice(2)){const r=await offlineEdit(d);console.log('note',path.basename(d),'keeps an offline plan edit:',r.here===5,'and in Google:',r.cloud===5)}
 {const r=await offlineEdit();ok('a plan edited with no signal keeps the edit, here and in Google',r.here===5&&r.cloud===5,JSON.stringify([r.here,r.cloud]));ok('and every workout is in both places',r.S.workouts.length===n0&&r.n===n0)}
 /* ---- two phones ---- */
-{const G=mk(),a=await phone(s,G,mine()),b=await phone(s,G,mine());await a.idle();await b.idle();a.signal=false;await a.open();await a.e(edit);await a.tap('tapOut');await a.idle();
- await b.e(`S.unit='lb';save()`);await b.idle();a.signal=true;await a.open();await a.idle();let A=await a.S();ok('phone B saved something else later: A’s plan edit still stands',sets(A)===5&&sets(G.main)===5);ok('and so does the day A tapped out of',Object.values(A.off||{}).some(o=>o.on)&&Object.values(G.main.off||{}).some(o=>o.on));
- await b.open();await b.idle();ok('phone B gets both when it opens',sets(await b.S())===5&&Object.values((await b.S()).off||{}).some(o=>o.on));
+{const G=mk(),a=await phone(s,G,mine()),b=await phone(s,G,mine());await a.idle();await b.idle();a.signal=false;await a.open();await a.e(edit);const ks=await a.e(`[0,2].map(d=>addDays(todayKey(),d))`);await a.e(`DO.cutDay('${ks[0]}');DO.cutDay('${ks[1]}')`);await a.idle();
+ await b.e(`S.unit='lb';save()`);await b.idle();a.signal=true;await a.open();await a.idle();let A=await a.S();ok('phone B saved something else later: A’s plan edit still stands',sets(A)===5&&sets(G.main)===5);const cut=S=>ks.every(k=>((S.cut||{})[k]||{items:[]}).items.length===1);ok('and the two workouts A removed, today’s and a coming one, stay removed',cut(A)&&cut(G.main)&&await a.e(`!planOn('${ks[0]}')&&!planOn('${ks[1]}')`));
+ await b.open();await b.idle();ok('phone B gets both when it opens',sets(await b.S())===5&&cut(await b.S())&&await b.e(`!planOn('${ks[0]}')&&!planOn('${ks[1]}')`));await b.e(`DO.uncut('${ks[1]}')`);await b.idle();await a.open();await a.idle();ok('put back on B: back on A, and still in Google',await a.e(`!!planOn('${ks[1]}')&&!planOn('${ks[0]}')`)&&G.main.cut[ks[1]].items.length===0);
  await b.e(`DO.it('pA',0,0,'sets',-3)`);await b.idle();await a.open();await a.idle();ok('a later edit on B reaches A',sets(await a.S())===2);
  // delete with no signal
  a.signal=false;await a.open();await a.e(`DO.delPlan('pB')`);await a.idle();a.signal=true;await a.open();await a.idle();ok('a plan deleted with no signal stays deleted',!(await a.S()).plans.some(p=>p.id==='pB')&&!G.main.plans.some(p=>p.id==='pB'));await b.open();await b.idle();ok('and goes on the other phone too',!(await b.S()).plans.some(p=>p.id==='pB'));
@@ -30,6 +30,7 @@ for(const d of process.argv.slice(2)){const r=await offlineEdit(d);console.log('
  ok('a workout deleted nowhere is missing nowhere',(await a.S()).workouts.length===n0&&(await b.S()).workouts.length===n0&&G.count===n0);
  // workouts done on both phones with no signal
  a.signal=b.signal=false;const wo=(k,h)=>`S.workouts.unshift({start:Date.now()-${h}*36e5,end:Date.now()-${h}*36e5+6e5,name:'${k}',items:[{ex:'bench',sets:[{w:50,u:'kg',r:8,t:Date.now()}]}]});save()`;await a.open();await b.open();await a.e(wo('A',2));await b.e(wo('B',1));await a.idle();await b.idle();a.signal=b.signal=true;await a.open();await a.idle();await b.open();await b.idle();await a.open();await a.idle();ok('workouts done on two phones with no signal both arrive everywhere',(await a.S()).workouts.length===n0+2&&(await b.S()).workouts.length===n0+2&&G.count===n0+2);
+ a.signal=false;await a.open();const sd=await a.e(`addDays(todayKey(),4)`);await a.e(`DO.follow('pA','${sd}',[1,3])`);await a.idle();a.signal=true;await a.open();await a.idle();await b.open();await b.idle();ok('a plan set to start later with no signal arrives everywhere, and the running plan stays',(await a.S()).queue.start===sd&&G.main.queue.start===sd&&(await b.S()).queue.days.join()==='1,3'&&(await b.S()).plan.id==='six');
  // training days changed and the plan followed
  a.signal=false;await a.open();await a.e(`DO.follow('pA')`);await a.idle();a.signal=true;await a.open();await a.idle();ok('choosing a plan with no signal is kept',(await a.S()).plan.id==='pA'&&G.main.plan.id==='pA');
  await b.open();await b.idle();b.signal=false;await b.open();await b.e(`S.gone={...S.gone,pA:Date.now()+1};S.plans=S.plans.filter(p=>p.id!=='pA');save()`);await b.idle();b.signal=true;await b.open();await b.idle();ok('a plan that is being followed is never taken away',(await b.S()).plans.some(p=>p.id==='pA'))}

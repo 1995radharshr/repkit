@@ -2,13 +2,15 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.1.1** (27 Dec 2026)
+**Version 3.2.0** (27 Dec 2026)
+
+## What's new in 3.2
+- **Remove a planned workout**, today's or any coming one. Open the day in My Plan and tap Remove, or use Change on Today. The day becomes free, that one workout is dropped, and your other workouts keep their days. Undo is right there, and the day itself offers to put it back later. Workouts you have logged can't be touched by this.
+- **Choose when a plan starts and on which days it falls** when you follow one: today, tomorrow, Monday or any date, and any days of the week. If it starts later, the plan you are on carries on until then. Plans that are already running go on as they are.
+- **Tap out is gone.** "Rest today" and "Rest that day" are back in its place: the workout waits for your next training day. Days tapped out in 3.1 stay in your saved data and do nothing.
 
 ## What's new in 3.1.1
 - **Fix for Google backup**: a change to your own plan made with no signal now stays. Before, the older copy in Google could undo it the next time the app opened. A plan you delete now stays deleted too. Workouts were never affected.
-
-## What's new in 3.1
-- **Tap out**: not training on a planned day? Tap out on Today, one tap. The day counts as rest and the same workout is simply next. "Train after all" takes it back. My Plan shows an empty place on the bar for that day and the calendar in Me a hollow dot. It never counts as a workout and never touches your records or your next weights.
 
 ## What's new in 3.0
 A new look and a new way to learn every exercise. Your saved workouts, records, plans and settings load exactly as before.
@@ -34,7 +36,7 @@ A new look and a new way to learn every exercise. Your saved workouts, records, 
 ## How data is stored
 - Without signing in, everything is saved in the browser on this device.
 - With **Continue with Google**, data is also saved in Google Cloud Firestore (Firebase), so the same account shows the same data on every device. Each user can only read their own data (`firestore.rules`).
-- The saved format has not changed since 2.1.0, so an update never touches your workouts. 3.1 only adds a small list of the days you tapped out (`off`), the time of each plan's last change (`ed`) and a list of deleted plans (`gone`). Older versions keep them and ignore them.
+- The saved format has not changed since 2.1.0, so an update never touches your workouts. Since then only small optional fields were added: workouts you removed from a date (`cut`), a plan that starts later (`queue`), the time of each plan's last change (`ed`) and deleted plans (`gone`). `off` is left over from 3.1's Tap out. Older versions keep all of them and ignore them.
 
 ## Files
 | Where | What |

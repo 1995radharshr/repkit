@@ -14,14 +14,15 @@ def sw(s,a,b):
     assert a in s,a; return s.replace(a,b)
 eng=sw(eng,"function dl(name,text,type){","function dl(name,text,type){if(window.claude?.use){window.claude.use('downloads').then(d=>d?d.save({filename:name,data:new Blob([text],{type})}):Promise.reject()).catch(()=>toast('That file was not saved'));return}\n  ")
 cloud=sw(cloud,"if(cloud.workouts&&(cloud.workouts.length>=S.workouts.length||!S.active))","if(cloud.workouts&&(cloud.updatedAt||0)>=(S.updatedAt||0))")
-# a dated workout that tapping out moved: the newer copy's date wins (2.1.0 always took the one from Google, which would move it back)
+# a dated workout that was moved: the newer copy's date wins (2.1.0 always took the one from Google, which would move it back)
 cloud=sw(cloud,"sched:union(loc.sched,base.sched)","sched:newer===base?union(loc.sched,base.sched):union(base.sched,loc.sched)")
 # your own plans: the latest edit of each plan wins, wherever it was made, and a deleted plan stays deleted (2.1.0 always took Google's copy,
 # so a change made with no signal came undone). The rules are in src/plan.js: mergePlans and markPlans
 cloud=sw(cloud,"plans:union(loc.plans,base.plans),","...mergePlans(loc,base,newer),")
 cloud=sw(cloud,"active:loc.active||base.active||null});norm()}","active:loc.active||base.active||null});norm();seePlans()}")
 eng=sw(eng,"function save(){S.updatedAt=Date.now();","function save(){markPlans();S.updatedAt=Date.now();")
-# days you tapped out are joined day by day, from Google and from a backup file
-cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","...(loc.off||base.off?{off:mergeOff(loc.off,base.off)}:{}),streaks:union(loc.streaks,base.streaks),")
-eng=sw(eng,"  norm();rebuildPB();save();return add.length}","  if(d.off)S.off=mergeOff(S.off,d.off);\n  norm();rebuildPB();save();return add.length}")
+# planned workouts you took out are joined date by date, from Google and from a backup file (src/plan.js: mergeCut and applyCut)
+cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","...(loc.cut||base.cut?{cut:mergeCut(loc.cut,base.cut)}:{}),streaks:union(loc.streaks,base.streaks),")
+cloud=sw(cloud,"norm();seePlans()}","norm();applyCut();seePlans()}")
+eng=sw(eng,"  norm();rebuildPB();save();return add.length}","  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n  norm();rebuildPB();save();return add.length}")
 (h/'src/engine.js').write_text(eng+'\n'); (h/'src/cloud.js').write_text(cloud+'\n'); print(len(eng),len(cloud))

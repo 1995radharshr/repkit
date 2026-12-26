@@ -4,7 +4,7 @@
 import json,pathlib,re,shutil,subprocess,sys,hashlib
 h=pathlib.Path(__file__).parent; src=h/'src'; web=h/'web'; web.mkdir(exist_ok=True); T=h.parent/'three-pages'; ON=h.parent/'onboarding'; F=h.parent/'explainer-film'
 REPO=h.parents[2] if (h.parents[2]/'firestore.rules').exists() else pathlib.Path('/home/claude/1995radharshr/repkit')   # the repository: this folder is dev/v3/app3 in it
-VER=sys.argv[1] if len(sys.argv)>1 else '3.1.1'
+VER=sys.argv[1] if len(sys.argv)>1 else '3.2.0'
 subprocess.run([sys.executable,str(h/'engine.py')],check=True)
 R=lambda p:pathlib.Path(p).read_text()
 mock=R(T/'index.src.html')
