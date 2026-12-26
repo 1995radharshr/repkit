@@ -9,8 +9,8 @@ function mergeCloud(base,wks){const loc=S,byId=new Map();
   const union=(a=[],b=[],key='id')=>{const m=new Map();[...a,...b].forEach(x=>m.set(x[key],x));return [...m.values()]};
   const newer=(base.updatedAt||0)>(loc.updatedAt||0)?base:loc;
   const actStart=(loc.active||base.active||{}).start;
-  S=Object.assign({},loc,newer,{workouts:[...byId.values()].filter(w=>w.start!==actStart).sort((a,b)=>b.start-a.start),cardio:union(loc.cardio,base.cardio),custom:union(loc.custom,base.custom),plans:union(loc.plans,base.plans),sched:union(loc.sched,base.sched),
-    streaks:union(loc.streaks,base.streaks),body:{h:newer.body?.h||loc.body?.h||0,log:union(loc.body?.log,base.body?.log,'t').sort((a,b)=>a.t-b.t)},active:loc.active||base.active||null});norm()}
+  S=Object.assign({},loc,newer,{workouts:[...byId.values()].filter(w=>w.start!==actStart).sort((a,b)=>b.start-a.start),cardio:union(loc.cardio,base.cardio),custom:union(loc.custom,base.custom),plans:union(loc.plans,base.plans),sched:newer===base?union(loc.sched,base.sched):union(base.sched,loc.sched),
+    ...(loc.off||base.off?{off:mergeOff(loc.off,base.off)}:{}),streaks:union(loc.streaks,base.streaks),body:{h:newer.body?.h||loc.body?.h||0,log:union(loc.body?.log,base.body?.log,'t').sort((a,b)=>a.t-b.t)},active:loc.active||base.active||null});norm()}
 async function fbInit(cfg){try{
   const V='13.3.0',app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),au=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),fs=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
   const fa=app.initializeApp(cfg),auth=au.getAuth(fa),db=fs.getFirestore(fa);FB.api={au,fs,auth,db};FB.ready=true;

@@ -1,4 +1,4 @@
-# RepKit 3.0 source
+# RepKit 3 source
 
 3.0 keeps the working app's logic (saving, records, next targets, Google sign-in) line for line from 2.1.0 and puts new pages on top of it.
 
@@ -14,7 +14,7 @@
 Needs Python 3 with Pillow and numpy.
 
     mkdir -p dev/v3/app3/web && cp -r gear voice dev/v3/app3/web/
-    cd dev/v3/app3 && python3 build.py 3.0.0
+    cd dev/v3/app3 && python3 build.py 3.1.0
 
 The film pictures come out of `film/<exercise>/pack.bin` at the top of the repository (one line that says where each picture starts, then the pictures one after another). Library figures are cut from the films again.
 Then copy what is in `web/` to the top of the repository. Raise the version number for every release: `sw.js` names its copy after it, and that is how phones get the update.
@@ -25,6 +25,7 @@ Then copy what is in `web/` to the top of the repository. Raise the version numb
 
 ## Tests
 They run with Node, `puppeteer-core` and a headless Chromium (paths at the top of `tests/lib.mjs`).
-- `data.mjs`: old and new app read and write the same saved data. `update.mjs`: a phone going from 2.1.0 to the new version, offline included.
+- `data.mjs`: old and new app read and write the same saved data. `update.mjs`: a phone going from an older version to the new one, offline included.
+- `tapout.mjs`: tapping out of a planned day: the pages, undo, dates, records, Google and backup merging, and 2.1.0 and 3.0.0 opening the result.
 - `flows.mjs`: supersets, holds, plan changes, first-run questions. `tapall.mjs`: random taps. `offline.mjs`, `films-kept.mjs`: no signal.
 - `batch.mjs`: every page of a list of films at a phone size. `library.mjs`, `shots.mjs`: the library and pictures of every page.

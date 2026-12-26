@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0 (26 Dec 2026)
+- New: Tap out, for a planned day you don't train. It sits beside the Start button on Today and in today's sheet in My Plan (it replaces "Rest today" there and under Change). The plan stays where it is, so the same workout is next on your next training day. A workout you put on that date yourself moves to the next free day.
+- "Train after all" takes it back the same day. A mark on an earlier day can be taken off from its sheet. Training on a day you tapped out simply counts as training.
+- My Plan shows the day as an empty place on the bar and as "Tapped out" in the list; the calendar in Me shows a hollow dot, with a small key under the month.
+- Never counted as a workout: records, best sets, going heavier, workout counts and the spreadsheet don't change.
+- Saved data: one new optional list, `off` ({date: {t, on, name, moved}}). 2.1.0 and 3.0.0 open it without errors and keep it. Undoing keeps the note switched off, so an older copy from Google or a backup file can't bring it back.
+- Google backup: days you tapped out are joined day by day, and a dated workout keeps the date from the newer copy (before, the copy in Google always won).
+- Offline helper renamed to `repkit-3.1.0` so phones update.
+
 ## 3.0.0 (26 Dec 2026)
 - New app in a new look: three pages (Today, My Plan, Me), white and quiet, 3D gym equipment as the picture on each page. Red only marks where you are, finished things are black iron.
 - Today: one exercise at a time, number wheels for weight and reps filled in from your last session, one tap per set, rest shown on the equipment, swap, notes and extra sets one step away.

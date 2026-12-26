@@ -1,16 +1,17 @@
-// Updating a phone from RepKit 2.1.0: the old app with its offline helper is open with saved workouts, then the server starts giving out the new one.
+// Updating a phone from an older RepKit: the old app with its offline helper is open with saved workouts, then the server starts giving out the new one.
 // node tests/update.mjs <folder with the old app> [folder with the new app]
 import {createRequire} from 'module';const rq=createRequire('/tmp/w/');const c=(await import(rq.resolve('@sparticuz/chromium'))).default,p=(await import(rq.resolve('puppeteer-core'))).default;import http from 'http';import fs from 'fs';import path from 'path';import {state} from './state.mjs';
 const OLD=process.argv[2],NEW=process.argv[3]||new URL('../web/',import.meta.url).pathname,T={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.css':'text/css','.mp3':'audio/mpeg','.webmanifest':'application/json','.png':'image/png','.jpg':'image/jpeg'};
+const nameOf=d=>fs.readFileSync(path.join(d,'sw.js'),'utf8').match(/repkit-[\d.]+\d/)[0];   // the offline copy is named after the version
 let root=OLD,up=true;const srv=http.createServer((q,r)=>{if(!up)return q.socket.destroy();let u=q.url.split('?')[0];if(u==='/')u='/index.html';if(u==='/firebase-config.js'){r.writeHead(200,{'content-type':'text/javascript'});return r.end('')}const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream','cache-control':'max-age=0'});r.end(fs.readFileSync(f))}).listen(0);
 const url=`http://localhost:${srv.address().port}/`,b=await p.launch({args:c.args,executablePath:await c.executablePath(),headless:'shell',userDataDir:'/tmp/w/upd'+Date.now()}),g=await b.newPage(),w=ms=>new Promise(r=>setTimeout(r,ms)),er=[];g.on('pageerror',e=>er.push(e.message));await g.setViewport({width:393,height:735,isMobile:true,hasTouch:true});let bad=0;const ok=(n,t,x)=>{console.log(t?'ok  ':'FAIL',n,t?'':x??'');if(!t)bad++};
 const st=state({active:true}),read=()=>g.evaluate(()=>JSON.parse(localStorage.getItem('repkit')));
 await g.goto(url);await g.evaluate(s=>localStorage.setItem('repkit',s),JSON.stringify(st));
 await g.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready});await w(800);await g.reload();await w(1200);
-ok('the old app runs with its own offline copy',(await g.evaluate(()=>caches.keys())).join()==='repkit-2.1.0');const before=await read();
-root=NEW;await g.reload();await w(1500);ok('the next opening already shows the new app',await g.evaluate(()=>!!document.querySelector('#p-plan')));
+ok('the old app runs with its own offline copy',(await g.evaluate(()=>caches.keys())).join()===nameOf(OLD));const before=await read();
+root=NEW;await g.reload();await w(1500);ok('the next opening already shows the new app',(await g.content()).includes('RepKit <span id="ver">'+nameOf(NEW).slice(7))||(await g.content()).includes(nameOf(NEW).slice(7)));
 await g.evaluate(async()=>{const r=await navigator.serviceWorker.register('sw.js');await r.update()});await w(3500);
-const k=await g.evaluate(()=>caches.keys());ok('the old offline copy is gone, the new one is in',k.some(x=>x==='repkit-3.0.0')&&!k.includes('repkit-2.1.0'),k);
+const k=await g.evaluate(()=>caches.keys());ok('the old offline copy is gone, the new one is in',k.includes(nameOf(NEW))&&!k.includes(nameOf(OLD)),k);
 const s=await read();for(const f of ['workouts','active','plans','plan','sched','body','custom','streaks','cardio'])ok('kept: '+f,JSON.stringify(s[f])===JSON.stringify(before[f]));
 await g.reload();await w(1000);up=false;await g.reload();await w(3500);ok('opens with no signal after the update',await g.evaluate(()=>document.querySelector('.page.on').textContent.length>50));ok('and the workouts are still there',(await read()).workouts.length===st.workouts.length);
 ok('no errors',!er.length,er);console.log(bad?bad+' FAILED':'all good');await b.close();srv.close();
