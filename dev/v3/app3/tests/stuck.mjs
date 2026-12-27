@@ -1,0 +1,49 @@
+// 3.2.3: a workout left open on an earlier day never takes over Today. Its sets go to history under the day they were done.
+// TZ=Asia/Kolkata node tests/stuck.mjs [folder for pictures] [w] [h]      ROOT=<older version> shows the fault
+import {start,w,ok,errs} from './lib.mjs';import {state} from './state.mjs';import fs from 'fs';import path from 'path';
+const out=process.argv[2]&&process.argv[2]!=='-'?process.argv[2]:'',W=+(process.argv[3]||393),H=+(process.argv[4]||735);if(out)fs.mkdirSync(out,{recursive:true});
+const at=(d,h,m=0)=>new Date(2026,11,d,h,m).getTime(),SUN=at(27,16,11),TUE=at(22,19);        // his pictures: Sunday 27 Dec, 4:11 PM, "Tuesday, Pull A"
+const clock=`(()=>{const R=Date,o=()=>+localStorage.getItem('test-clock')||0;window.Date=class extends R{constructor(...a){a.length?super(...a):super(R.now()+o())}static now(){return R.now()+o()}}})()`;
+const s=await start('stuck'+W);
+const PA=[['pullup',3,8,{g:'A1'}],['facepull',2,15,{g:'A2'}],['latpd',3,12],['cablerow',3,10]];
+const planA={id:'pmine',name:'My PPL',days:['Push A','Pull A','Legs A','Push B','Pull B','Legs B'].map((name,i)=>({name,items:i%3===1?PA:[['legpress',3,10],['row',3,10]]}))};
+const set=(t,r=15,kg=2.5)=>({u:'kg',w:kg,r,t});
+/* the state on his phone: Pull A started on Tuesday, exercises taken out, every set done, today free, Monday's pull removed */
+function his(over={}){const q=state({now:SUN});q.workouts=q.workouts.filter(x=>x.start<at(21,0));q.plans=[planA];q.plan={id:'pmine',next:1,start:'2026-12-21'};q.cfg.days=[0,1,2,3,4,5];
+ q.active={start:TUE,name:'Pull A',items:[{ex:'pullup',sets:[set(TUE+6e5,8,0)],target:1,reps:8,g:'A1',done:true,doneAt:TUE+6e5},{ex:'facepull',sets:[set(TUE+7e5),set(TUE+9e5)],target:2,reps:15,g:'A2'}],planDays:[{id:'pmine',day:1}],wu:{w:true,c:true}};
+ q.cut={'2026-12-28':{t:SUN-6e4,items:[{name:'Pull',id:'six',day:1}]}};return Object.assign(q,over)}
+async function open(st=his(),now=SUN,ui){const x=await s.b.createBrowserContext(),g=await x.newPage();g.on('pageerror',e=>errs.push(e.message));g.on('console',m=>{if(m.type()==='error'&&!/Failed to load/.test(m.text()))errs.push(m.text().slice(0,200))});await g.setViewport({width:W,height:H,isMobile:true,hasTouch:true,deviceScaleFactor:out?2:1});
+ await g.evaluateOnNewDocument((s,n,c,u)=>{if(!localStorage.getItem('test-clock'))localStorage.setItem('test-clock',n-Date.now());if(!localStorage.getItem('repkit')){localStorage.setItem('repkit',s);if(u)localStorage.setItem('repkit-ui',u)}(0,eval)(c)},JSON.stringify(st),now,clock,ui&&JSON.stringify(ui));await g.goto(s.url);await w(500);
+ g.e=c=>g.evaluate(c=>window.__e(c),c);g.tap=async(d,ms=450)=>{await g.evaluate(d=>{const l=[...document.querySelectorAll(`[data-do="${d}"],[data-tab="${d}"]`)],e=l.find(x=>x.offsetParent)||l[0];if(!e)throw Error('nothing to tap: '+d);e.click()},d);await w(ms)};
+ g.txt=q=>g.evaluate(q=>[...document.querySelectorAll(q)].map(e=>e.innerText.replace(/\s+/g,' ').trim()).join(' | '),q);g.S=async()=>JSON.parse(await g.evaluate(()=>localStorage.getItem('repkit')));g.later=m=>g.evaluate(m=>localStorage.setItem('test-clock',+localStorage.getItem('test-clock')+m*6e4),m);
+ g.back=async()=>{await g.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await w(300)};g.shot=async n=>{if(out){await w(700);await g.screenshot({path:path.join(out,n+'.png')})}};
+ g.both=async()=>{await g.tap('today',250);const a=await g.txt('#p-today');await g.tap('plan',250);return[a,await g.txt('#p-plan')]};return g}
+const day=t=>{const d=new Date(t);return d.getDate()};
+/* exactly his phone */
+{const g=await open(his(),SUN,{cur:1,rest:null,said:'Good set',last:{i:1}});await g.shot('1-today');const say=await g.txt('.toast'),[t,p]=await g.both();await g.shot('2-my-plan');const q=await g.S(),k=q.workouts[0];
+ ok('Today is a rest day, not Tuesday’s Pull A',/^Rest day/.test(t)&&!/Face pull|Finish/.test(t),t.slice(0,90));ok('My Plan has no workout today',!/sets done today/.test(p)&&/1 done/.test(p),p.slice(0,90));ok('it says where the workout went',/Pull A from Tuesday is in your history/.test(say),say);
+ ok('all 3 sets are kept, on Tuesday, with their numbers',!q.active&&k.name==='Pull A'&&k.start===TUE&&day(k.start)===22&&k.items.length===2&&k.items.flatMap(x=>x.sets).length===3&&k.items[1].sets[1].w===2.5&&k.items[1].sets[1].r===15,JSON.stringify(k).slice(0,200));
+ ok('it ended with its last set, not five days later',k.end===TUE+9e5+6e4);ok('the plan moves on to legs',q.plan.next===2&&/Legs A is next/.test(t),t.slice(0,80));
+ await g.tap('day:2026-12-22');await g.shot('3-tuesday');ok('Tuesday opens, with Remove',/Pull A on Tuesday/.test(await g.txt('dialog[open]'))&&/Remove/.test(await g.txt('dialog[open]')),(await g.txt('dialog[open]')).slice(0,80));await g.tap('close').catch(()=>g.e('hide()'));
+ await g.reload();await w(500);ok('after a reload it is the same',/^Rest day/.test(await g.txt('#p-today'))&&(await g.S()).workouts.filter(x=>x.name==='Pull A').length===1);ok('older workouts untouched',JSON.stringify((await g.S()).workouts.slice(1))===JSON.stringify(his().workouts))}
+/* the same, when the open workout comes from a plan he no longer follows: Remove was never offered for it, and his plan must not move */
+{const q=his({plan:{id:'six',next:0,start:'2026-12-07'},plans:[]});const g=await open(q),[t,p]=await g.both(),z=await g.S();ok('from another plan: put away, his own plan stays where it was',!z.active&&z.plan.next===0&&z.workouts[0].name==='Pull A'&&/^Rest day/.test(t)&&!/sets done today/.test(p),t.slice(0,80))}
+/* a training day: today's own workout shows */
+{const g=await open(his(),at(26,9));ok('on a training day Today shows the next workout',/^Change Legs A|Legs A/.test(await g.txt('#p-today'))&&!/Pull A/.test(await g.txt('#p-today')),(await g.txt('#p-today')).slice(0,60));await g.tap('start');ok('and it starts as its own workout',(await g.S()).active.name==='Legs A'&&day((await g.S()).active.start)===26)}
+/* nothing logged: it just closes */
+{const q=his();q.active.items.forEach(x=>{x.sets=[];x.done=false});const g=await open(q);const z=await g.S();ok('left open with no set: closed, nothing added, the plan keeps it',!z.active&&z.workouts.length===q.workouts.length&&z.plan.next===1&&/^Rest day Pull A is next/.test(await g.txt('#p-today')),(await g.txt('#p-today')).slice(0,60))}
+/* sets on two days in one workout, as older versions allowed */
+{const q=his();q.active.items[1].sets=[set(TUE+7e5),set(at(26,10),14)];const g=await open(q),l=(await g.S()).workouts.slice(0,2);ok('sets of two days: each under its own day',l.map(x=>day(x.start)+':'+x.items.flatMap(i=>i.sets).length).join(' ')==='26:1 22:2',l.map(x=>day(x.start)+':'+x.items.flatMap(i=>i.sets).length).join(' '));
+ const r=his();r.active.items[0].sets=[];r.active.items[1].sets=[set(SUN-36e5)];const h=await open(r),k=(await h.S()).workouts[0];ok('opened on Tuesday, only trained today: counts for today, under today',day(k.start)===27&&!(await h.S()).active,JSON.stringify(k).slice(0,120))
+ const o=his();o.active.items.forEach(x=>x.sets.forEach(y=>delete y.t));const j=await open(o),m=(await j.S()).workouts[0];ok('sets with no time saved: under the day it was started',m.start===TUE&&m.items.flatMap(x=>x.sets).length===3&&m.end>m.start)}
+/* what must NOT be closed */
+{const q=his({active:{...his().active,start:SUN-40*6e4}});q.active.items[1].sets=[set(SUN-3e5)];q.active.items[0].sets=[];const g=await open(q);ok('today’s own workout stays open',!!(await g.S()).active&&/Pull A/.test(await g.txt('#p-today .bar')));
+ await g.later(5*60);await g.back();ok('also hours later the same day',!!(await g.S()).active);
+ const n=his({active:{...his().active,start:at(26,23,20)}});n.active.items[0].sets=[set(at(26,23,40),8,0)];n.active.items[1].sets=[set(at(27,0,10))];n.active.items[1].target=3;const h=await open(n,at(27,0,20));let [t,p]=await h.both();ok('training over midnight goes on',!!(await h.S()).active&&/Pull A/.test(t));ok('My Plan doesn’t call it done today',/2 of 4 sets done(?! today)/.test(p),p.slice(0,120));await h.shot('4-over-midnight');
+ await h.evaluate(()=>document.querySelector('#p-plan .focus').click());await w(400);ok('and opens that workout, not “Rest today”',/Keep training/.test(await h.txt('dialog[open]')),(await h.txt('dialog[open]')).slice(0,60));await h.tap('tab:today');
+ await h.tap('log');await h.later(8*60);await h.back();const z=await h.S();ok('left like that overnight, the open page lets go in the morning',!z.active&&/^Rest day/.test(await h.txt('#p-today')),(await h.txt('#p-today')).slice(0,60));ok('as one workout, on the evening it began',day(z.workouts[0].start)===26&&z.workouts[0].items.flatMap(x=>x.sets).length===3&&day(z.workouts[1].start)<26)}
+/* other ways back in */
+{const g=await open();const old=JSON.stringify(his().active);await g.e(`S.active=${old};S.active.start+=864e5;S.active.items.forEach(x=>x.sets.forEach(y=>y.t+=864e5));view()`);await w(300);ok('an old one arriving later (a sync) is put away too',!(await g.S()).active&&/^Rest day/.test(await g.txt('#p-today'))&&(await g.S()).workouts.length===his().workouts.length+2);
+ const q=his();q.sched=[{id:'w1',date:'2026-12-22',name:'Arms',items:[['curl',3,10]],done:true}];q.active={start:TUE,name:'Arms',sched:'w1',items:[{ex:'curl',sets:[],target:3,reps:10}],planDays:[]};const h=await open(q);ok('an old dated workout without a set doesn’t come back today',!(await h.S()).active&&/^Rest day/.test(await h.txt('#p-today')))
+ const d=await open(his(),at(22,19,20));await d.tap('finAsk');await d.later(12*60);await d.back();await d.tap('fin').catch(()=>d.e('DO.fin()'));await d.back();const z=await d.S();ok('a Finish sheet left open overnight still files it once, on its day',!z.active&&z.workouts.filter(x=>x.name==='Pull A').length===1&&day(z.workouts[0].end)===22,day(z.workouts[0].end))}
+await s.end();process.exit(errs.length?1:0);

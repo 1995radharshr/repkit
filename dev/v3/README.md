@@ -14,7 +14,7 @@
 Needs Python 3 with Pillow and numpy.
 
     mkdir -p dev/v3/app3/web && cp -r gear voice dev/v3/app3/web/
-    cd dev/v3/app3 && python3 build.py 3.2.2
+    cd dev/v3/app3 && python3 build.py 3.2.3
 
 The film pictures come out of `film/<exercise>/pack.bin` at the top of the repository (one line that says where each picture starts, then the pictures one after another). Library figures are cut from the films again.
 Then copy what is in `web/` to the top of the repository. Raise the version number for every release: `sw.js` names its copy after it, and that is how phones get the update.
@@ -26,6 +26,7 @@ Then copy what is in `web/` to the top of the repository. Raise the version numb
 ## Tests
 They run with Node, `puppeteer-core` and a headless Chromium (paths at the top of `tests/lib.mjs`).
 - `data.mjs`: old and new app read and write the same saved data. `update.mjs`: a phone going from an older version to the new one, offline included.
+- `stuck.mjs`: a workout left open on an earlier day is filed under its own day and never takes over Today. Run it with `TZ=Asia/Kolkata`.
 - `google.mjs`: Google backup from start to finish with a stand-in for Google's servers: two phones, no signal, plan edits and deletes, older versions. Give it the folders of older versions to compare.
 - `remove.mjs`: removing planned workouts (today, coming days, several, your own dated ones), putting them back, start dates and chosen days for plans, days tapped out in 3.1. `oldnew.mjs`: older versions opening what this one saves.
 - `flows.mjs`: supersets, holds, plan changes, first-run questions. `tapall.mjs`: random taps. `offline.mjs`, `films-kept.mjs`: no signal.

@@ -8,7 +8,7 @@ function mergeCloud(base,wks){const loc=S,byId=new Map();
   const wgone=mergeWorkouts(byId,loc,base,wks);
   const union=(a=[],b=[],key='id')=>{const m=new Map();[...a,...b].forEach(x=>m.set(x[key],x));return [...m.values()]};
   const newer=(base.updatedAt||0)>(loc.updatedAt||0)?base:loc;
-  const active=mergeActive(loc,base,newer,wgone),actStart=(active||{}).start;
+  const active=mergeActive(loc,base,newer,wgone,byId),actStart=(active||{}).start;
   S=Object.assign({},loc,newer,{workouts:[...byId.values()].filter(w=>w.start!==actStart).sort((a,b)=>b.start-a.start),cardio:union(loc.cardio,base.cardio),custom:union(loc.custom,base.custom),...mergePlans(loc,base,newer),sched:newer===base?union(loc.sched,base.sched):union(base.sched,loc.sched),
     ...(loc.cut||base.cut?{cut:mergeCut(loc.cut,base.cut)}:{}),streaks:union(loc.streaks,base.streaks),body:{h:newer.body?.h||loc.body?.h||0,log:union(loc.body?.log,base.body?.log,'t').sort((a,b)=>a.t-b.t)},...(Object.keys(wgone).length?{wgone}:{}),active});norm();applyCut();seePlans()}
 async function fbInit(cfg){try{

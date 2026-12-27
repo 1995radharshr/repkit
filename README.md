@@ -2,7 +2,10 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.2.2** (27 Dec 2026)
+**Version 3.2.3** (27 Dec 2026)
+
+## What's new in 3.2.3
+- **Fix: an old workout no longer takes over Today.** A workout that was never finished stayed open for days: Today and My Plan kept showing it, whatever your plan said. RepKit now closes it for you on the next day. Every set you logged goes to your history, under the day you did it, and Today follows your plan again. Training past midnight is not cut short.
 
 ## What's new in 3.2.2
 - **Fix: today can be empty.** Taking the last exercise out of today's workout used to crash Today: it kept the old workout on screen and could open blank. An emptied day is now a rest day, and the plan carries on the next training day.

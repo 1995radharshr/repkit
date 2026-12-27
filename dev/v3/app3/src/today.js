@@ -126,7 +126,7 @@ function begin(items,name,planDay){const had=todaySets().ids;if(!S.active)S.acti
  A.name=!A.name||A.name==='Workout'?name:(A.name.includes(name)?A.name:`${A.name} + ${name}`).slice(0,60);
  rebuildPB();save();U.again=false;U.rest=null;return add.length}
 function startDay(d){if(d.sched){const x=S.sched.find(y=>y.id===d.sched);if(x)x.done=true}UI.cur=null;U.grid=[];ensureAC();const own=!S.active;begin(d.items,d.name,d.planDay);if(d.sched&&own)S.active.sched=d.sched;UI.cur=0;load();keepUI();go('today');wake(true)}
-function finish(){const A=S.active;if(!A)return;stopCount();U.rest=null;
+function finish(){const A=S.active;if(!A)return;if(leftOpen(A)){hide();return go('today')}stopCount();U.rest=null;   // begun on an earlier day: putAway() files it, on its own day
  if(!A.items.some(i=>i.sets.length)){unstart();goneW(A.start);S.active=null;UI.cur=null;save();U.grid=[];today();return}
  const lastT=Math.max(...A.items.flatMap(i=>i.sets.map(s=>s.t||A.start)));A.end=Date.now()-lastT>2*36e5?lastT+6e4:Date.now();   // left open overnight: it ended with its last set
  A.items=A.items.filter(i=>i.sets.length);if(!A.name||A.name==='Workout'){A.name=wTitle(A);A.autoName=1}A.items.forEach(i=>{if(!i.done){i.done=true;i.doneAt=A.end}});S.workouts.unshift(A);

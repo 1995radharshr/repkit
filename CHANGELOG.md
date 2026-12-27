@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.3 (27 Dec 2026)
+- Fixed: a workout left open on an earlier day took over Today and My Plan until someone pressed Finish, on top of whatever the plan said, and My Plan called its sets "done today" next to a sheet that said "Rest today". When it came from a plan no longer followed, Remove wasn't offered either. It is put away by itself now, when a page is drawn or an open page comes back into view. Sets go to history under the day they were done (two days of sets become two workouts), it ends with its last set, the plan moves on if that day was its next one, and a short message says where it went. With no set logged it just closes.
+- It counts as left open when it began on an earlier day and 4 hours went by without a set, so training over midnight goes on. During that, My Plan opens the running workout under the day it began and no longer says "done today".
+- Google backup: an open copy left on another phone can't open a workout again that is already in history. The copy with more sets wins.
+- Saved data: no new fields.
+- New test `stuck.mjs`, built from the state in the bug report, and more in `google.mjs`.
+- Offline helper renamed to `repkit-3.2.3` so phones update.
+
 ## 3.2.2 (27 Dec 2026)
 - Fixed: a plan day with no exercises left crashed Today, which kept showing the old workout and opened blank after that. An emptied day is a rest day now, on Today, in My Plan and in the day's sheet, with a way to add exercises again. Its turn lasts one training day, then the plan moves on. The same goes for an empty dated workout and for following a plan before it has exercises.
 - A page that can't be drawn no longer takes the others down with it.

@@ -9,8 +9,9 @@ const paint=anim=>{if(U.k!==todayKey()){U.k=todayKey();U.again=false}settle();
 /* the engine calls view() after a sign-in or a sync; sync() reports where the last save went */
 function view(){if(U.ob&&(S.workouts.length||S.plan||S.active))obClose();if(!U.ob){if(S.active&&!S.active.items[UI.cur])UI.cur=null;U.grid=[];if(S.active&&UI.cur!=null)load();paint()}if(dlg.open&&$('#ti').textContent==='Google backup')googleSheet()}
 function sync(){if(U.tab==='me'&&!U.ob&&!dlg.open)me()}
-/* the app can stay open for days: when the date has changed, the pages are drawn again, so none of them shows yesterday as today */
-const newDay=()=>{if(U.k&&U.k!==todayKey()&&!document.hidden&&!dlg.open&&!U.ob&&!(S.active&&U.tab==='today'))redraw()};
+/* the app can stay open for days: when the date has changed, the pages are drawn again, so none of them shows yesterday as today.
+   A workout you are in the middle of is left alone, unless it was left open on an earlier day */
+const newDay=()=>{const old=leftOpen(S.active);if(U.k&&(old||U.k!==todayKey())&&!document.hidden&&!dlg.open&&!U.ob&&(old||!(S.active&&U.tab==='today')))redraw()};
 for(const [o,t] of [[document,'visibilitychange'],[window,'pageshow'],[window,'focus']])o.addEventListener(t,()=>newDay());setInterval(()=>newDay(),15e3);
 let INSTALL=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});
 const menu=o=>{$('.menu')?.classList.toggle('shut',!o);$('#pick')?.setAttribute('aria-expanded',!!o)};
