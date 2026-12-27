@@ -2,7 +2,11 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.2.1** (27 Dec 2026)
+**Version 3.2.2** (27 Dec 2026)
+
+## What's new in 3.2.2
+- **Fix: today can be empty.** Taking the last exercise out of today's workout used to crash Today: it kept the old workout on screen and could open blank. An emptied day is now a rest day, and the plan carries on the next training day.
+- **Remove what you have already logged**: a completed exercise of the workout you are in, one exercise of a finished workout, or a whole finished workout, today's or an earlier one. Best sets, the calendar and progress follow, and Undo is right there. It stays removed in Google backup too.
 
 ## What's new in 3.2.1
 - **Fix: what you remove is now gone from Today and My Plan straight away**, also in the middle of a workout. Tap Finish, then Remove, and the whole workout comes off the plan. Before, closing it left it on both pages.

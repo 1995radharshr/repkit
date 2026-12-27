@@ -14,7 +14,7 @@
 Needs Python 3 with Pillow and numpy.
 
     mkdir -p dev/v3/app3/web && cp -r gear voice dev/v3/app3/web/
-    cd dev/v3/app3 && python3 build.py 3.2.1
+    cd dev/v3/app3 && python3 build.py 3.2.2
 
 The film pictures come out of `film/<exercise>/pack.bin` at the top of the repository (one line that says where each picture starts, then the pictures one after another). Library figures are cut from the films again.
 Then copy what is in `web/` to the top of the repository. Raise the version number for every release: `sw.js` names its copy after it, and that is how phones get the update.

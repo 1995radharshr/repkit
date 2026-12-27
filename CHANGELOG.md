@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.2 (27 Dec 2026)
+- Fixed: a plan day with no exercises left crashed Today, which kept showing the old workout and opened blank after that. An emptied day is a rest day now, on Today, in My Plan and in the day's sheet, with a way to add exercises again. Its turn lasts one training day, then the plan moves on. The same goes for an empty dated workout and for following a plan before it has exercises.
+- A page that can't be drawn no longer takes the others down with it.
+- New: Remove works on what is already logged. In a workout, a completed exercise goes with its sets, after one question. On the finished page and on any earlier day (My Plan, or the calendar in Me), Remove offers each exercise and the whole workout. Undo after each. Records, best sets, going heavier, the calendar and the spreadsheet are worked out again. Removing today's finished workout also takes it off the plan for today.
+- Fixed: with Google backup, a workout finished with no signal could be replaced by the unfinished copy Google still had, and one thrown away could come back.
+- Saved data: new optional fields `wgone` ({start of a removed workout: time}), `ed` on a workout with an exercise taken out, and `plan.free`. 3.2.1 and older open them without errors and keep them, and an older version on another phone can't bring a removed workout back. Opening a backup file does.
+- New test `rmdone.mjs`, more in `google.mjs`.
+- Offline helper renamed to `repkit-3.2.2` so phones update.
+
 ## 3.2.1 (27 Dec 2026)
 - Fixed: a workout removed or closed while it was running stayed on Today and in My Plan. Finish, and today's sheet in My Plan, now offer to take it off the plan, with Undo and "Put ... back". Offered only when it is the workout the plan had for that day.
 - Fixed: taking an exercise out of a plan day didn't reach the workout already running, or dated copies of that day. Both follow now. Sets already logged stay.

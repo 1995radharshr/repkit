@@ -24,5 +24,11 @@ eng=sw(eng,"function save(){S.updatedAt=Date.now();","function save(){markPlans(
 # planned workouts you took out are joined date by date, from Google and from a backup file (src/plan.js: mergeCut and applyCut)
 cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","...(loc.cut||base.cut?{cut:mergeCut(loc.cut,base.cut)}:{}),streaks:union(loc.streaks,base.streaks),")
 cloud=sw(cloud,"norm();seePlans()}","norm();applyCut();seePlans()}")
+# workouts and exercises you removed after logging them: the latest word on each workout wins, so an older copy in Google can't bring them back
+# (src/plan.js: mergeWorkouts, mergeActive). A workout finished here is no longer replaced by the unfinished copy Google still had
+cloud=sw(cloud,"""[...(loc.workouts||[]),...wks].forEach(w=>{const k=wid(w);if(!byId.has(k)||(w.end||0)>(byId.get(k).end||0))byId.set(k,w)});""","""const wgone=mergeWorkouts(byId,loc,base,wks);""")
+cloud=sw(cloud,"const actStart=(loc.active||base.active||{}).start;","const active=mergeActive(loc,base,newer,wgone),actStart=(active||{}).start;")
+cloud=sw(cloud,"active:loc.active||base.active||null}","...(Object.keys(wgone).length?{wgone}:{}),active}")
+eng=sw(eng,"S.workouts.push(...add);","for(const w of add)if((S.wgone||{})[w.start])w.ed=Date.now();S.workouts.push(...add);")   # a backup file you open on purpose does bring them back
 eng=sw(eng,"  norm();rebuildPB();save();return add.length}","  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n  norm();rebuildPB();save();return add.length}")
 (h/'src/engine.js').write_text(eng+'\n'); (h/'src/cloud.js').write_text(cloud+'\n'); print(len(eng),len(cloud))
