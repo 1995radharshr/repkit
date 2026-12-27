@@ -218,7 +218,7 @@ function todaySets(){const k=todayKey(),ids=new Set(),days=new Set();
   for(const w of S.workouts.filter(w=>dkey(w.start)===k).concat(S.active?[S.active]:[])){w.items.forEach(i=>ids.add(i.ex));(w.planDays||[]).forEach(p=>days.add(p.id+':'+p.day))}
   return {ids,days}}
 const partsOf=w=>[...new Set(w.items.filter(i=>i.sets.length).map(i=>exBy(i.ex).part))];
-function trainedDays(part){const s=new Set();for(const w of allW()){if(part&&part!=='Any'&&!partsOf(w).includes(part))continue;if(w.items.some(i=>i.sets.length))s.add(dkey(w.start))}return s}
+function trainedDays(part){const s=new Set();for(const w of allW()){if(part&&part!=='Any'&&!partsOf(w).includes(part))continue;if(w.yoga||w.items.some(i=>i.sets.length))s.add(dkey(w.start))}return s}
 /* a streak is either daily (train every day) or weekly (train N days in each Mon–Sun week) */
 function planById(id){return PLANS.find(p=>p.id===id)||S.plans.find(p=>p.id===id)}
 const estMins=items=>Math.max(10,Math.round(items.reduce((a,i)=>a+(i[1]||defSets()),0)*2.5/5)*5);
@@ -306,6 +306,7 @@ function dl(name,text,type){if(window.claude?.use){window.claude.use('downloads'
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function csvOf(){const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},rows=[['date','time','workout','exercise','set','type','weight','unit','reps','seconds','note']];
   for(const w of [...S.workouts].sort((a,b)=>a.start-b.start))for(const it of w.items){const ex=exBy(it.ex);it.sets.forEach((s,i)=>rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),ex.name,i+1,{w:'warm-up',d:'drop',f:'failure'}[s.type]||'normal',s.w?r1(show(kg(s.w,s.u))):'',s.w?S.unit:'',s.r||'',s.s||'',i===0?(it.unote||''):'']))}
+  for(const w of S.workouts)if(w.yoga)rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),'Yoga',1,'normal','','','',w.yoga.mins*60,'']);
   return rows.map(r=>r.map(q).join(',')).join('\n')}
 /* restore merges: workouts, custom exercises, plans and body-weight entries that aren't here yet are added; nothing is removed */
 function restoreFrom(j){const d=j&&j.data?j.data:j;if(!d||!Array.isArray(d.workouts))throw new Error('Not a RepKit backup');

@@ -1,0 +1,66 @@
+// 3.3.0: the two lean build plans, the yoga day, the walk after the weights and the lighter first weeks.
+// TZ=Asia/Kolkata node tests/lean.mjs [folder for pictures] [w] [h]
+import {start,w,ok,errs} from './lib.mjs';import {state} from './state.mjs';import fs from 'fs';import path from 'path';
+const out=process.argv[2]&&process.argv[2]!=='-'?process.argv[2]:'',W=+(process.argv[3]||393),H=+(process.argv[4]||735);if(out)fs.mkdirSync(out,{recursive:true});
+const at=(k,h=18,m=0)=>{const [y,o,d]=k.split('-').map(Number);return new Date(y,o-1,d,h,m).getTime()};
+const clock=`(()=>{const R=Date,o=()=>+localStorage.getItem('test-clock')||0;window.Date=class extends R{constructor(...a){a.length?super(...a):super(R.now()+o())}static now(){return R.now()+o()}}})()`;
+const s=await start('lean'+W);
+async function open(st,now){const x=await s.b.createBrowserContext(),g=await x.newPage();g.on('pageerror',e=>errs.push(e.message));g.on('console',m=>{if(m.type()==='error'&&!/Failed to load/.test(m.text()))errs.push(m.text().slice(0,200))});await g.setViewport({width:W,height:H,isMobile:true,hasTouch:true,deviceScaleFactor:out?2:1});
+ await g.evaluateOnNewDocument((s,n,c)=>{if(!localStorage.getItem('test-clock'))localStorage.setItem('test-clock',n-Date.now());if(!localStorage.getItem('repkit'))localStorage.setItem('repkit',s);(0,eval)(c)},JSON.stringify(st),now,clock);await g.goto(s.url);await w(400);
+ g.e=c=>g.evaluate(c=>window.__e(c),c);g.tap=async(d,ms=350)=>{await g.evaluate(d=>{const l=[...document.querySelectorAll(`[data-do="${d}"],[data-tab="${d}"]`)],e=l.find(x=>x.offsetParent)||l[0];if(!e)throw Error('nothing to tap: '+d);e.click()},d);await w(ms)};
+ g.txt=q=>g.evaluate(q=>[...document.querySelectorAll(q)].map(e=>e.innerText.replace(/\s+/g,' ').trim()).join(' | '),q);g.S=async()=>JSON.parse(await g.evaluate(()=>localStorage.getItem('repkit')));
+ g.to=async(k,h=18)=>{await g.evaluate(t=>localStorage.setItem('test-clock',t-(performance.timeOrigin+performance.now())),at(k,h));await g.reload();await w(400)};
+ g.shot=async n=>{if(out){await w(600);await g.screenshot({path:path.join(out,n+'.png')})}};
+ g.ag=n=>g.e(`JSON.stringify(Object.entries(agenda(${n})).map(([k,d])=>[k,d&&d.name,d?d.items.map(x=>x[1]).join(''):'']))`).then(JSON.parse);
+ // every set of the day, logged for real through the same button's code
+ g.train=async()=>{await g.tap('start');for(let i=0;i<60&&(await g.e('!!S.active'));i++){await g.e('U.rest?advance():log()');}await w(300)};return g}
+const SUN='2026-12-27',MON='2026-12-28';
+const base=()=>{const q=state({now:at(SUN,12)});return q};
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+/* the plan he has now: nothing about it moves */
+{const st=base(),g=await open(st,at(SUN,12)),q=await g.S();ok('6 Day PPL, its place and history are untouched on opening',same(q.plan,st.plan)&&same(q.workouts,st.workouts)&&same(q.plans,st.plans)&&(await g.e('planById("six").days.length'))===6);
+ const a=await g.ag(8);ok('its week is the same: full sets, no light weeks',a.filter(x=>x[1]).length===6&&a[1][2].startsWith('333')&&!a[0][1],JSON.stringify(a));ok('quick workouts are the same',(await g.e('QUICK.push.items[0][0]+QUICK.upper.items[0][0]+QUICK.full.items[0][0]+QUICK.arms.items[0][0]'))==='benchbenchsquatbbcurl');
+ await g.tap('plan');await g.tap('plans',500);await g.shot('01-plans');const t=await g.txt('dialog[open]');ok('both plans are in the list',/Lean build, mixed week/.test(t)&&/Lean build, six days/.test(t));
+ for(const [id,n] of [['leanmix',70],['leansix',80]])ok(id+' has its sets, and every exercise exists with a figure',(await g.e(`(()=>{const p=planById('${id}');return p.days.flatMap(d=>d.items).reduce((a,x)=>a+x[1],0)+':'+p.days.flatMap(d=>d.items).every(x=>LIB.some(e=>e.id===x[0])&&FILM.includes(x[0]))+':'+p.days.length})()`))===`${n}:true:6`);
+ ok('the yoga moves all exist, with a voice line',await g.e(`FLOW.every(([id])=>WU.moves[id])`));}
+/* mixed week, from Monday, day by day for three weeks */
+{const st=base();st.plans=[{id:'pown',name:'Mine',days:[{name:'A',items:[['bench',3,10]]}]}];const g=await open(st,at(SUN,20));await g.tap('plan');await g.tap('plans');await g.tap('planSheet:leanmix',500);await g.shot('02-mixed');await g.tap('dayEdit:leanmix:5',500);await g.shot('03-yoga-in-plan');ok('yoga day in the plan lists its moves, not “Add an exercise”',/Cat-cow/.test(await g.txt('dialog[open]'))&&!/Add an exercise/.test(await g.txt('dialog[open]')));await g.tap('back');
+ await g.tap('when:leanmix',500);await g.tap('whenK:'+MON,400);await g.shot('04-when');ok('it says the first weeks are lighter',/first two weeks are lighter, with fewer sets/.test(await g.txt('dialog[open]')));await g.tap('whenGo',500);
+ let q=await g.S();ok('waits until Monday; today’s plan carries on',q.plan.id==='six'&&q.queue.id==='leanmix'&&q.queue.start===MON);
+ let a=await g.ag(23);const names=a.filter(x=>x[1]).slice(0,6).map(x=>x[1]).join(' ');ok('Monday to Saturday in order, Sunday free',names==='Push Pull Legs Core Full body Yoga'&&!a[7][1]&&a[8][1]==='Push',names);
+ ok('first week 2 sets, second 3 3 2 2, third full',a[1][2]==='222222'&&a[8][2]==='332222'&&a[15][2]==='333322'&&a[3][2]==='22222'&&a[17][2]==='43334',[a[1],a[8],a[15]].join('/'));await g.shot('05-my-plan');
+ const order=['Push','Pull','Legs','Core','Full body','Yoga'];let k=MON;
+ for(let wk=0;wk<3;wk++)for(let d=0;d<7;d++,k=await g.e(`addDays('${k}',1)`)){await g.to(k);const t=await g.txt('#p-today');
+  if(d===6){ok(`${k} rest`,/Rest day/.test(t),t.slice(0,60));continue}
+  const n=order[d];if(!t.includes(n==='Full body'||n==='Yoga'?n:n+' day')){ok(`${k} is ${n}`,false,t.slice(0,80));continue}
+  if(wk===0){await g.shot('1'+d+'-'+n.replace(' ',''))}
+  if(n==='Yoga'){if(wk===0){await g.tap('start',500);await g.shot('20-yoga-on');ok('the guided flow opens',/Easy breathing/.test(await g.txt('dialog[open]'))&&/Finish here/.test(await g.txt('dialog[open]')));
+     await g.tap('wuNext',200);await g.tap('wuNext',200);await g.reload();await w(400);ok('closing the app keeps the place',/Carry on/.test(await g.txt('#act')),await g.txt('#act'));await g.tap('start',500);ok('and carries on at the third move',/Open-book rotations, first side/.test(await g.txt('dialog[open]')),(await g.txt('dialog[open]')).slice(0,60));
+     await g.e('WP.el=1799;WP.i=WP.steps.length-1;WP.left=.3');for(let i=0;i<40&&!(await g.S()).workouts[0].yoga;i++)await w(250);await w(600)}
+    else if(wk===1){await g.tap('yogaOwn',400);await g.tap('ym:5',300);await g.shot('22-own');await g.tap('yogaAdd',600)}else{await g.tap('start',500);await g.e('WP.el=600');await g.tap('yogaEnd',600)}
+    q=await g.S();const y=q.workouts[0];ok(`${k} yoga saved, ${y.yoga&&y.yoga.mins} min, plan moves on`,y.name==='Yoga'&&y.yoga.mins===[30,50,10][wk]&&y.items.length===0&&q.plan.next===0&&/Yoga is done/.test(await g.txt('#p-today')),JSON.stringify(y));if(wk===0){await g.shot('21-yoga-done');await g.tap('plan');await g.shot('23-week');ok('My Plan counts six done',/^6 done|6 done, 0 to go/.test((await g.txt('#p-plan')).trim()),(await g.txt('#p-plan')).slice(0,60));await g.tap('day:'+k,500);await g.shot('24-yoga-sheet');ok('the day opens as yoga',/30 minutes of yoga/.test(await g.txt('dialog[open]'))&&!/Open it again/.test(await g.txt('dialog[open]')))}continue}
+  await g.train();q=await g.S();const L=q.workouts[0];const sets=L.items.map(x=>x.sets.length).join('');
+  const want={Push:['222222','332222','333322'],Pull:['22222','33222','33333'],Legs:['22222','43222','43334'],Core:['22','33','33'],'Full body':['222222','332222','333322']}[n][wk];
+  ok(`${k} ${n} finished with ${want}`,L.name===n&&sets===want&&!q.active&&q.plan.next===(d+1)%6,L.name+' '+sets+' next '+q.plan.next);
+  if(wk===0){const f=await g.txt('#p-today');ok('the walk is offered',n==='Core'?/40 minutes at 5 to 8%/.test(f):/10 to 15 minutes/.test(f),f.slice(0,200));await g.shot('3'+d+'-done-'+n.replace(' ',''));await g.tap(`walkAdd:incline:${n==='Core'?40:15}`,300);q=await g.S();ok('one tap adds it, and the card goes',q.cardio.at(-1).type==='incline'&&!/Now the/.test(await g.txt('#p-today')))}
+  else if(wk===1&&d===0){await g.tap('walkGo:incline:15',500);ok('timed live',(await g.S()).cardioLive?.type==='incline');await g.tap('cardioStop',500);ok('and saved',!(await g.S()).cardioLive&&(await g.S()).cardio.at(-1).type==='incline')}}
+ q=await g.S();ok('old history is still all there',same(q.workouts.slice(-st.workouts.length),st.workouts));ok('his own plans too',same(q.plans.map(p=>p.id),['pown']));
+ const pr=await g.e(`JSON.stringify(agenda(9))`).then(JSON.parse),L=await g.e(`JSON.stringify(nextHint({ex:'incdb',rng:'8–12',reps:12}))`);ok('auto progression has moved the weight on',JSON.parse(L).w>=10,L);
+ const csv=await g.e('csvOf()');ok('the spreadsheet has the yoga days',(csv.match(/,Yoga,Yoga,/g)||[]).length===3);ok('the calendar counts them',await g.e(`trainedDays().has('2027-01-02')`));
+ const n0=q.workouts.length;await g.e(`localStorage.setItem('bk',JSON.stringify({app:'RepKit',data:S}))`);await g.e(`S.workouts=S.workouts.filter(x=>!x.yoga);restoreFrom(JSON.parse(localStorage.getItem('bk')))`);ok('a backup brings yoga back',(await g.S()).workouts.length===n0);
+ await g.tap('me');await g.shot('40-me')}
+/* six days: 4, then 5, then 6 */
+{const g=await open(base(),at(MON,9));await g.tap('plan');await g.tap('plans');await g.tap('planSheet:leansix',500);await g.shot('50-six');await g.tap('when:leansix',500);ok('4 days, then 5',/with 4 days, then 5/.test(await g.txt('dialog[open]')));await g.shot('51-when');await g.tap('whenGo',500);const a=await g.ag(21);const got=a.map(x=>x[1]||'-').join(',');
+ ok('Mon Tue Thu Sat, then Mon Tue Wed Fri Sat, then all six',got==='Push A,Pull A,-,Legs A,-,Push B,-,Pull B,Legs B,Push A,-,Pull A,Legs A,-,Push B,Pull B,Legs B,Push A,Pull A,Legs A,-',got);ok('and the sets build up',a[0][2]==='2222'&&a[7][2]==='33222'&&a[14][2]==='3332',[a[0],a[7],a[14]].join('/'));
+ let k=MON,done=[];for(let d=0;d<21;d++,k=await g.e(`addDays('${k}',1)`)){await g.to(k);const t=await g.txt('#p-today');if(/Rest day/.test(t)){done.push('-');continue}if(d===0)await g.shot('52-today');await g.train();const q=await g.S();done.push(q.workouts[0].name)}ok('trained through, it runs exactly like that',done.join(',')===got,done.join(','));
+ const q=await g.S();ok('stepping up works with its kettlebells',q.workouts.some(x=>x.items.some(i=>i.ex==='stepup')))}
+/* starting midweek, and other training days */
+{const g=await open(base(),at('2026-12-30',9));await g.e(`DO.follow('leansix')`);await w(200);const a=(await g.ag(14)).map(x=>x[1]?1:0).join('');ok('started on a Wednesday: that day counts, 4 in the first seven, 5 in the next',a.slice(0,7).split('1').length===5&&a[0]==='1'&&a.slice(7).split('1').length===6,a);await g.e(`DO.follow('leansix',todayKey(),[0,2,4])`);ok('on three days a week it just uses those',(await g.ag(7)).filter(x=>x[1]).length===3);await g.e(`DO.follow('leansix',todayKey(),[0,1,2,3,4,5,6])`);ok('on seven, still 4 to begin with',(await g.ag(7)).filter(x=>x[1]).length===4)}
+/* remove, undo, put back, change, own copy */
+{const g=await open(base(),at('2027-01-02',9));await g.e(`DO.follow('leanmix')`);await g.e('S.plan.next=5;S.plan.start="2026-12-28";save()');await g.reload();await w(400);ok('Saturday: yoga',/^Change Yoga About 30 slow minutes/.test(await g.txt('#p-today')),(await g.txt('#p-today')).slice(0,80));
+ await g.tap('otherDay',500);await g.shot('60-change');ok('Change offers rest, remove and other days',/Rest today/.test(await g.txt('dialog[open]'))&&/Remove yoga/.test(await g.txt('dialog[open]')));await g.tap('cutDay:2027-01-02',500);ok('removed: a rest day, Push is next',/Rest day You removed yoga/.test(await g.txt('#p-today'))&&/Push is next/.test(await g.txt('#p-today')),(await g.txt('#p-today')).slice(0,90));await g.tap('uncut:2027-01-02',400);ok('and put back',/slow minutes/.test(await g.txt('#p-today')));
+ await g.tap('yogaOwn',400);await g.tap('yogaAdd',500);await g.tap('rmWhole:'+(await g.S()).workouts[0].start,400);let q=await g.S();ok('a finished yoga can be removed',!q.workouts.some(x=>x.yoga)&&/Rest day/.test(await g.txt('#p-today')),(await g.txt('#p-today')).slice(0,60));await g.tap('undo',400);ok('and undone',(await g.S()).workouts.some(x=>x.yoga)&&/Yoga is done/.test(await g.txt('#p-today')));await g.e('reopen()');ok('it doesn’t open as a lifting workout',!(await g.S()).active);
+ await g.to('2027-01-04',9);await g.tap('plan');await g.tap('day:2027-01-09',500);ok('a coming yoga day can be done today',/Do it today/.test(await g.txt('dialog[open]')));await g.tap('close').catch(()=>g.e('hide()'));
+ await g.e(`DO.rmItem('leanmix',0,1)`);await w(300);q=await g.S();const p=q.plans.at(-1);ok('changing it makes your own copy that keeps yoga, walk and light weeks',q.plan.id===p.id&&p.ramp.length===2&&p.days[5].yoga.length>10&&p.days[3].cardio[1]===40&&p.days[0].items.length===5&&q.plan.start==='2026-12-28');ok('and it still runs in the second week',(await g.ag(6)).map(x=>x[1]+x[2]).join()==='Push33222,Pull33222,Legs43222,Core33,Full body332222,Yoga',(await g.ag(6)).map(x=>x[1]+x[2]).join());
+ await g.reload();await w(300);ok('a yoga day missed waits for the next training day',!!(await g.e('hasWork(planById(S.plan.id).days[5])')));}
+await s.end();process.exit(errs.length?1:0);

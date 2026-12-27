@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.3.0 (27 Dec 2026)
+- New: two ready-made plans, `leanmix` ("Lean build, mixed week", 70 sets: push, pull, legs, core with a 40 minute walk, full body, yoga) and `leansix` ("Lean build, six days", 80 sets: push, pull, legs, twice). Rep ranges, first weights, weight steps and rest times are set per exercise. The 6 Day PPL and all other plans are unchanged.
+- New: a plan can have `ramp`, one entry a week from its start date: how many sets each exercise gets, which training days are used, and one line for Today. Used by both plans for their first two weeks. Changing such a plan makes your own copy that keeps it.
+- New: a yoga day. The plan day has `yoga` and no exercises; it runs in the guided stretch player with the recorded voice, picks up where it was closed on the same day, or takes the minutes of your own class. It is saved in `workouts` as {name:'Yoga', items:[], yoga:{mins}}, counts in the calendar and in the spreadsheet, and can be removed with Undo.
+- New: a plan day can have `cardio`, the walk after the weights. The finished page offers "Time it live" and "Add"; it is saved as ordinary cardio. New kind of cardio: incline walk.
+- An exercise that can be done with a dumbbell or a cable shows the cable when the plan's note says so.
+- Saved data: only the optional `yoga` field above. 3.2.3 and 2.1.0 open and keep it without errors, and see a yoga day as a rest day.
+- New test `lean.mjs`: each plan followed day by day for three weeks, every kind of day finished, removed, undone and reopened. `oldnew.mjs` and `tapall.mjs` cover the new plans too.
+- Offline helper renamed to `repkit-3.3.0` so phones update.
+
 ## 3.2.3 (27 Dec 2026)
 - Fixed: a workout left open on an earlier day took over Today and My Plan until someone pressed Finish, on top of whatever the plan said, and My Plan called its sets "done today" next to a sheet that said "Rest today". When it came from a plan no longer followed, Remove wasn't offered either. It is put away by itself now, when a page is drawn or an open page comes back into view. Sets go to history under the day they were done (two days of sets become two workouts), it ends with its last set, the plan moves on if that day was its next one, and a short message says where it went. With no set logged it just closes.
 - It counts as left open when it began on an earlier day and 4 hours went by without a set, so training over midnight goes on. During that, My Plan opens the running workout under the day it began and no longer says "done today".

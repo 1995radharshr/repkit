@@ -5,7 +5,7 @@
 ## Folders
 - `app3/build.py`: builds the site into `app3/web/`. It joins the parts below into one `index.html` and writes `sw.js`, the films, figures and icons.
 - `app3/engine.py`: lifts the logic out of `app3/from-2.1.0/app.js` into `src/engine.js` and `src/cloud.js`. Don't edit those two by hand.
-- `app3/src/`: `gear.js` (equipment pictures and number wheels), `today.js`, `count.js` (voice counting), `plan.js`, `me.js`, `sheet.js` (sheets and the exercise library), `onboard.js` (first-run questions), `main.js` (taps and start), `app.css`, `shell.html` (page skeleton), `sw.js` (offline helper).
+- `app3/src/`: `lean.js` (the two lean build plans, yoga day, walk and lighter first weeks), `gear.js` (equipment pictures and number wheels), `today.js`, `count.js` (voice counting), `plan.js`, `me.js`, `sheet.js` (sheets and the exercise library), `onboard.js` (first-run questions), `main.js` (taps and start), `app.css`, `shell.html` (page skeleton), `sw.js` (offline helper).
 - `three-pages/style.css`, `onboarding/onboarding.css`: colours, type and layout. `three-pages/index.src.html` is where the tab bar and the sheet come from.
 - `explainer-film/web/film.js`: the player for the 3D films. `explainer-film/films/<exercise>/film.json`: each film's words and views. `low.json`: mistakes that happen at the start of the pull.
 - `app3/pictures.py`, `app3/icons.py`: made the equipment pictures and icons from Blender renders. The renders themselves aren't kept here; the finished pictures are in `gear/` and `icons/` at the top of the repository.
@@ -14,7 +14,7 @@
 Needs Python 3 with Pillow and numpy.
 
     mkdir -p dev/v3/app3/web && cp -r gear voice dev/v3/app3/web/
-    cd dev/v3/app3 && python3 build.py 3.2.3
+    cd dev/v3/app3 && python3 build.py 3.3.0
 
 The film pictures come out of `film/<exercise>/pack.bin` at the top of the repository (one line that says where each picture starts, then the pictures one after another). Library figures are cut from the films again.
 Then copy what is in `web/` to the top of the repository. Raise the version number for every release: `sw.js` names its copy after it, and that is how phones get the update.

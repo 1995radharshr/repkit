@@ -27,6 +27,7 @@ function roll(e,t,up){if(!e||e.textContent===String(t))return;e.textContent=t;if
    p: the picture used when there is no load; base: what the empty bar weighs */
 function gearOf(ex,o={}){const q=(ex.equip||'').toLowerCase(),nt=o.note||'';
  if(isBW(ex)||ex.kind==='bw')return{t:'bw',p:/pull-up bar|rings/.test(q)?'pull':/dip bars|parallettes/.test(q)?'dip':/bench|box|step|chair|ghd/.test(q)?'bench':'mat'};
+ if(/^cable/i.test(nt))return{t:'stack'};   // the plan says which of two ways: an exercise done with a dumbbell or a cable
  if(/kettlebell/.test(q)&&!/dumbbell/.test(q))return{t:'kb'};
  if(/per side/i.test(nt))return{t:'bar',base:0,side:1};
  if(/dumbbell|plate/.test(q)&&!/barbell/.test(q))return{t:'db'};

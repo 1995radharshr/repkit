@@ -2,7 +2,13 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.2.3** (27 Dec 2026)
+**Version 3.3.0** (27 Dec 2026)
+
+## What's new in 3.3
+- **Two new plans for a lean build.** "Lean build, mixed week" has push, pull, legs, core, full body and yoga. "Lean build, six days" has push, pull and legs twice, in shorter sessions. Find them in My Plan, See all plans. The plan you are on carries on until you follow another one.
+- **Lighter first weeks, built in.** Both start with 2 sets of each exercise and work up to the full amount in the third week. The six-day plan also starts with 4 days, then 5, then 6. Today says how hard to go.
+- **Yoga day.** About 30 minutes of guided stretching with the voice, or log your own class. It counts as a day trained.
+- **The walk after the weights.** When a workout ends with an incline walk, the finished page offers to time it or add it in one tap.
 
 ## What's new in 3.2.3
 - **Fix: an old workout no longer takes over Today.** A workout that was never finished stayed open for days: Today and My Plan kept showing it, whatever your plan said. RepKit now closes it for you on the next day. Every set you logged goes to your history, under the day you did it, and Today follows your plan again. Training past midnight is not cut short.

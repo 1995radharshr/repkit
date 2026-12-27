@@ -31,4 +31,7 @@ cloud=sw(cloud,"const actStart=(loc.active||base.active||{}).start;","const acti
 cloud=sw(cloud,"active:loc.active||base.active||null}","...(Object.keys(wgone).length?{wgone}:{}),active}")
 eng=sw(eng,"S.workouts.push(...add);","for(const w of add)if((S.wgone||{})[w.start])w.ed=Date.now();S.workouts.push(...add);")   # a backup file you open on purpose does bring them back
 eng=sw(eng,"  norm();rebuildPB();save();return add.length}","  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n  norm();rebuildPB();save();return add.length}")
+# a finished yoga day has no exercises but still counts as a day trained, and goes into the spreadsheet (src/lean.js)
+eng=sw(eng,"if(w.items.some(i=>i.sets.length))s.add(dkey(w.start))}return s}","if(w.yoga||w.items.some(i=>i.sets.length))s.add(dkey(w.start))}return s}")
+eng=sw(eng,"i===0?(it.unote||''):'']))}","i===0?(it.unote||''):'']))}\n  for(const w of S.workouts)if(w.yoga)rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),'Yoga',1,'normal','','','',w.yoga.mins*60,'']);")
 (h/'src/engine.js').write_text(eng+'\n'); (h/'src/cloud.js').write_text(cloud+'\n'); print(len(eng),len(cloud))
