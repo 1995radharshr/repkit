@@ -79,4 +79,4 @@ function yogaDone(w){const pl=weekPlates(U.fresh),cd=cardioOn(todayKey());
  <div class="sec"><ul class="group">${kitRow('cardio','Add cardio',cd.length?cd.reduce((a,c)=>a+c.mins,0)+' min':'')}${kitRow('again','Train something else')}</ul><div class="caps"><button class="cap" data-do="rmWhole:${w.start}">Remove</button></div></div>`;
  act('<button class="go" data-do="tab:plan">See my week</button>')}
 /* what a finished workout came to, in a few words */
-const doneLine=w=>w.yoga?`${many(w.yoga.mins,'minute')} of yoga`:`${many(w.items.reduce((a,x)=>a+x.sets.length,0),'set')} in ${many(Math.max(1,Math.round((w.end-w.start)/6e4)),'minute')}${vol(w)?`, ${Math.round(show(vol(w))).toLocaleString('en')} ${S.unit} lifted`:''}`;
+const doneLine=w=>w.yoga?`${many(w.yoga.mins,'minute')} of yoga`:`${many(setsDone(w),'set')} in ${many(Math.max(1,Math.round((w.end-w.start)/6e4)),'minute')}${vol(w)?`, ${Math.round(show(vol(w))).toLocaleString('en')} ${S.unit} lifted`:''}`;

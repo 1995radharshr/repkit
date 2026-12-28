@@ -253,17 +253,17 @@ function topReps(it){const s=String(it.rng||''),m=s.match(/(\d+)\s*[–-]\s*(\d+
    Every target is only a pre-filled number: type over it and your number is what gets logged. */
 const progOn=()=>S.cfg.prog!==false;
 function workSessions(id,n){const out=[];for(const w of S.workouts){const it=w.items.find(x=>x.ex===id&&x.sets.length);
-  if(it){const s=it.sets.filter(x=>x.type!=='w'&&x.type!=='d');if(s.length)out.push(s);if(out.length>=n)break}}return out}
+  if(it){const s=it.sets.filter(x=>x.type!=='w'&&x.type!=='d'&&!x.b);s.top=it.sets.some(x=>x.b);if(s.length)out.push(s);if(out.length>=n)break}}return out}
 function repRange(it){const s=String(it.rng||''),m=s.match(/(\d+)\s*[–-]\s*(\d+)/);if(m)return [+m[1],+m[2]];
   const one=s.match(/^\s*(\d+)/);if(one)return [+one[1],+one[1]];const r=it.reps||S.cfg.reps||10;return [r,r]}
-function nextHint(it){if(!progOn())return null;const ex=exBy(it.ex),[last,before]=workSessions(it.ex,2);if(!last||last.length<2)return null;  // one set is too little to judge; repeat last time
+function nextHint(it){if(!progOn())return null;const ex=exBy(it.ex),[last,before]=workSessions(it.ex,2);if(!last||last.length<2&&!last.top)return null;  // one set is too little to judge; repeat last time
   const [lo,hi]=repRange(it),u=S.unit;
   if(ex.kind==='hold'){const lowS=Math.min(...last.map(s=>s.s||0));
     return lowS>=hi?{r:lowS+5,txt:`You held ${lowS} s on every set. Try ${lowS+5} s.`}:{r:hi,txt:`Aim to hold ${hi} s on every set.`}}
   const reps=last.map(s=>s.r||0),low=Math.min(...reps),wt=Math.max(...last.map(s=>s.w?kg(s.w,s.u):0));
   if(!(wt>0)){const r=low>=lo?low+1:lo;return {r,txt:low>=lo?`You got ${low}+ on every set. Aim for ${r} reps.`:`Aim for ${r} reps on every set.`}}
   const step=u==='kg'?(it.step||2.5):5,cur=r1(show(wt));
-  if(low>=hi){const nw=r1(cur+step);return {w:nw,r:lo,txt:`You hit ${hi} on every set last time. Try ${nw} ${u} for ${lo} reps.`}}
+  if(low>=hi&&!(last.top&&styleOf(it.ex)!=='top')){const nw=r1(cur+step);return {w:nw,r:lo,txt:`You hit ${hi} on every set last time. Try ${nw} ${u} for ${lo} reps.`}}
   if(low<lo){const wb=before?Math.max(...before.map(s=>s.w?kg(s.w,s.u):0)):0,missedBefore=before&&Math.min(...before.map(s=>s.r||0))<lo&&wb>=wt;
     if(missedBefore&&cur-step>0){const nw=r1(cur-step);return {w:nw,r:lo,txt:`Short of ${lo} reps two sessions running. Drop to ${nw} ${u} and build back up.`}}
     return {w:cur,r:lo,txt:`Stay at ${cur} ${u} and aim for ${lo} reps on every set.`}}
@@ -282,7 +282,7 @@ const MS=[
   ['back','Comeback',s=>s.back,'Back after two weeks off'],['six','Six-day week',s=>s.six,'Six training days in one week']];
 function msReplay(){const ws=[...S.workouts].sort((a,b)=>a.start-b.start),st={w:0,sets:0,kg:0,rec:0,gw:0,early:0,late:0,back:0,six:0},got={},days={},goal=weekGoal();let prev=0;
   for(const w of ws){st.w++;
-    for(const it of w.items)for(const s of it.sets){st.sets++;if(s.r&&s.w)st.kg+=kg(s.w,s.u)*s.r}
+    for(const it of w.items)for(const s of it.sets){if(!s.dr)st.sets++;if(s.r&&s.w)st.kg+=kg(s.w,s.u)*s.r}
     st.rec=PBLOG.filter(l=>l.date<=(w.end||w.start)+5000).length;
     const h=new Date(w.start).getHours();if(h<7)st.early=1;if(h>=21)st.late=1;if(prev&&w.start-prev>14*864e5)st.back=1;prev=w.start;
     const k=dkey(w.start),wk=weekStart(k);days[wk]=days[wk]||new Set();days[wk].add(k);if(days[wk].size>=6)st.six=1;
@@ -296,7 +296,7 @@ function goalWeeks(){const goal=weekGoal(),c={};trainedDays().forEach(k=>{const 
 
 /* ---- monthly recap ---- */
 function recapOf(y,m){const pre=`${y}-${pad(m+1)}`,ws=allW().filter(w=>dkey(w.start).startsWith(pre));if(!ws.length)return null;
-  let sets=0,vol=0;const parts={};for(const w of ws)for(const it of w.items){const p=exBy(it.ex).part;for(const s of it.sets){sets++;parts[p]=(parts[p]||0)+1;if(s.r&&s.w)vol+=kg(s.w,s.u)*s.r}}
+  let sets=0,vol=0;const parts={};for(const w of ws)for(const it of w.items){const p=exBy(it.ex).part;for(const s of it.sets){if(!s.dr){sets++;parts[p]=(parts[p]||0)+1}if(s.r&&s.w)vol+=kg(s.w,s.u)*s.r}}
   const recs=PBLOG.filter(l=>dkey(l.date).startsWith(pre)),top=Object.entries(parts).sort((a,b)=>b[1]-a[1])[0];
   const lvl={};recs.forEach(l=>lvl[l.id]=(lvl[l.id]||0)+1);const best=Object.entries(lvl).sort((a,b)=>b[1]-a[1])[0];
   return {name:new Date(y,m,1).toLocaleDateString(undefined,{month:'long'}),ws:ws.length,days:new Set(ws.map(w=>dkey(w.start))).size,sets,vol,recs:recs.length,top:top&&top[0],best:best&&exBy(best[0]).name}}
@@ -305,7 +305,7 @@ function msIn(w){const got=msReplay();return MS.filter(([id])=>got[id]===w.start
 function dl(name,text,type){if(window.claude?.use){window.claude.use('downloads').then(d=>d?d.save({filename:name,data:new Blob([text],{type})}):Promise.reject()).catch(()=>toast('That file was not saved'));return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function csvOf(){const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},rows=[['date','time','workout','exercise','set','type','weight','unit','reps','seconds','note']];
-  for(const w of [...S.workouts].sort((a,b)=>a.start-b.start))for(const it of w.items){const ex=exBy(it.ex);it.sets.forEach((s,i)=>rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),ex.name,i+1,{w:'warm-up',d:'drop',f:'failure'}[s.type]||'normal',s.w?r1(show(kg(s.w,s.u))):'',s.w?S.unit:'',s.r||'',s.s||'',i===0?(it.unote||''):'']))}
+  for(const w of [...S.workouts].sort((a,b)=>a.start-b.start))for(const it of w.items){const ex=exBy(it.ex);it.sets.forEach((s,i)=>rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),ex.name,i+1,csvType(it,s),s.w?r1(show(kg(s.w,s.u))):'',s.w?S.unit:'',s.r||'',s.s||'',i===0?(it.unote||''):'']))}
   for(const w of S.workouts)if(w.yoga)rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),'Yoga',1,'normal','','','',w.yoga.mins*60,'']);
   return rows.map(r=>r.map(q).join(',')).join('\n')}
 /* restore merges: workouts, custom exercises, plans and body-weight entries that aren't here yet are added; nothing is removed */
@@ -315,6 +315,7 @@ function restoreFrom(j){const d=j&&j.data?j.data:j;if(!d||!Array.isArray(d.worko
   const pids=new Set(S.plans.map(p=>p.id));(d.plans||[]).forEach(p=>{if(p&&p.id&&!pids.has(p.id))S.plans.push(p)});
   if(d.body&&Array.isArray(d.body.log)){const bk=l=>l.d??l.t,ts=new Set(S.body.log.map(bk));d.body.log.forEach(l=>{if(l&&!ts.has(bk(l)))S.body.log.push(l)});S.body.log.sort((a,b)=>bk(a)-bk(b));if(!S.body.h&&d.body.h)S.body.h=d.body.h}
   if(d.cut)S.cut=mergeCut(S.cut,d.cut);
+  if(d.style)S.style=mergeStyle(S.style,d.style);
   norm();rebuildPB();save();return add.length}
 /* install on the home screen: the browser's own prompt where it offers one, plain steps where it doesn't (iPhone) */
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;

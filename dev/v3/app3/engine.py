@@ -34,4 +34,14 @@ eng=sw(eng,"  norm();rebuildPB();save();return add.length}","  if(d.cut)S.cut=me
 # a finished yoga day has no exercises but still counts as a day trained, and goes into the spreadsheet (src/lean.js)
 eng=sw(eng,"if(w.items.some(i=>i.sets.length))s.add(dkey(w.start))}return s}","if(w.yoga||w.items.some(i=>i.sets.length))s.add(dkey(w.start))}return s}")
 eng=sw(eng,"i===0?(it.unote||''):'']))}","i===0?(it.unote||''):'']))}\n  for(const w of S.workouts)if(w.yoga)rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),'Yoga',1,'normal','','','',w.yoga.mins*60,'']);")
+# a top set with lighter sets after it, and a drop at the end (src/sets.js). Only the top set decides when to go heavier, so one is enough to judge
+# by; back on normal sets, its weight stays for one session. A drop is part of the set before it, so it isn't counted as one more
+eng=sw(eng,"const s=it.sets.filter(x=>x.type!=='w'&&x.type!=='d');if(s.length)out.push(s)","const s=it.sets.filter(x=>x.type!=='w'&&x.type!=='d'&&!x.b);s.top=it.sets.some(x=>x.b);if(s.length)out.push(s)")
+eng=sw(eng,"if(!last||last.length<2)return null;","if(!last||last.length<2&&!last.top)return null;")
+eng=sw(eng,"  if(low>=hi){","  if(low>=hi&&!(last.top&&styleOf(it.ex)!=='top')){")
+eng=sw(eng,"for(const s of it.sets){st.sets++;","for(const s of it.sets){if(!s.dr)st.sets++;")
+eng=sw(eng,"for(const s of it.sets){sets++;parts[p]=(parts[p]||0)+1;","for(const s of it.sets){if(!s.dr){sets++;parts[p]=(parts[p]||0)+1}")
+eng=sw(eng,"{w:'warm-up',d:'drop',f:'failure'}[s.type]||'normal'","csvType(it,s)")
+eng=sw(eng,"  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n","  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n  if(d.style)S.style=mergeStyle(S.style,d.style);\n")
+cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","...(loc.style||base.style?{style:mergeStyle(loc.style,base.style)}:{}),streaks:union(loc.streaks,base.streaks),")
 (h/'src/engine.js').write_text(eng+'\n'); (h/'src/cloud.js').write_text(cloud+'\n'); print(len(eng),len(cloud))

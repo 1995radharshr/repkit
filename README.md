@@ -2,7 +2,13 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.4.0** (28 Dec 2026)
+**Version 3.5.0** (28 Dec 2026)
+
+## What's new in 3.5
+- **Top sets and drop sets, inside each exercise.** Tap **Change** under the sets and choose Normal, Top set or Drop set. RepKit remembers it for that exercise. If you never choose one, everything works as before.
+- **Top set**: one heavy set first. The sets after it are about 10% lighter, worked out for you. Only the top set decides when you go heavier.
+- **Drop set**: after your last set, RepKit has about 20% less ready and skips the rest. Log the drop or skip it. It belongs to your last set, so three sets still count as three.
+- **A calmer screen**: Swap, Note and Remove moved under Change too, so two buttons are left under the sets.
 
 ## What's new in 3.4
 - **A red star for a set taken to failure.** Tap the faint star after "Set 2 of 3" before you log the set, or while you rest after it. Another tap takes it back. Logging an ordinary set is still one tap.

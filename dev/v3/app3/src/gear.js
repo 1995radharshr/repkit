@@ -6,7 +6,7 @@ const num=k=>+(+k).toFixed(2),many=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const star='<svg class="star" viewBox="0 0 24 24" role="img" aria-label="Your best"><path d="M12 1.800c.5 0 .8.300 1 .7l2.500 5.600 6 .7c1 .1 1.300 1.200.6 1.900l-4.500 4.100 1.200 6c.2.900-.7 1.600-1.500 1.100L12 18.900l-5.300 3c-.8.500-1.700-.2-1.500-1.100l1.200-6-4.500-4.100c-.7-.7-.4-1.800.6-1.900l6-.7L11 2.500c.2-.4.500-.7 1-.7z"/></svg>';
 /* the two stars beside a set: black is your best, red is a set taken to failure. Same shape, so each also has its own spoken name.
    `ss` can be one set or a whole exercise's sets */
-const failed=s=>s.type==='f',redStar=star.replace('class="star"','class="star f"').replace('Your best','Taken to failure');
+const failed=s=>s.type==='f'||!!s.f,redStar=star.replace('class="star"','class="star f"').replace('Your best','Taken to failure');
 const marks=(id,ss)=>{const h=(ss.some(s=>isPB(id,s))?star:'')+(ss.some(failed)?redStar:'');return h&&`<span class="mk">${h}</span>`};
 /* the line that explains the stars, naming only the ones on the page */
 const starKey=items=>{const b=items.some(x=>x.sets.some(s=>isPB(x.ex,s))),f=items.some(x=>x.sets.some(failed));return b&&f?'Black star: a new best. Red star: taken to failure.':b?'A black star marks a new best.':f?'A red star marks a set taken to failure.':''};

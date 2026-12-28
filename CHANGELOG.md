@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.5.0 (28 Dec 2026)
+- New: each exercise can be done with a top set or with a drop at the end. The choice is under Change on Today and is remembered per exercise. Not offered for holds, for body weight with nothing added, or on assisted machines, where less weight is harder.
+- Top set: the sets after the first are filled in about 10% lighter, at the nearest weight the lift can be set to and at least one step down, at the top of the rep range. A set counts as a lighter one only if it really was lighter. Rest and the number of sets stay the same.
+- Drop set: once the last set is logged, the same exercise stays on with about 20% less and no rest: Log drop or Skip it. After either, the usual rest. Undo goes back to the waiting drop. Leaving the exercise, swapping it, finishing or removing a set lets go of a waiting drop.
+- Going heavier: lighter sets and drops are left out, so only the top set decides, and one top set is enough to judge by. Back on normal sets, the top set's weight stays for one session.
+- A drop isn't counted as one more set on the finished page, in milestones or in the month. It counts in the kilos lifted.
+- Swap, Note and Remove are under Change now, with a way back.
+- In the light first weeks of a plan, the choice says from which day it fits better.
+- Spreadsheet: the type column can also say `top`, `lighter` and `drop, failure`. All other words are the same.
+- Saved data: new optional fields. `style` ({exercise: {k, t}}), and on a set `b` (lighter), `dr` (drop) and `f` (a drop taken to failure), and on an exercise in the open workout `dp` (a drop is waiting). Older versions open and keep them and see ordinary sets. Two phones: the latest choice for each exercise wins. A backup file brings the choices back.
+- New file `src/sets.js` and new test `ways.mjs`.
+- Offline helper renamed to `repkit-3.5.0` so phones update.
+
 ## 3.4.0 (28 Dec 2026)
 - New: mark a set as taken to failure with one tap. A faint star follows "Set 2 of 3" before logging, and the set you just logged while you rest. It turns red, and another tap takes it back. The mark belongs to that one set: it can't move to the next set, another exercise or a superset partner. Undo brings it back with the numbers.
 - New: a red star beside the count for every set taken to failure, next to the black star for your best: in Sets, Done, the finished page, a past day and the exercise's own numbers. The finished page says what the stars on it mean. Each star has its own spoken name.
