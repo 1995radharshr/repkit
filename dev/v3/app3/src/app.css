@@ -15,7 +15,13 @@
 .caps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.nt{margin-top:12px;white-space:pre-wrap}
 .ss{flex:none;font-size:13px;font-weight:600;color:var(--ink2);background:var(--fill2);border-radius:9px;padding:2px 7px;letter-spacing:0}
 .pl{width:48px;height:48px;border-radius:12px;background:var(--fill);display:grid;place-items:center;flex:none}.pl svg,.stp svg{fill:none}.pl svg{width:17px;height:17px;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
-.r .star{margin-inline-end:6px}button.row:disabled{opacity:.5}
+/* stars: black for your best, red for a set taken to failure (he asked for red here: the one place it doesn't mean "you are here") */
+#p-today .mk,.sheet .mk{display:inline-flex;align-items:center;gap:4px;flex:none}.set .r .mk{margin-inline-end:4px}.star.f{fill:var(--red)}
+/* the faint star you tap to mark a set as taken to failure: off is only an outline */
+.left .fs{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 7px;position:relative;font:inherit;color:inherit;letter-spacing:inherit;text-align:start}.fs::after{content:"";position:absolute;inset:-11px -18px -11px -10px}
+.st:not(.wide) .left .fs{max-width:calc(100% - 20px - 130px*var(--ks))}
+.fs .star{width:17px;height:17px}.fs[aria-pressed=false] .f{fill:none;stroke:#a5a5ab;stroke-width:1.700;overflow:visible}.fs:active{opacity:.5}
+button.row:disabled{opacity:.5}
 .rest1{display:grid;place-items:center;min-height:200px;padding:8px 0 4px}.rest1 img{width:230px;height:auto}.rest1 .w100{width:100%}
 .week{aspect-ratio:393/200;overflow:hidden}.week img{inset:auto;max-width:none}.wk{position:absolute;left:0;top:0;width:393px;height:200px;transform-origin:0 0;transform:scale(var(--wk,1))}.wk .after{opacity:0;transition:opacity .9s .5s}
 .week button{width:11.2%;height:88%;top:0;bottom:0;height:100%;padding-bottom:4px}

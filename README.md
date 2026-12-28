@@ -2,7 +2,11 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.3.1** (28 Dec 2026)
+**Version 3.4.0** (28 Dec 2026)
+
+## What's new in 3.4
+- **A red star for a set taken to failure.** Tap the faint star after "Set 2 of 3" before you log the set, or while you rest after it. Another tap takes it back. Logging an ordinary set is still one tap.
+- **Both stars sit beside the count**: black is your best, red is to failure. One set can have both. Sets you marked "To failure" before get their red star too.
 
 ## What's new in 3.3.1
 - **Fix: a plan you start today starts today.** If you had once removed a workout from a date, that date stayed blocked for every plan you followed later, so a new plan could begin a day late. Now a new plan uses all its days, and the workout you removed stays removed. If your plan is stuck like this, opening the new version puts it right.
@@ -37,7 +41,7 @@ A calm workout tracker with natural voice counting, for the phone. It runs in th
 ## What's new in 3.0
 A new look and a new way to learn every exercise. Your saved workouts, records, plans and settings load exactly as before.
 - **Three pages**: Today, My Plan and Me. Everything else opens from them and slides away again.
-- **New look**: white, quiet, with 3D gym equipment as the picture on each page. Red only ever means "you are here"; finished things turn to black iron.
+- **New look**: white, quiet, with 3D gym equipment as the picture on each page. Red means "you are here" (and, since 3.4, the star of a set taken to failure); finished things turn to black iron.
 - **Today** shows one exercise at a time. Weight and reps are wheels you spin, filled in from your last session, and one tap logs the set. The equipment on screen shows the weight you picked.
 - **My Plan** is a barbell that gains a plate for every workout of the week.
 - **Me** holds your progress, the calendar, your best sets, body data, backup and settings.

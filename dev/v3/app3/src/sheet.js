@@ -25,7 +25,7 @@ function about(ex,back){const p=PB[ex.id],hs=S.workouts.filter(w=>w.items.some(x
  sheet(ex.name,`<div class="soon"><img src="${A(icoOf(ex))}" alt=""></div>
  <p class="sub">Works your ${esc((ex.pri||ex.part).toLowerCase())}${ex.sec?`, with help from ${esc(ex.sec.toLowerCase())}`:''}.</p>
  ${ex.cues.length?`<ol class="steps">${ex.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}
- ${p&&pbShown(ex.id)||hs.length?`<h3 class="h3">Your numbers</h3><ul>${p&&pbShown(ex.id)?`<li><div class="row set"><div>Best</div><span class="r">${star}<span class="v">${esc(setTxt(p.s,ex))}</span></span></div></li>`:''}${hs.map(w=>`<li><div class="row set"><div>${onDay(w.start).replace(/^./,c=>c.toUpperCase())}</div><span class="r">${esc(sumSets(w.items.find(x=>x.ex===ex.id),ex))}</span></div></li>`).join('')}</ul>`:''}
+ ${p&&pbShown(ex.id)||hs.length?`<h3 class="h3">Your numbers</h3><ul>${p&&pbShown(ex.id)?`<li><div class="row set"><div>Best</div><span class="r"><span class="mk">${star}${failed(p.s)?redStar:''}</span><span class="v">${esc(setTxt(p.s,ex))}</span></span></div></li>`:''}${hs.map(w=>`<li><div class="row set"><div>${onDay(w.start).replace(/^./,c=>c.toUpperCase())}</div><span class="r">${w.items.find(x=>x.ex===ex.id).sets.some(failed)?`<span class="mk">${redStar}</span>`:''}${esc(sumSets(w.items.find(x=>x.ex===ex.id),ex))}</span></div></li>`).join('')}</ul>`:''}
  ${back&&back.from==='lib'?`<div class="pair"><button class="go" data-do="addOne:${esc(ex.id)}">Add to today</button></div>`:''}${ex.custom?`<div class="pair"><button class="alt" data-do="rmCustom:${esc(ex.id)}">Remove this exercise</button></div>`:''}`,back)}
 
 /* ---- the library: 3D figures by muscle, a tap opens the film. It shows every exercise that has a film (FILM), so new ones

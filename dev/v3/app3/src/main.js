@@ -28,7 +28,7 @@ const DO={
   else if(k==='v'){U.v=Math.max(1,Math.round(v));hide();today()}else if(k==='bw'){U.bw=v;DO.bodySave()}
   else{const ed=U.ed;if(k==='ew')ed.w=v;else ed.v=Math.max(1,Math.round(v));edWrite();setSheet(ed.i,ed.j)}},
  how(id,from,a,b,c){explain(id,from==='day'?{from,go:()=>daySheet(a)}:from==='item'?{from,go:()=>itemEdit(a,+b,+c)}:null)},howLib(id){const y=$('.in').scrollTop,q=libQ;explain(id,{from:'lib',pick:!!libPick,tall:1,go(){libQ=q;libDraw();$('.in').scrollTop=y}})},
- log(){log()},count(){startCount()},stopCount(){endCount()},skip(){if(U.rest)advance()},more(){U.rest.end+=3e4;U.rest.len+=30;U.rest.w=0;keepUI()},undoSet(){undoSet()},
+ log(){log()},count(){startCount()},stopCount(){endCount()},skip(){if(U.rest)advance()},more(){U.rest.end+=3e4;U.rest.len+=30;U.rest.w=0;keepUI()},undoSet(){undoSet()},fail(){toggleFail()},
  addW(){U.addW=true;const it=S.active.items[UI.cur];U.w=stepOf(it);regrid(it,{t:'bw'});today()},
  now(j){const o=S.active.items[UI.cur];stopCount();U.rest=null;UI.cur=+j;const it=S.active.items[+j];if(isDone(it)){it.done=false;it.target=it.sets.length+1;save()}load();keepUI();today();$('#p-today').scrollTo({top:0,behavior:calm?'auto':'smooth'});if(o&&o!==it&&!isDone(o)&&o.sets.length)toast(`${exBy(o.ex).name} will wait for you`)},
  onward(){const f=focusIdx2(S.active);if(f<0)return finish();UI.cur=f;load();keepUI();today();$('#p-today').scrollTop=0},

@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4.0 (28 Dec 2026)
+- New: mark a set as taken to failure with one tap. A faint star follows "Set 2 of 3" before logging, and the set you just logged while you rest. It turns red, and another tap takes it back. The mark belongs to that one set: it can't move to the next set, another exercise or a superset partner. Undo brings it back with the numbers.
+- New: a red star beside the count for every set taken to failure, next to the black star for your best: in Sets, Done, the finished page, a past day and the exercise's own numbers. The finished page says what the stars on it mean. Each star has its own spoken name.
+- Best sets and the next target are worked out as before; the mark changes neither.
+- Saved data: no new fields. The mark is the set type `f` that the set's own sheet has always written, so older versions, backups, Google backup and the spreadsheet read it. Sets marked earlier get the star.
+- New test `stars.mjs`.
+- Offline helper renamed to `repkit-3.4.0` so phones update.
+
 ## 3.3.1 (28 Dec 2026)
 - Fixed: a dated workout removed from a coming date kept that date free for every plan followed afterwards. A new plan began on the next training day, on Today and in My Plan, also when it was started again with Today. A removal now only counts for the plan you were on when you made it. Plans already stuck are put right when the app opens. The removed workout stays removed.
 - Fixed: such a removal could also move a new plan along by a day once the date had passed, and an emptied dated workout kept its date in the same way.
