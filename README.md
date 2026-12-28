@@ -2,7 +2,10 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.3.0** (27 Dec 2026)
+**Version 3.3.1** (28 Dec 2026)
+
+## What's new in 3.3.1
+- **Fix: a plan you start today starts today.** If you had once removed a workout from a date, that date stayed blocked for every plan you followed later, so a new plan could begin a day late. Now a new plan uses all its days, and the workout you removed stays removed. If your plan is stuck like this, opening the new version puts it right.
 
 ## What's new in 3.3
 - **Two new plans for a lean build.** "Lean build, mixed week" has push, pull, legs, core, full body and yoga. "Lean build, six days" has push, pull and legs twice, in shorter sessions. Find them in My Plan, See all plans. The plan you are on carries on until you follow another one.

@@ -11,16 +11,26 @@ const isTrain=(k,days=trainDays(),p=S.plan&&planById(S.plan.id),start=S.plan&&S.
    The date becomes free, that one workout is dropped, and every other workout keeps its date. Putting it back empties `items` but keeps the
    note, so an older copy from Google can't take it out again. Workouts you have logged are never touched. Versions before 3.2 ignore S.cut. */
 const cutTop=k=>{const c=(S.cut||{})[k];return c&&c.items.length?c.items.at(-1):null};
+/* ---- what you removed before you began a plan (3.3.1) ----
+   A dated workout you take out leaves its date free. That note used to hold for every plan followed later as well, so a new plan
+   could never use that date: it began on Tuesday when an old workout had been removed from Monday, also when it was started again.
+   Now it only counts for the plan you were on. Each removal carries its own time, x.t, and following a plan saves `at`, the moment you
+   chose it. Notes and plans from before 3.3.1 have neither: then the note's own time and midnight of the plan's first day decide.
+   The removed workout itself stays removed */
+const wasBefore=(c,x,on)=>!!on&&(on.at?(x.t||c.t||0)<=on.at:!!on.start&&(x.t||c.t||0)<keyDate(on.start).getTime());
+const timed=c=>(c?c.items:[]).map(x=>x.t?x:{...x,t:c.t||0});
+/* the removal to show and offer to put back: not one from before this plan, nor one of a plan you have left */
+const cutHere=k=>{const x=cutTop(k),on=S.plan&&planById(S.plan.id)?S.plan:null;return x&&!(on&&(x.s?wasBefore(S.cut[k],x,on):x.id!==on.id))?x:null};
 const mergeCut=(a,b)=>{const o={...a};for(const k in b||{})if(!o[k]||(b[k].t||0)>(o[k].t||0))o[k]=b[k];return o};   // two devices: the latest word on each date counts
 /* is workout `day` the next one, or one a missed day has pushed back a little? Further round, it has already been done.
    Several taken out in a row are counted on from each other */
 const behind=(day,i,n)=>day<n&&((day-i%n+n)%n)<n/2;
-const noteCut=(k,xs)=>{S.cut={...S.cut,[k]:{t:Date.now(),items:[...((S.cut||{})[k]||{items:[]}).items,...xs]}};applyCut();save()};
+const noteCut=(k,xs)=>{S.cut={...S.cut,[k]:{t:Date.now(),items:[...timed((S.cut||{})[k]),...xs.map(x=>({...x,t:Date.now()}))]}};applyCut();save()};
 function cutDay(k){const d=planOn(k);if(!d||k<todayKey()||S.active&&k===todayKey())return null;const x={name:d.name},also=[];
  // a date can hold more than one dated workout: they all go, or the next one would just take its place. `w` ties them to the one that was showing
  if(d.sched){x.s=d.sched;for(const y of S.sched)if(!y.done&&y.date===k&&y.id!==d.sched)also.push({name:y.name,s:y.id,w:1})}if(d.planDay){x.id=d.planDay.id;x.day=d.planDay.day}
  noteCut(k,[...also,x]);return x}
-function uncut(k){const c=(S.cut||{})[k],x=cutTop(k);if(!x)return null;const l=c.items.slice(0,-1);while(l.length&&l.at(-1).w)l.pop();S.cut={...S.cut,[k]:{t:Date.now(),items:l}};applyCut();save();return x}
+function uncut(k){const c=(S.cut||{})[k],x=cutTop(k);if(!x)return null;const l=timed(c).slice(0,-1);while(l.length&&l.at(-1).w)l.pop();S.cut={...S.cut,[k]:{t:Date.now(),items:l}};applyCut();save();return x}
 /* the sheet was opened before midnight and Remove was tapped after it: what yesterday held, so the tap still counts */
 function lateDay(k){if(S.active||k!==addDays(todayKey(),-1)||S.workouts.some(w=>dkey(w.start)===k))return null;const w=S.sched.find(x=>!x.done&&x.date===k),p=S.plan&&planById(S.plan.id);
  if(w)return{name:w.name,s:w.id,...(w.planDay||{})};if(!p||!isTrain(k))return null;const day=(S.plan.next||0)%p.days.length;return{name:p.days[day].name,id:p.id,day}}
@@ -32,8 +42,8 @@ function runningDay(){const A=S.active;if(!A)return null;const k=dkey(A.start),w
 const unstart=()=>{const w=S.active&&S.active.sched&&S.sched.find(x=>x.id===S.active.sched);if(w&&!w.cut)w.done=false};
 /* dated workouts follow the notes, also after two copies of the data came together */
 function applyCut(){const on=new Set(Object.values(S.cut||{}).flatMap(c=>c.items.map(x=>x.s)));for(const x of S.sched)if(on.has(x.id)){x.done=true;x.cut=1}else if(x.cut){x.done=false;delete x.cut}}
-/* what a date's note means for plan p: null = nothing, else the days of p to drop */
-const cutFor=(k,p)=>{const c=(S.cut||{})[k];return c&&c.items.some(x=>x.s||x.id===p.id)?c.items.filter(x=>x.id===p.id&&x.day!=null&&!x.used).map(x=>x.day):null};
+/* what a date's note means for plan p, followed as `on` (S.plan or S.queue): null = nothing, else the days of p to drop */
+const cutFor=(k,p,on)=>{const c=(S.cut||{})[k],l=c?c.items.filter(x=>x.s?!wasBefore(c,x,on):x.id===p.id):[];return l.length?l.filter(x=>x.id===p.id&&x.day!=null&&!x.used).map(x=>x.day):null};
 /* a plan that starts later waits in S.queue = {id, start, days}; the plan you follow now carries on until then */
 const queued=()=>S.queue&&S.queue.start>todayKey()&&planById(S.queue.id)?S.queue:null;
 /* ---- a workout left open on an earlier day (3.2.3) ----
@@ -53,29 +63,29 @@ function putAway(){const A=S.active;if(!leftOpen(A))return;const l=filed(A),gone
  const pd=l.length&&p?(A.planDays||[]).filter(x=>x.id===p.id).map(x=>x.day):[];if(pd.length){const n=p.days.length,d=Math.max(...pd);if(behind(d,S.plan.next||0,n))S.plan.next=(d+1)%n}   // that day is done, unless the plan is already past it
  S.active=null;UI.cur=null;U.rest=null;U.last=null;U.grid=[];rebuildPB();save();keepUI();wake(false);if(l.length)setTimeout(()=>toast(`${dayTitle(wTitle(l[0]))} from ${onDay(l[0].start)} is in your history`),60)}
 /* once a day is over: a waiting plan takes its turn, and a workout taken out of a past date is skipped in the plan for good */
-function settle(){putAway();const tk=todayKey(),q=S.queue;let ch=0,go=1;if(q&&q.start<=tk){if(planById(q.id)){S.plan={id:q.id,next:0,start:q.start};S.cfg.days=q.days}S.queue=null;ch=1}
- const p=S.plan&&planById(S.plan.id);while(go){go=0;let v=null;for(const k of Object.keys(S.cut||{}).filter(k=>k<tk).sort())for(const x of S.cut[k].items){if(x.used||x.day==null)continue;const n=p?p.days.length:0,i=p?S.plan.next||0:0;
+function settle(){putAway();const tk=todayKey(),q=S.queue;let ch=0,go=1;if(q&&q.start<=tk){if(planById(q.id)){S.plan={id:q.id,next:0,start:q.start,...(q.at?{at:q.at}:{})};S.cfg.days=q.days}S.queue=null;ch=1}
+ const p=S.plan&&planById(S.plan.id);while(go){go=0;let v=null;for(const k of Object.keys(S.cut||{}).filter(k=>k<tk).sort())for(const x of S.cut[k].items){if(x.used||x.day==null||x.s&&wasBefore(S.cut[k],x,S.plan))continue;const n=p?p.days.length:0,i=p?S.plan.next||0:0;
   if(p&&x.id===p.id&&x.day===i%n){S.plan.next=(i+1)%n;go=1}else if(p&&x.id===p.id&&behind(x.day,v??i,n)&&k>=addDays(tk,-10)){v=x.day+1;continue}x.used=1;S.cut[k].t=Date.now();ch=1}}
  // a plan day with no exercises left in it is a rest day. Its turn lasts one training day, then the plan moves on (S.plan.free remembers which day that was)
  if(p){const i=(S.plan.next||0)%p.days.length,f=S.plan.free;if(hasWork(p.days[i])){if(f){delete S.plan.free;ch=1}}else if(!f||f.day!==i){if(isTrain(tk)&&!doneToday()){S.plan.free={day:i,k:tk};ch=1}}else if(f.k<tk){S.plan.next=(i+1)%p.days.length;delete S.plan.free;ch=1;if(!hasWork(p.days[S.plan.next])&&isTrain(tk))S.plan.free={day:S.plan.next,k:tk}}}
  if(ch)save()}
 /* the next `n` days from today: {k, name, items, focus, planDay, sched} or null for a rest day. Days that rest because their workout was
    emptied are also noted in `blank`, {date: {name, id, day}} */
-function agenda(n=21,blank={}){const tk=todayKey(),out={},Q=queued();let p=S.plan&&planById(S.plan.id),i=p?S.plan.next||0:0,days=trainDays(),turn=0,drop=[],st=S.plan&&S.plan.start;
- const past=p&&Object.keys(S.cut||{}).filter(k=>k<tk).sort();if(p)drop=past.flatMap(k=>cutFor(k,p)||[]);                       // taken out, but pushed back by a missed day: still to be skipped
+function agenda(n=21,blank={}){const tk=todayKey(),out={},Q=queued();let p=S.plan&&planById(S.plan.id),i=p?S.plan.next||0:0,days=trainDays(),turn=0,drop=[],on=S.plan;
+ const past=p&&Object.keys(S.cut||{}).filter(k=>k<tk).sort();if(p)drop=past.flatMap(k=>cutFor(k,p,on)||[]);                       // taken out, but pushed back by a missed day: still to be skipped
  const act=p&&S.active?(S.active.planDays||[]).filter(x=>x.id===p.id).map(x=>x.day):[];if(act.length)i=Math.max(...act)+1;       // the workout you're in counts as today's
  const mine=S.sched.filter(x=>!x.done&&x.date>=tk),blk=p?mine.filter(x=>x.planDay&&x.planDay.id===p.id):[];let until=blk.length?blk.map(x=>x.date).sort().at(-1):'';if(blk.length){const l=blk.find(x=>x.date===until);i=l.planDay.day+1}
  const skip=()=>{let j;while((j=drop.indexOf(i%p.days.length))>=0){drop.splice(j,1);i++}};
  for(let d=0;d<n;d++){const k=addDays(tk,d),sc=mine.find(x=>x.date===k);
-  if(Q&&!turn&&k>=Q.start){turn=1;p=planById(Q.id);i=0;days=Q.days;st=Q.start;drop=[];until=''}
+  if(Q&&!turn&&k>=Q.start){turn=1;p=planById(Q.id);i=0;days=Q.days;on=Q;drop=[];until=''}
   if(sc&&!sc.items.length){out[k]=null;blank[k]={name:sc.name||'Workout',...(sc.planDay||{})};continue}
   if(sc){out[k]={k,name:sc.name||'Workout',items:sc.items,planDay:sc.planDay,sched:sc.id,focus:sc.planDay&&planById(sc.planDay.id)?.days[sc.planDay.day]?.focus};continue}
   out[k]=null;if(!p||k<=until&&until)continue;
-  const c=cutFor(k,p);if(c){for(const x of c)if(behind(x,drop.length?drop.at(-1)+1:i,p.days.length))drop.push(x);skip();continue}
-  if(!isTrain(k,days,p,st))continue;
+  const c=cutFor(k,p,on);if(c){for(const x of c)if(behind(x,drop.length?drop.at(-1)+1:i,p.days.length))drop.push(x);skip();continue}
+  if(!isTrain(k,days,p,on.start))continue;
   if(d===0&&(doneToday()&&(doneToday().planDays||[]).some(x=>x.id===p.id)||S.active))continue;
   skip();const di=i%p.days.length,day=p.days[di];if(!hasWork(day)){blank[k]={name:day.name,id:p.id,day:di};i++;continue}
-  const r=rampOf(p,st,k);out[k]={k,name:day.name,items:eased(day.items,r),focus:day.focus,planDay:{id:p.id,day:di}};if(isYoga(day))out[k].yoga=day.yoga;else{if(r)out[k].say=r.say;for(const f of ['cardio','tip'])if(day[f])out[k][f]=day[f]}i++}
+  const r=rampOf(p,on.start,k);out[k]={k,name:day.name,items:eased(day.items,r),focus:day.focus,planDay:{id:p.id,day:di}};if(isYoga(day))out[k].yoga=day.yoga;else{if(r)out[k].say=r.say;for(const f of ['cardio','tip'])if(day[f])out[k][f]=day[f]}i++}
  return out}
 const planOn=k=>agenda(Math.max(1,Math.round((keyDate(k)-keyDate(todayKey()))/864e5)+1))[k]||null;
 const blankOn=k=>{const b={};agenda(Math.max(1,Math.round((keyDate(k)-keyDate(todayKey()))/864e5)+1),b);return b[k]||null};
@@ -96,7 +106,7 @@ function plan(){const p=S.plan&&planById(S.plan.id),Q=queued(),pg=$('#p-plan'),w
  pg.innerHTML=`<div class="bar"><span></span><b></b></div><div class="studio"><div class="top"><h1>${done?`${done} done, ${left} to go`:left?many(left,'workout')+' this week':Q&&!p?`Starts ${whenTxt(Q.start)}`:'Nothing left this week'}</h1><p class="sub big17">${wks?`Week ${wks}${S.plan.weeks?` of ${S.plan.weeks}`:''}${p?' of '+esc(p.name):''}`.replace(/ of (\d+) of .*/,' of $1'):p?esc(p.name):Q?esc(planById(Q.id).name):'Your own workouts'}</p></div>${pl.length?weekBar(pl):Q&&!p?`<div class="rest1"><img src="${A('o_days3')}" class="w100" alt=""></div>`:''}</div>
  ${td||t.done.length?`<div class="sec" style="padding-top:20px"><button class="focus" data-do="day:${S.active?dkey(S.active.start):t.k}"><span class="fh"><span><b>${esc(td?td.name:wTitle(t.done[0]))}</b><small>${S.active?`${setsDone(S.active)} of ${setsAll(S.active)} sets done${dkey(S.active.start)===t.k?' today':''}`:td?`Today, about ${dayMins(td)} minutes`:'Done today'}</small></span>${chev}</span><span class="strip">${(S.active?S.active.items:td?td.items.map(x=>({ex:x[0],note:(x[3]||{}).note,sets:[],target:x[1]})):t.done[0].items.map(x=>({...x,done:true}))).slice(0,10).map((x,j)=>`<span class="${S.active&&j===UI.cur?'on':''}">${ico(exBy(x.ex),x)}<i><u style="width:${x.done?100:Math.min(100,x.sets.length/targetOf(x)*100)}%"></u></i></span>`).join('')}</span></button></div>`:''}
  ${slip?`<div class="card"><h3>${slip.n===1?`${esc(slip.first.name)} is still open from ${esc(onDay(keyDate(slip.first.date).getTime()))}`:`${slip.n} workouts are still open`}</h3><p class="sub">Move the plan along and nothing is lost.</p><div class="pair"><button class="alt" data-do="slipSkip">Skip ${slip.n===1?'it':'them'}</button><button class="go" data-do="slipMove">Carry on from today</button></div></div>`:tipCard(td||nextDay())}
- <div class="sec" style="--ins:62px"><h2>Next</h2><ul>${up.map(d=>`<li><button class="row day" data-do="day:${d.k}"><span class="w">${d.nw?keyDate(d.k).toLocaleDateString('en',{month:'short',day:'numeric'}):DAY3[d.i]}</span><div>${d.plan?`<b>${esc(d.plan.name)}</b><small>${esc(d.plan.focus||joinParts([...new Set(d.plan.items.map(i=>exBy(i[0]).part))]))}</small>`:`<span class="sub" style="font-size:17px">Rest</span>${cutTop(d.k)?`<small>${esc(cutTop(d.k).name)} removed</small>`:blankOn(d.k)?`<small>${esc(blankOn(d.k).name)} is empty</small>`:''}`}</div>${chev}</button></li>`).join('')}</ul></div>
+ <div class="sec" style="--ins:62px"><h2>Next</h2><ul>${up.map(d=>`<li><button class="row day" data-do="day:${d.k}"><span class="w">${d.nw?keyDate(d.k).toLocaleDateString('en',{month:'short',day:'numeric'}):DAY3[d.i]}</span><div>${d.plan?`<b>${esc(d.plan.name)}</b><small>${esc(d.plan.focus||joinParts([...new Set(d.plan.items.map(i=>exBy(i[0]).part))]))}</small>`:`<span class="sub" style="font-size:17px">Rest</span>${cutHere(d.k)?`<small>${esc(cutHere(d.k).name)} removed</small>`:blankOn(d.k)?`<small>${esc(blankOn(d.k).name)} is empty</small>`:''}`}</div>${chev}</button></li>`).join('')}</ul></div>
  ${past.length?`<div class="sec" style="--ins:62px"><h2>Earlier this week</h2><ul>${past.map(d=>`<li><button class="row day past" data-do="day:${d.k}"><span class="w">${DAY3[d.i]}</span><div>${esc(wTitle(d.done[0]))}</div><span class="r">${Math.max(1,Math.round((d.done[0].end-d.done[0].start)/6e4))} min</span>${chev}</button></li>`).join('')}</ul></div>`:''}
  <div class="sec"><h2>Your plan</h2><ul class="group">${p||!Q?kitRow(p?'planSheet:'+p.id:'plans','Plan',p?esc(p.name):'None'):''}${Q?kitRow('planSheet:'+Q.id,p?'Next plan':'Plan',`${esc(planById(Q.id).name)}, ${esc(dateTxt(Q.start))}`):''}${p?kitRow('trainDays','Training days',daysTxt(trainDays())):''}${kitRow('plans','See all plans')}</ul></div>
  <p class="end">Miss a day and the plan moves along with you. Nothing resets.</p>`}
@@ -112,7 +122,7 @@ function tipCard(d){if(!d||!progOn())return '';for(const x of d.items){const o=x
 function daySheet(k){const tk=todayKey(),ws=S.workouts.filter(w=>dkey(w.start)===k),act=S.active&&dkey(S.active.start)===k,d=k>=tk?planOn(k):null,nm=k===tk?'today':k<tk?onDay(keyDate(k).getTime()):whenTxt(k),on=/^[A-Z][a-z]+day$/.test(nm)?'on '+nm:nm;
  if(act)return sheet(wTitle(S.active)+(k===tk?' today':''),`<ul class="th">${S.active.items.map(x=>{const e=exBy(x.ex);return `<li><button class="row" data-do="how:${esc(x.ex)}:day:${k}">${ico(e,x)}<div><b>${esc(e.name)}</b><small>${esc(targetLine(itemAsPlan(x)))}</small></div><span class="r">${isDone(x)?'Done':x.sets.length?`${x.sets.length} of ${targetOf(x)}`:''}</span></button></li>`}).join('')}</ul><div class="pair">${runningDay()?'<button class="alt" data-do="rmNow">Remove</button>':''}<button class="go" data-do="tab:today">Keep training</button></div>`);
  if(ws.length&&(k<tk||!d))return sheet(`${wTitle(ws[0])} ${on}`,ws.map((w,i)=>`${i?`<h3 class="h3">${esc(wTitle(w))}</h3>`:''}<div class="caps" style="margin:2px 0 6px"><button class="cap" data-do="${w.yoga?'rmWhole':'doneSheet'}:${w.start}">Remove</button></div><p class="sub">${doneLine(w)}</p><ul class="th">${w.items.map(x=>{const e=exBy(x.ex);return `<li><button class="row" data-do="how:${esc(x.ex)}:day:${k}">${ico(e,x)}<div><b>${esc(e.name)}</b><small>${esc(sumSets(x,e))}</small></div>${x.sets.some(s=>isPB(x.ex,s))?star:''}</button></li>`}).join('')}</ul>${w.unote?`<p class="sub nt">${esc(w.unote)}</p>`:''}`).join('')+cardioLines(k)+(k===tk&&!ws[0].yoga?`<div class="pair"><button class="alt" data-do="reopen">Open it again</button></div>`:''));
- const cu=k>=tk&&!d&&cutTop(k);if(cu)return sheet(`Rest ${on}`,`<p class="sub">You removed ${esc(lc1(dayTitle(cu.name)))}. Your other workouts keep their days.</p>${cardioLines(k)}<div class="col2"><button class="alt" data-do="uncut:${k}">Put ${esc(lc1(dayTitle(cu.name)))} back</button><button class="alt" data-do="putOn:${k}">Put another workout here</button></div>`);
+ const cu=k>=tk&&!d&&cutHere(k);if(cu)return sheet(`Rest ${on}`,`<p class="sub">You removed ${esc(lc1(dayTitle(cu.name)))}. Your other workouts keep their days.</p>${cardioLines(k)}<div class="col2"><button class="alt" data-do="uncut:${k}">Put ${esc(lc1(dayTitle(cu.name)))} back</button><button class="alt" data-do="putOn:${k}">Put another workout here</button></div>`);
  const bl=k>=tk&&!d&&blankOn(k);if(bl)return sheet(`Rest ${on}`,`<p class="sub">${esc(dayTitle(bl.name))} has no exercises left, so this is a rest day.</p>${cardioLines(k)}<div class="col2">${bl.id?`<button class="alt" data-do="dayEdit:${bl.id}:${bl.day}">Add exercises to it</button>`:''}<button class="alt" data-do="putOn:${k}">Put another workout here</button></div>`);
  if(!d)return sheet(k<tk?dayWord(k):`Rest ${on}`,k<tk?(cardioLines(k)||'<p class="sub" style="padding-bottom:10px">Nothing logged.</p>'):`<p class="sub">Your muscles grow on days like this one.</p><div class="col2">${S.plan&&planById(S.plan.id)?`<button class="alt" data-do="extra:${k}">Train ${esc(on)} instead</button>`:''}<button class="alt" data-do="putOn:${k}">Put a workout here</button></div>`);
  const own=!!d.planDay;
@@ -167,7 +177,7 @@ const firstOn=w=>{let k=w.k;while(!w.days.includes(wdOf(k)))k=addDays(k,1);retur
 function whenSheet(){const w=U.when,p=planById(w.id),tk=todayKey(),mon=addDays(weekStart(tk),7),o=[[tk,'Today'],[addDays(tk,1),'Tomorrow']];if(mon!==o[1][0])o.push([mon,'Monday']);const other=!o.some(x=>x[0]===w.k),cur=S.plan&&S.plan.id!==w.id&&planById(S.plan.id),f=firstOn(w),n=p.days.length;
  sheet('When do you start?',`<p class="sub">${esc(p.name)} has ${many(n,'workout')}. They fall on the days you pick, in order.${p.ramp?` The first two weeks are lighter${p.ramp[0].on&&w.days.length>5?`, with ${p.ramp[0].on.length} days, then ${p.ramp[1].on.length}`:', with fewer sets'}.`:''}</p><h3 class="h3">Start</h3><div class="chips">${o.map(([k,l])=>`<button data-do="whenK:${k}" aria-pressed="${k===w.k}">${l}</button>`).join('')}<label class="${other?'on':''}">${other?esc(dateTxt(w.k)):'Another day'}<input type="date" id="wd" min="${tk}" value="${w.k}" aria-label="Another start day"></label></div>
  <h3 class="h3">On these days</h3><div class="dd">${DAY3.map((d,i)=>`<button data-do="whenD:${i}" aria-label="${FULLD[i]}" aria-pressed="${w.days.includes(i)}">${d[0]}</button>`).join('')}</div>
- <p class="sub" style="margin-top:16px">First up: ${esc(dayTitle(p.days[0].name))}, ${esc(whenTxt(f))}.${cur?w.k>tk?` ${esc(cur.name)} carries on until then.`:` It takes over from ${esc(cur.name)}.`:''}</p><div class="pair"><button class="go" data-do="whenGo">${w.k===tk?'Start today':`Start ${esc(/^[A-Z]/.test(whenTxt(w.k))?'on '+whenTxt(w.k):whenTxt(w.k))}`}</button></div>`,{go:()=>planSheet(w.id)})}
+ <p class="sub" style="margin-top:16px">${w.days.includes(wdOf(w.k))?'':`${FULLD[wdOf(w.k)]} isn’t one of these days. `}First up: ${esc(dayTitle(p.days[0].name))}, ${esc(whenTxt(f))}.${cur?w.k>tk?` ${esc(cur.name)} carries on until then.`:` It takes over from ${esc(cur.name)}.`:''}</p><div class="pair"><button class="go" data-do="whenGo">${w.k===tk?'Start today':`Start ${esc(/^[A-Z]/.test(whenTxt(w.k))?'on '+whenTxt(w.k):whenTxt(w.k))}`}</button></div>`,{go:()=>planSheet(w.id)})}
 const trainSheet=()=>{const t=trainDays(),p=S.plan&&planById(S.plan.id);sheet('Training days',`<p class="sub">${p?`${esc(p.name)} has ${many(p.days.length,'workout')}. They fall on these days, in order.`:'Your workouts fall on these days.'}</p><div class="dd">${DAY3.map((d,i)=>`<button data-do="td:${i}" aria-label="${FULLD[i]}" aria-pressed="${t.includes(i)}">${d[0]}</button>`).join('')}</div><h3 class="h3">Reminders</h3><div class="seg">${Object.entries(TIMES).map(([k,v])=>`<button data-do="tt:${k}" aria-pressed="${(S.cfg.time||'eve')===k}">${v[0]}</button>`).join('')}</div><p class="sub">${TIMES[S.cfg.time||'eve'][1]}, with an alert half an hour before. Your phone’s own calendar does the reminding.</p><div class="pair"><button class="alt" data-do="ics">Put them in my calendar</button></div>`)};
 const TIMES={morn:['Morning','7 am',7,0],noon:['Midday','12:30 pm',12,30],eve:['Evening','6:30 pm',18,30]};
 /* training days as repeating calendar events, 12 weeks long */

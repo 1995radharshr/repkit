@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.3.1 (28 Dec 2026)
+- Fixed: a dated workout removed from a coming date kept that date free for every plan followed afterwards. A new plan began on the next training day, on Today and in My Plan, also when it was started again with Today. A removal now only counts for the plan you were on when you made it. Plans already stuck are put right when the app opens. The removed workout stays removed.
+- Fixed: such a removal could also move a new plan along by a day once the date had passed, and an emptied dated workout kept its date in the same way.
+- Today, My Plan and the day's sheet no longer mention a removal from before the plan you are on.
+- "When do you start?" says so when the start day isn't one of the days you train.
+- Saved data: new optional fields, `t` on each removal in `cut` and `at` on `plan` and `queue` (when it was chosen). Older versions keep them and don't use them.
+- New test `monday.mjs`, built from the screen in the bug report.
+- Offline helper renamed to `repkit-3.3.1` so phones update.
+
 ## 3.3.0 (27 Dec 2026)
 - New: two ready-made plans, `leanmix` ("Lean build, mixed week", 70 sets: push, pull, legs, core with a 40 minute walk, full body, yoga) and `leansix` ("Lean build, six days", 80 sets: push, pull, legs, twice). Rep ranges, first weights, weight steps and rest times are set per exercise. The 6 Day PPL and all other plans are unchanged.
 - New: a plan can have `ramp`, one entry a week from its start date: how many sets each exercise gets, which training days are used, and one line for Today. Used by both plans for their first two weeks. Changing such a plan makes your own copy that keeps it.

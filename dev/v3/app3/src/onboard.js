@@ -64,5 +64,5 @@ function obWhen(){all('#ob .dd button').forEach((b,i)=>b.setAttribute('aria-pres
 function obOpen(){P={goal:null,days:4,daysOk:0,len:null,exp:null,eq:null,train:[],time:'eve'};OB=0;U.ob=true;$('#ob').hidden=false;$('.app').classList.add('obon');bbMake();obGo(0,1)}
 function obClose(){U.ob=false;$('#ob').hidden=true;$('.app').classList.remove('obon');$('#scr').innerHTML='';$('#bb').innerHTML='';at_=null;onN=0}
 /* the answers become a plan, your training days and your rest style */
-function obSave(){const p=obPlan(),g=p.g;delete p.g;S.plans.push(p);S.plan={id:p.id,next:0,start:todayKey(),weeks:12};S.goal=g;S.cfg.smart=true;S.cfg.days=[...P.train].sort((a,b)=>a-b);S.cfg.time=P.time;S.cfg.len=P.len||45;S.cfg.sets=3;S.cfg.reps=OREPS[P.goal||'habit'][0];S.cfg.ob=1;save()}
+function obSave(){const p=obPlan(),g=p.g;delete p.g;S.plans.push(p);S.plan={id:p.id,next:0,start:todayKey(),at:Date.now(),weeks:12};S.goal=g;S.cfg.smart=true;S.cfg.days=[...P.train].sort((a,b)=>a-b);S.cfg.time=P.time;S.cfg.len=P.len||45;S.cfg.sets=3;S.cfg.reps=OREPS[P.goal||'habit'][0];S.cfg.ob=1;save()}
 function obEnd(start){obSave();obClose();if(+start){const p=planById(S.plan.id);startDay({name:p.days[0].name,items:p.days[0].items,planDay:{id:p.id,day:0}})}else go('today')}
