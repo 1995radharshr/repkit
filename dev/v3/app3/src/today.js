@@ -13,7 +13,9 @@ const setsDone=A=>A.items.reduce((a,x)=>a+mainSets(x).length,0),setsAll=A=>A.ite
 /* rest: the plan's own number first, then the time you set for that body part, then your usual one */
 const restSecs=(it,between)=>{const ex=exBy(it.ex);return it.rest!=null?it.rest:S.cfg.restPart&&S.cfg.restPart[ex.part]!=null?S.cfg.restPart[ex.part]:between?restExFor(ex):restFor(ex)};
 /* today's target: the auto progression rule, unless you chose to stay where you are */
-function hint(it){const h=nextHint(it);if(!h)return null;const st=S.stay&&S.stay[it.ex],ls=lastStart(it.ex);if(st&&st.at===ls&&h.w!=null&&st.w!=null&&h.w>st.w)return{w:st.w,r:repRange(it)[1]};return h}
+/* a weight you set yourself before the workout comes first (src/edit.js); reps then start low if it is heavier than the rule's own, high if lighter */
+function hint(it){const f=it.ew||fromW(it.ex);if(f){const h=nextHint(it),w=sh(f),[lo,hi]=repRange(it);return{w,r:!h?hi:exBy(it.ex).kind==='hold'||h.w==null?h.r:w>h.w+.01?lo:w<h.w-.01?hi:h.r}}
+ const h=nextHint(it);if(!h)return null;const st=S.stay&&S.stay[it.ex],ls=lastStart(it.ex);if(st&&st.at===ls&&h.w!=null&&st.w!=null&&h.w>st.w)return{w:st.w,r:repRange(it)[1]};return h}
 const lastStart=id=>{const w=S.workouts.find(w=>w.items.some(x=>x.ex===id&&x.sets.length));return w?w.start:0};
 const sh=(s)=>s&&s.w?Math.round(show(kg(s.w,s.u))*100)/100:0;                                 // a saved set's weight in the unit you use now
 const workOnly=a=>a.filter(s=>s.type!=='w'&&!s.dr);                                                        // no warm-ups, and no drop: it belongs to the set before it
@@ -23,7 +25,7 @@ const stepOf=it=>S.unit==='kg'?(it.step||2.5):5;
 function load(){const A=S.active,it=A&&A.items[UI.cur];if(!it)return;checkDrops(A);const ex=exBy(it.ex),g=gearOf(ex,it),prev=workOnly(prevSets(it.ex)),mine=workOnly(it.sets),n=mine.length,h=hint(it),row=(it.rows||[])[0]||{},hold=ex.kind==='hold',ls=mine.at(-1);
  /* the drop: about 20% off the set you just did; as many reps as last time's drop, else a bit over half */
  if(it.dp&&ls){const p=prevSets(it.ex).find(s=>s.dr);U.w=lighter(sh(ls),DROPCUT,it)??sh(ls);U.addW=U.w>0;U.v=p?p.r:Math.max(1,Math.round((ls.r||10)*.6));return regrid(it,g)}
- const after=n&&styleOf(it.ex)==='top'&&canStyle(it);                                                   // a set after the top set: lighter, at the top of the rep range
+ const after=n&&wayOf(it)==='top'&&canStyle(it);                                                   // a set after the top set: lighter, at the top of the rep range
  let w=row.w!=null&&row.w!==''?+row.w:ls?sh(ls):h&&h.w!=null?h.w:prev.length?sh(prev[0]):it.w0!=null?r1(show(it.w0)):0;
  if(!w&&g.t!=='bw'&&!prev.length&&!ls)w=firstGuess(g);
  if(after&&n===1){const l=lighter(sh(ls),TOPCUT,it);if(l!=null)w=l}
@@ -33,7 +35,7 @@ function load(){const A=S.active,it=A&&A.items[UI.cur];if(!it)return;checkDrops(
  regrid(it,g)}
 function regrid(it,g){const st=stepOf(it);if(g.t==='stack'&&U.w>0)setStack(st);U.grid=gridFor(U.w||st,st);if(g.t==='bw')U.grid=[0,...gridFor(U.w||st,st)]}
 /* one quiet line under the exercise: how this set compares, or what the plan says */
-function note(it,ex){if(it.dp)return 'As many as you can';const prev=workOnly(prevSets(it.ex)),mine=workOnly(it.sets),n=mine.length;if(n&&styleOf(it.ex)==='top'&&U.w<sh(mine[0])-.01)return 'Lighter than your top set';const hold=ex.kind==='hold',day=prev.length?onDay(lastStart(it.ex)):'';
+function note(it,ex){if(it.dp)return 'As many as you can';const prev=workOnly(prevSets(it.ex)),mine=workOnly(it.sets),n=mine.length;if(n&&wayOf(it)==='top'&&U.w<sh(mine[0])-.01)return 'Lighter than your top set';const hold=ex.kind==='hold',day=prev.length?onDay(lastStart(it.ex)):'';
  if(!prev.length)return n?'':it.w0!=null&&it.sets.length===0?'First time. Start here.':gearOf(ex,it).t==='bw'?'New to you. Take it steady.':'New to you. Start light.';
  const p=prev[n];if(!n)return `Last time, ${setTxt(prev[0],ex,1)}`;
  const d=mine.reduce((a,s,j)=>a+(prev[j]&&Math.abs(sh(s)-sh(prev[j]))<.05?((hold?s.s:s.r)||0)-((hold?prev[j].s:prev[j].r)||0):0),0),up=mine.some((s,j)=>prev[j]&&sh(s)-sh(prev[j])>.05);
@@ -43,9 +45,9 @@ function setTxt(s,ex,long){const w=sh(s),e=ex.sides==='each'?' a side':'';if(ex.
  if(long)return `${many(s.r,'rep')}${e}${w?` at ${num(w)} ${S.unit}`:''}`;return w?`${num(w)} ${S.unit} × ${s.r}`:many(s.r,'rep')+e}
 const rngTxt=(x,ex)=>{const o=x[3]||{},r=String(o.rng||(x[2]||(ex.kind==='hold'?ex.hold:S.cfg.reps))).replace('–',' to ').replace(/ s$/,'');return ex.kind==='hold'?`${r} s`:/leg|side/.test(r)?r.replace(' per ',' reps a '):`${r} reps`};
 /* what you'll lift today, for a planned exercise that isn't started yet */
-function targetLine(x){const ex=exBy(x[0]),o=x[3]||{},h=hint({ex:x[0],rng:o.rng,reps:x[2],step:o.step}),p=workOnly(prevSets(x[0]))[0];const w=h&&h.w!=null?h.w:p?sh(p):o.w!=null?r1(show(o.w)):0;
- return `${many(x[1]||defSets(),'set')} of ${rngTxt(x,ex)}${w?`, ${num(w)} ${S.unit}`:''}`}
-const itemAsPlan=it=>[it.ex,it.target,it.reps,{rng:it.rng,note:it.note,step:it.step,w:it.w0,g:it.g}];
+function targetLine(x){const ex=exBy(x[0]),w=planW(x),way=wayOf({ex:x[0],way:(x[3]||{}).way});
+ return `${many(x[1]||defSets(),'set')} of ${rngTxt(x,ex)}${w?`, ${num(w)} ${S.unit}`:''}${way?way==='top'?', top set':', drop set':''}`}
+const itemAsPlan=it=>[it.ex,it.target,it.reps,{rng:it.rng,note:it.note,step:it.step,w:it.w0,g:it.g,ew:it.ew,way:it.way}];
 const ssTag=g=>g?`<span class="ss" aria-label="Superset ${g}">${esc(g)}</span>`:'';
 
 const act=h=>{const a=$('#act');a.innerHTML=h;a.hidden=!h||U.tab!=='today'};
@@ -70,7 +72,7 @@ function today(){const p=$('#p-today');cancelAnimationFrame(raf);const A=S.activ
  p.innerHTML=`<div class="bar"><span id="ck">${clockTxt(A)}</span><b>${esc(dayTitle(wTitle(A)))}</b><button data-do="finAsk">Finish</button></div>
  <section class="studio st ${g.t==='stack'?'':'wide'}">${segs}<div class="left">${left}</div><div class="rig"></div></section>
  <div class="sec" style="padding-top:22px"><h2>Sets</h2><ul>${Array.from({length:it.sets.length+(dp?1:0)+Math.max(0,tg-i)},(_,j)=>{const L=it.sets.length,s=it.sets[j],drop=dp&&j===L,nowS=j===L&&!full,q=i+j-L-(dp?1:0),pv=drop?prevSets(it.ex).find(x=>x.dr):prev[s?j:q],nm=s?setLabel(it,j):drop?'Drop':nowS?(resting?'Up next':'Now'):`Set ${q+1}`,
-   lt=!s&&!drop&&q>0&&styleOf(it.ex)==='top'&&canStyle(it)&&!(pv&&pv.b),t0=lt&&workOnly(it.sets)[0],lw=t0&&lighter(sh(t0),TOPCUT,it);
+   lt=!s&&!drop&&q>0&&wayOf(it)==='top'&&canStyle(it)&&!(pv&&pv.b),t0=lt&&workOnly(it.sets)[0],lw=t0&&lighter(sh(t0),TOPCUT,it);
   return `<li>${s?`<button class="row set" data-do="setSheet:${UI.cur}:${j}" aria-label="${nm}, ${esc(setTxt(s,ex,1))}${isPB(it.ex,s)?', your best':''}${failed(s)?', to failure':''}. Change it">`:`<div class="row set ${nowS?'now':'todo'}">`}<div><b>${nm}</b>${s&&(s.type&&!s.dr||failed(s))?`<small>${failed(s)?'To failure':{w:'Warm-up',d:'Drop set'}[s.type]||''}</small>`:''}</div><span class="r">${s?`${marks(it.ex,[s])}<span class="v">${esc(setTxt(s,ex))}</span>`:lt?(lw!=null?`Aim for ${esc(setTxt({w:lw,u:S.unit,r:repRange(it)[1]},ex))}`:t0?`Aim for ${esc(rngTxt(itemAsPlan(it),ex))}`:'About 10% lighter'):pv?`Last time ${esc(setTxt(pv,ex))}`:drop?`Aim for ${esc(U.w>0?`${num(U.w)} ${S.unit}`:'body weight')}`:`Aim for ${esc(rngTxt(itemAsPlan(it),ex))}`}</span>${s?'</button>':'</div>'}</li>`}).join('')}</ul>
  <div class="caps"><button class="cap" data-do="addSet">Add set</button><button class="cap" data-do="change:${UI.cur}">Change</button></div>${it.unote?`<p class="sub nt">${esc(it.unote)}</p>`:''}</div>
  <div class="sec th"><h2>${then.length?'Still to come':'That’s the last one'}</h2><ul>${wuRow(A,'w')}${then.map(([y,j])=>`<li><button class="row" data-do="now:${j}" aria-label="Do ${esc(exBy(y.ex).name)} now">${ico(exBy(y.ex),y)}<div><b>${esc(exBy(y.ex).name)}</b><small>${y.sets.length?`${many(planned(y)-mainSets(y).length,'set')} left`:esc(targetLine(itemAsPlan(y)))}</small></div>${ssTag(y.g)}${chev}</button></li>`).join('')}${walkRow(walkAfter(A.planDays))}<li><button class="row add" data-do="addEx"><i class="pl">${plus_}</i><div>Add an exercise</div></button></li></ul></div>
@@ -144,7 +146,7 @@ function toggleFail(){const it=U.rest&&U.last&&S.active&&S.active.items[U.last.i
 /* the same fields the working app writes, so either version can open the workout */
 function begin(items,name,planDay){const had=todaySets().ids;if(!S.active)S.active={start:Date.now(),name:'',items:[],planDays:[]};const A=S.active;A.planDays=A.planDays||[];
  const add=items.filter(([id])=>!A.items.some(i=>i.ex===id)&&(planDay||!had.has(id)));
- add.forEach(([ex,sets,reps,x])=>{const it={ex,sets:[],target:sets||defSets(),reps:reps||0};if(x){if(x.g)it.g=x.g;if(x.rest!=null)it.rest=x.rest;if(x.rng)it.rng=x.rng;if(x.note)it.note=x.note;if(x.w!=null)it.w0=x.w;if(x.step)it.step=x.step}A.items.push(it)});
+ add.forEach(([ex,sets,reps,x])=>{const it={ex,sets:[],target:sets||defSets(),reps:reps||0};if(x){if(x.g)it.g=x.g;if(x.rest!=null)it.rest=x.rest;if(x.rng)it.rng=x.rng;if(x.note)it.note=x.note;if(x.w!=null)it.w0=x.w;if(x.step)it.step=x.step;if(x.ew)it.ew=x.ew;if(x.way!=null)it.way=x.way}A.items.push(it)});
  if(planDay){A.planDays.push(planDay);const pr=wuPref(planDay.id);A.wu={w:(A.wu&&A.wu.w)||pr.w,c:(A.wu&&A.wu.c)||pr.c};const pd=(planById(planDay.id)||{days:[]}).days[planDay.day];if(pd&&(pd.wu||pd.cd))A.wuIds={w:pd.wu,c:pd.cd}}
  A.name=!A.name||A.name==='Workout'?name:(A.name.includes(name)?A.name:`${A.name} + ${name}`).slice(0,60);
  rebuildPB();save();U.again=false;U.rest=null;return add.length}
@@ -175,11 +177,11 @@ function ready(){const p=$('#p-today'),d=planOn(todayKey()),pl=S.plan&&planById(
   <div class="sec"><ul class="group">${cu&&!doneToday()?kitRow('uncut:'+todayKey(),`Put ${esc(lc1(dayTitle(cu.name)))} back`):bl&&bl.id?kitRow(`dayEdit:${bl.id}:${bl.day}`,`Add exercises to ${esc(lc1(dayTitle(bl.name)))}`):''}${pl||Q?(nx?kitRow('startNext','Train today anyway',esc(nx.name)):''):kitRow('plans','Choose a plan')}${kitRow('quick','Pick a quick workout')}${kitRow('addEx','Choose exercises yourself')}${kitRow('cardio','Log cardio')}</ul></div>`;
   return act(pl||Q?'':'<button class="go" data-do="plans">Choose a plan</button>')}
  if(isYoga(d))return yogaReady(d);
- const x0=d.items[0],ex=exBy(x0[0]),fake={ex:x0[0],note:(x0[3]||{}).note,rng:(x0[3]||{}).rng,step:(x0[3]||{}).step,reps:x0[2],w0:(x0[3]||{}).w,sets:[]},g=gearOf(ex,fake),h=hint(fake),pv=workOnly(prevSets(x0[0]))[0];
+ const x0=d.items[0],ex=exBy(x0[0]),fake={ex:x0[0],note:(x0[3]||{}).note,rng:(x0[3]||{}).rng,step:(x0[3]||{}).step,reps:x0[2],w0:(x0[3]||{}).w,ew:(x0[3]||{}).ew,sets:[]},g=gearOf(ex,fake),h=hint(fake),pv=workOnly(prevSets(x0[0]))[0];
  U.w=h&&h.w!=null?h.w:pv?sh(pv):fake.w0!=null?r1(show(fake.w0)):firstGuess(g);if(g.t==='stack')setStack(stepOf(fake));
  const parts=[...new Set(d.items.map(i=>exBy(i[0]).part))],pA={items:d.items.map(i=>({ex:i[0],sets:[]})),wu:d.planDay?wuPref(d.planDay.id):{w:S.cfg.wu},wuIds:wuIdsOfDay(d.planDay)};
  p.innerHTML=`<div class="bar"><span></span><b></b><button data-do="otherDay">Change</button></div><section class="studio st rd ${g.t==='stack'?'':'wide'}"><div class="left"><h1>${esc(dayTitle(d.name))}</h1><p class="sub">${esc(d.focus||joinParts(parts))}</p><div class="dials" style="width:150px"><div class="big">${d.items.length}<em>${d.items.length===1?'exercise':'exercises'}</em></div><p class="sub" style="margin-top:8px">About ${estMins(d.items)} minutes${d.cardio&&d.cardio[1]>=30?`, then the walk`:''}${d.planDay&&pl?`<br>Day ${d.planDay.day+1} of ${planById(d.planDay.id)?.days.length||''}`:''}</p></div></div><div class="rig"></div></section>
- ${tipCard(d)}<div class="sec th" style="padding-top:22px"><h2>Today’s exercises</h2>${d.say||d.tip?`<p class="sub">${esc([d.say,d.tip].filter(Boolean).join(' '))}</p>`:''}<ul>${wuRow(pA,'w')}${d.items.map(x=>`<li><button class="row" data-do="how:${esc(x[0])}">${ico(exBy(x[0]),x[3])}<div><b>${esc(exBy(x[0]).name)}</b><small>${esc(targetLine(x))}</small></div>${ssTag((x[3]||{}).g)}</button></li>`).join('')}${walkRow(d.cardio)}</ul></div>`;
+ ${tipCard(d)}<div class="sec th" style="padding-top:22px"><h2>Today’s exercises</h2>${d.say||d.tip?`<p class="sub">${esc([d.say,d.tip].filter(Boolean).join(' '))}</p>`:''}<ul>${wuRow(pA,'w')}${d.items.map((x,j)=>`<li><button class="row" data-do="planEdit:${d.k}:${j}" aria-label="${esc(exBy(x[0]).name)}, ${esc(targetLine(x))}. Change it">${ico(exBy(x[0]),x[3])}<div><b>${esc(exBy(x[0]).name)}</b><small>${esc(targetLine(x))}</small></div>${ssTag((x[3]||{}).g)}${chev}</button></li>`).join('')}${walkRow(d.cardio)}</ul></div>`;
  act(`<button class="go" data-do="start">Start ${esc(lc1(dayTitle(d.name)))}</button>`);
  $('.rig').innerHTML=rig(g);if(g.t==='stack'){plates();pinAt(pinHome());const s=$('.stack');s.classList.add('still')}}
 const wuIdsOfDay=pd=>{const d=pd&&(planById(pd.id)||{days:[]}).days[pd.day];return d&&(d.wu||d.cd)?{w:d.wu,c:d.cd}:undefined};

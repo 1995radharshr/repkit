@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.6.0 (28 Dec 2026)
+- New: tap a planned exercise on Today, or in a coming day of My Plan, and change its sets, reps, weight, or Normal / Top set / Drop set before starting.
+- "Just today" (or "Just this time") counts for that turn of the workout only and moves along if the day is missed. "Every time" is written into your own copy of the plan, in every day of the same name.
+- "Back to the plan" on the sheet, and Undo after saving. How to do it and Swap are on the same sheet; a swap follows the same choice.
+- Light weeks stay light: the sheet says so when "Every time" asks for more sets.
+- A weight set by hand opens the exercise; once that session is logged, going heavier carries on from it.
+- Exercise rows on Today have an arrow. Throwing away a workout twice in a row no longer logs an error.
+- Saved data: new optional fields `edit` and `from`, and `ew`, `way`, `o` on a planned exercise. Older versions open and keep them and don't use them.
+- New file `src/edit.js` and new test `edit.mjs`.
+- Offline helper renamed to `repkit-3.6.0` so phones update.
+
 ## 3.5.0 (28 Dec 2026)
 - New: each exercise can be done with a top set or with a drop at the end. The choice is under Change on Today and is remembered per exercise. Not offered for holds, for body weight with nothing added, or on assisted machines, where less weight is harder.
 - Top set: the sets after the first are filled in about 10% lighter, at the nearest weight the lift can be set to and at least one step down, at the top of the rep range. A set counts as a lighter one only if it really was lighter. Rest and the number of sets stay the same.

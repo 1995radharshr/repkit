@@ -2,7 +2,13 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.5.0** (28 Dec 2026)
+**Version 3.6.0** (28 Dec 2026)
+
+## What's new in 3.6
+- **Change a planned exercise before you do it.** Tap it on Today, or in a coming day of My Plan, and set the sets, reps and weight, or choose Normal, Top set or Drop set.
+- **Just today, or every time.** Just today is the usual choice and leaves your plan alone. If you miss the day, the change moves along with that workout. Every time is written into your own copy of the plan.
+- **Easy to take back**: Undo right after saving, or Back to the plan later.
+- How to do it and Swap are on the same sheet. A swap follows the same choice.
 
 ## What's new in 3.5
 - **Top sets and drop sets, inside each exercise.** Tap **Change** under the sets and choose Normal, Top set or Drop set. RepKit remembers it for that exercise. If you never choose one, everything works as before.

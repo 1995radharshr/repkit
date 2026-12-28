@@ -263,7 +263,7 @@ function nextHint(it){if(!progOn())return null;const ex=exBy(it.ex),[last,before
   const reps=last.map(s=>s.r||0),low=Math.min(...reps),wt=Math.max(...last.map(s=>s.w?kg(s.w,s.u):0));
   if(!(wt>0)){const r=low>=lo?low+1:lo;return {r,txt:low>=lo?`You got ${low}+ on every set. Aim for ${r} reps.`:`Aim for ${r} reps on every set.`}}
   const step=u==='kg'?(it.step||2.5):5,cur=r1(show(wt));
-  if(low>=hi&&!(last.top&&styleOf(it.ex)!=='top')){const nw=r1(cur+step);return {w:nw,r:lo,txt:`You hit ${hi} on every set last time. Try ${nw} ${u} for ${lo} reps.`}}
+  if(low>=hi&&!(last.top&&wayOf(it)!=='top')){const nw=r1(cur+step);return {w:nw,r:lo,txt:`You hit ${hi} on every set last time. Try ${nw} ${u} for ${lo} reps.`}}
   if(low<lo){const wb=before?Math.max(...before.map(s=>s.w?kg(s.w,s.u):0)):0,missedBefore=before&&Math.min(...before.map(s=>s.r||0))<lo&&wb>=wt;
     if(missedBefore&&cur-step>0){const nw=r1(cur-step);return {w:nw,r:lo,txt:`Short of ${lo} reps two sessions running. Drop to ${nw} ${u} and build back up.`}}
     return {w:cur,r:lo,txt:`Stay at ${cur} ${u} and aim for ${lo} reps on every set.`}}
@@ -315,7 +315,7 @@ function restoreFrom(j){const d=j&&j.data?j.data:j;if(!d||!Array.isArray(d.worko
   const pids=new Set(S.plans.map(p=>p.id));(d.plans||[]).forEach(p=>{if(p&&p.id&&!pids.has(p.id))S.plans.push(p)});
   if(d.body&&Array.isArray(d.body.log)){const bk=l=>l.d??l.t,ts=new Set(S.body.log.map(bk));d.body.log.forEach(l=>{if(l&&!ts.has(bk(l)))S.body.log.push(l)});S.body.log.sort((a,b)=>bk(a)-bk(b));if(!S.body.h&&d.body.h)S.body.h=d.body.h}
   if(d.cut)S.cut=mergeCut(S.cut,d.cut);
-  if(d.style)S.style=mergeStyle(S.style,d.style);
+  for(const k of ['style','from','edit'])if(d[k])S[k]=mergeStyle(S[k],d[k]);
   norm();rebuildPB();save();return add.length}
 /* install on the home screen: the browser's own prompt where it offers one, plain steps where it doesn't (iPhone) */
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;

@@ -38,10 +38,10 @@ eng=sw(eng,"i===0?(it.unote||''):'']))}","i===0?(it.unote||''):'']))}\n  for(con
 # by; back on normal sets, its weight stays for one session. A drop is part of the set before it, so it isn't counted as one more
 eng=sw(eng,"const s=it.sets.filter(x=>x.type!=='w'&&x.type!=='d');if(s.length)out.push(s)","const s=it.sets.filter(x=>x.type!=='w'&&x.type!=='d'&&!x.b);s.top=it.sets.some(x=>x.b);if(s.length)out.push(s)")
 eng=sw(eng,"if(!last||last.length<2)return null;","if(!last||last.length<2&&!last.top)return null;")
-eng=sw(eng,"  if(low>=hi){","  if(low>=hi&&!(last.top&&styleOf(it.ex)!=='top')){")
+eng=sw(eng,"  if(low>=hi){","  if(low>=hi&&!(last.top&&wayOf(it)!=='top')){")
 eng=sw(eng,"for(const s of it.sets){st.sets++;","for(const s of it.sets){if(!s.dr)st.sets++;")
 eng=sw(eng,"for(const s of it.sets){sets++;parts[p]=(parts[p]||0)+1;","for(const s of it.sets){if(!s.dr){sets++;parts[p]=(parts[p]||0)+1}")
 eng=sw(eng,"{w:'warm-up',d:'drop',f:'failure'}[s.type]||'normal'","csvType(it,s)")
-eng=sw(eng,"  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n","  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n  if(d.style)S.style=mergeStyle(S.style,d.style);\n")
-cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","...(loc.style||base.style?{style:mergeStyle(loc.style,base.style)}:{}),streaks:union(loc.streaks,base.streaks),")
+eng=sw(eng,"  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n","  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n  for(const k of ['style','from','edit'])if(d[k])S[k]=mergeStyle(S[k],d[k]);\n")
+cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","...Object.fromEntries(['style','from','edit'].filter(k=>loc[k]||base[k]).map(k=>[k,mergeStyle(loc[k],base[k])])),streaks:union(loc.streaks,base.streaks),")
 (h/'src/engine.js').write_text(eng+'\n'); (h/'src/cloud.js').write_text(cloud+'\n'); print(len(eng),len(cloud))
