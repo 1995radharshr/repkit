@@ -2,7 +2,13 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.9.0** (29 Dec 2026)
+**Version 3.10.0** (29 Dec 2026)
+
+## What's new in 3.10
+- **Your steps on Today.** One line, like 7,000/10,000, with a bar that fills. It shows before and after a workout and on rest days, and stays out of the way while you train.
+- **You type the day's total.** Tap the line and enter the number from your phone's Health app, because a website can't read it. A later total for the same day replaces the earlier one.
+- **Every day is kept.** Past days, also in Me under Steps today, lists them all. A missed day can be filled in, and days that reached 10,000 have a tick.
+- Steps are part of the Google backup and of the backup file.
 
 ## What's new in 3.9
 - **Look back at what you did.** Tap an exercise of a finished day, on Today, in My Plan or in the calendar in Me, to see every set. How to do it is one tap further.

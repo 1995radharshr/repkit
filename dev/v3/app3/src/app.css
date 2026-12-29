@@ -81,3 +81,7 @@ input,textarea{-webkit-user-select:text;user-select:text;outline-offset:0}
 .wset.three .mid{top:27%;height:46%}.wset.three .wh [data-do^=spin]{height:27%}
 .typ+.sub{margin-top:10px}
 .tk.tl{width:auto;display:flex;align-items:center;gap:9px;padding-inline:12px 9px;font-size:15px;font-weight:500;color:var(--ink2)}
+/* the day's steps on Today: one line and a thin bar, black iron as it fills. Red stays with "you are here" */
+.sline{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:9px 8px;width:calc(100% - 2*var(--m));margin:20px var(--m) 0;padding:6px 0;font-size:17px;font-weight:500;text-align:start;transition:opacity .2s}.sline:active{opacity:.4}
+.sline .n{color:var(--ink2);font-weight:400;font-variant-numeric:tabular-nums}.sline b{color:var(--ink);font-weight:600}.sline i{grid-column:1/-1;height:5px;border-radius:3px;background:linear-gradient(var(--ink) 0 0) no-repeat 0/var(--p) 100% var(--fill2)}
+.typ .sn{width:5.2ch;min-width:0}.sday .r{display:inline-flex;align-items:center;gap:7px}.sday svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

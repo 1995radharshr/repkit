@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.10.0 (29 Dec 2026)
+- New: the day's steps against 10,000 on Today, like 7,000/10,000, with a bar. Shown before and after a workout and on rest days, not during one.
+- New: tapping it lets you type the day's total. It replaces the day's earlier total and is never added to it. Left open past midnight, the number stays with the day it was opened for.
+- New: Past days, also in Me under Steps today: the last seven days, then every older day with a total. Any of them can be filled in, corrected or cleared.
+- Google backup joins steps day by day, and the total saved last wins. A backup file adds the days you don't have and keeps your own number for the others.
+- Saved data: `steps` is now {date: {n, t}}. The plain numbers that version 1.1.0 left there are still read. The goal is a fixed 10,000; the old saved `cfg.stepGoal` is left alone and not used.
+- New file src/steps.js, new test steps.mjs, and a part 4 in google.mjs.
+- Offline helper renamed to `repkit-3.10.0` so phones update.
+
 ## 3.9.0 (29 Dec 2026)
 - New: tapping an exercise of a finished day shows every set (Today, My Plan, the calendar in Me); How to do it is one tap further.
 - New: the finished page and My Plan sum the day up: exercises and sets done of what was planned, minutes, kilos. Several workouts on one day are added up in My Plan, and Today leads to the earlier one.

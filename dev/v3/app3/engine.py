@@ -53,4 +53,7 @@ eng=sw(eng,"const nw=r1(cur+step);","const nw=r2(cur+step);")
 eng=sw(eng,"const nw=r1(cur-step);","const nw=r2(cur-step);")
 # the open workout comes together set by set (src/keep.js: mergeActive); once Google's copy is in, an older Undo is off, or it would take that out again
 cloud=sw(cloud,"function mergeCloud(base,wks){","function mergeCloud(base,wks){noUndo();")
+# the day's steps (src/steps.js): joined day by day, and a backup file adds the days you don't have. 2.1.0 let the newer copy replace every day
+cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","steps:mergeSteps(loc.steps,base.steps),streaks:union(loc.streaks,base.streaks),")
+eng=sw(eng,"  norm();rebuildPB();save();return add.length}","  norm();backSteps(d.steps);rebuildPB();save();return add.length}")
 (h/'src/engine.js').write_text(eng+'\n'); (h/'src/cloud.js').write_text(cloud+'\n'); print(len(eng),len(cloud))

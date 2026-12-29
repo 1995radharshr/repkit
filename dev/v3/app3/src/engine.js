@@ -317,7 +317,7 @@ function restoreFrom(j){const d=j&&j.data?j.data:j;if(!d||!Array.isArray(d.worko
   if(d.body&&Array.isArray(d.body.log)){const bk=l=>l.d??l.t,ts=new Set(S.body.log.map(bk));d.body.log.forEach(l=>{if(l&&!ts.has(bk(l)))S.body.log.push(l)});S.body.log.sort((a,b)=>bk(a)-bk(b));if(!S.body.h&&d.body.h)S.body.h=d.body.h}
   if(d.cut)S.cut=mergeCut(S.cut,d.cut);
   for(const k of ['style','from','edit'])if(d[k])S[k]=mergeStyle(S[k],d[k]);
-  norm();rebuildPB();save();return add.length}
+  norm();backSteps(d.steps);rebuildPB();save();return add.length}
 /* install on the home screen: the browser's own prompt where it offers one, plain steps where it doesn't (iPhone) */
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!/claude|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}

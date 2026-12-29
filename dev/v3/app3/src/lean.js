@@ -72,10 +72,10 @@ function yogaSave(mins,pd){const now=Date.now(),start=Math.max(now-mins*6e4,keyD
 let ym=45;
 const yogaOwn=()=>sheet('Your own yoga',`<p class="sub">A class or a video counts just as much. How long was it?</p><div class="row"><div>${ym} minutes</div>${stp('ym:-5','ym:5','minutes')}</div><div class="pair"><button class="go" data-do="yogaAdd">Save ${ym} min</button></div>`);
 function yogaReady(d){const y=yo(),on=y&&(y.i||y.el>5);
- $('#p-today').innerHTML=`<div class="bar"><span></span><b></b><button data-do="otherDay">Change</button></div><div class="studio"><div class="top" style="padding-top:64px"><h1>${esc(d.name)}</h1><p class="sub big17">About ${yogaMins(d)} slow minutes for your ${esc(d.focus?d.focus.toLowerCase().replace(' & ',' and '):'whole body')}. The voice takes you through it.</p></div><div class="rest1"><img src="${A('mat')}" alt=""></div></div><div class="sec" style="padding-top:22px"><h2>The moves</h2>${yogaList(d)}</div>`;
+ $('#p-today').innerHTML=`<div class="bar"><span></span><b></b><button data-do="otherDay">Change</button></div><div class="studio"><div class="top" style="padding-top:64px"><h1>${esc(d.name)}</h1><p class="sub big17">About ${yogaMins(d)} slow minutes for your ${esc(d.focus?d.focus.toLowerCase().replace(' & ',' and '):'whole body')}. The voice takes you through it.</p></div><div class="rest1"><img src="${A('mat')}" alt=""></div></div>${stepLine()}<div class="sec" style="padding-top:22px"><h2>The moves</h2>${yogaList(d)}</div>`;
  act(`<button class="alt" data-do="yogaOwn">I did my own</button><button class="go" data-do="start">${on?'Carry on':'Start yoga'}</button>`)}
 function yogaDone(w){const pl=weekPlates(U.fresh),cd=cardioOn(todayKey());
- $('#p-today').innerHTML=`<div class="studio"><div class="top"><h1>${esc(doneName(wTitle(w)))}</h1><p class="sub big17">${many(w.yoga.mins,'minute')} on the mat.${esc(msTxt(msIn(w)))}</p></div>${weekBar(pl)}</div>
+ $('#p-today').innerHTML=`<div class="studio"><div class="top"><h1>${esc(doneName(wTitle(w)))}</h1><p class="sub big17">${many(w.yoga.mins,'minute')} on the mat.${esc(msTxt(msIn(w)))}</p></div>${weekBar(pl)}</div>${stepLine()}
  <div class="sec"><ul class="group">${kitRow('cardio','Add cardio',cd.length?cd.reduce((a,c)=>a+c.mins,0)+' min':'')}${kitRow('again','Train something else')}</ul><div class="caps"><button class="cap" data-do="rmWhole:${w.start}">Remove</button></div></div>`;
  act('<button class="go" data-do="tab:plan">See my week</button>')}
 /* what a finished workout came to, in a few words */

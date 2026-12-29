@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RepKit 3.9.0. How this file is put together (built by dev/v3/app3/build.py, so change the parts there and not here):
+<!-- RepKit 3.10.0. How this file is put together (built by dev/v3/app3/build.py, so change the parts there and not here):
      1. Styles: colours and pages, then the first-run questions, then the library and the rest.
      2. The three pages (Today, My Plan, Me), the tab bar, the first-run questions and the sheet that slides up.
      3. The exercise list and plans, as data.
@@ -353,6 +353,10 @@ input,textarea{-webkit-user-select:text;user-select:text;outline-offset:0}
 .wset.three .mid{top:27%;height:46%}.wset.three .wh [data-do^=spin]{height:27%}
 .typ+.sub{margin-top:10px}
 .tk.tl{width:auto;display:flex;align-items:center;gap:9px;padding-inline:12px 9px;font-size:15px;font-weight:500;color:var(--ink2)}
+/* the day's steps on Today: one line and a thin bar, black iron as it fills. Red stays with "you are here" */
+.sline{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:9px 8px;width:calc(100% - 2*var(--m));margin:20px var(--m) 0;padding:6px 0;font-size:17px;font-weight:500;text-align:start;transition:opacity .2s}.sline:active{opacity:.4}
+.sline .n{color:var(--ink2);font-weight:400;font-variant-numeric:tabular-nums}.sline b{color:var(--ink);font-weight:600}.sline i{grid-column:1/-1;height:5px;border-radius:3px;background:linear-gradient(var(--ink) 0 0) no-repeat 0/var(--p) 100% var(--fill2)}
+.typ .sn{width:5.2ch;min-width:0}.sday .r{display:inline-flex;align-items:center;gap:7px}.sday svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 </style></head><body>
 <div class="app">
@@ -693,7 +697,7 @@ function restoreFrom(j){const d=j&&j.data?j.data:j;if(!d||!Array.isArray(d.worko
   if(d.body&&Array.isArray(d.body.log)){const bk=l=>l.d??l.t,ts=new Set(S.body.log.map(bk));d.body.log.forEach(l=>{if(l&&!ts.has(bk(l)))S.body.log.push(l)});S.body.log.sort((a,b)=>bk(a)-bk(b));if(!S.body.h&&d.body.h)S.body.h=d.body.h}
   if(d.cut)S.cut=mergeCut(S.cut,d.cut);
   for(const k of ['style','from','edit'])if(d[k])S[k]=mergeStyle(S[k],d[k]);
-  norm();rebuildPB();save();return add.length}
+  norm();backSteps(d.steps);rebuildPB();save();return add.length}
 /* install on the home screen: the browser's own prompt where it offers one, plain steps where it doesn't (iPhone) */
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!/claude|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
@@ -817,10 +821,10 @@ function yogaSave(mins,pd){const now=Date.now(),start=Math.max(now-mins*6e4,keyD
 let ym=45;
 const yogaOwn=()=>sheet('Your own yoga',`<p class="sub">A class or a video counts just as much. How long was it?</p><div class="row"><div>${ym} minutes</div>${stp('ym:-5','ym:5','minutes')}</div><div class="pair"><button class="go" data-do="yogaAdd">Save ${ym} min</button></div>`);
 function yogaReady(d){const y=yo(),on=y&&(y.i||y.el>5);
- $('#p-today').innerHTML=`<div class="bar"><span></span><b></b><button data-do="otherDay">Change</button></div><div class="studio"><div class="top" style="padding-top:64px"><h1>${esc(d.name)}</h1><p class="sub big17">About ${yogaMins(d)} slow minutes for your ${esc(d.focus?d.focus.toLowerCase().replace(' & ',' and '):'whole body')}. The voice takes you through it.</p></div><div class="rest1"><img src="${A('mat')}" alt=""></div></div><div class="sec" style="padding-top:22px"><h2>The moves</h2>${yogaList(d)}</div>`;
+ $('#p-today').innerHTML=`<div class="bar"><span></span><b></b><button data-do="otherDay">Change</button></div><div class="studio"><div class="top" style="padding-top:64px"><h1>${esc(d.name)}</h1><p class="sub big17">About ${yogaMins(d)} slow minutes for your ${esc(d.focus?d.focus.toLowerCase().replace(' & ',' and '):'whole body')}. The voice takes you through it.</p></div><div class="rest1"><img src="${A('mat')}" alt=""></div></div>${stepLine()}<div class="sec" style="padding-top:22px"><h2>The moves</h2>${yogaList(d)}</div>`;
  act(`<button class="alt" data-do="yogaOwn">I did my own</button><button class="go" data-do="start">${on?'Carry on':'Start yoga'}</button>`)}
 function yogaDone(w){const pl=weekPlates(U.fresh),cd=cardioOn(todayKey());
- $('#p-today').innerHTML=`<div class="studio"><div class="top"><h1>${esc(doneName(wTitle(w)))}</h1><p class="sub big17">${many(w.yoga.mins,'minute')} on the mat.${esc(msTxt(msIn(w)))}</p></div>${weekBar(pl)}</div>
+ $('#p-today').innerHTML=`<div class="studio"><div class="top"><h1>${esc(doneName(wTitle(w)))}</h1><p class="sub big17">${many(w.yoga.mins,'minute')} on the mat.${esc(msTxt(msIn(w)))}</p></div>${weekBar(pl)}</div>${stepLine()}
  <div class="sec"><ul class="group">${kitRow('cardio','Add cardio',cd.length?cd.reduce((a,c)=>a+c.mins,0)+' min':'')}${kitRow('again','Train something else')}</ul><div class="caps"><button class="cap" data-do="rmWhole:${w.start}">Remove</button></div></div>`;
  act('<button class="go" data-do="tab:plan">See my week</button>')}
 /* what a finished workout came to, in a few words */
@@ -1181,14 +1185,14 @@ const A_=A;
 /* a milestone, said once and quietly */
 const msTxt=ms=>{const m=ms.find(x=>/^[\d,]+ /.test(x));return m?` That makes ${m}.`:ms.includes('Comeback')?' Good to have you back.':ms.includes('Six-day week')?' A full six-day week.':''};
 function ready(){const p=$('#p-today'),d=planOn(todayKey()),pl=S.plan&&planById(S.plan.id);
- if(!d){const nx=nextDay(),cu=cutHere(todayKey()),bl=!cu&&!doneToday()&&blankOn(todayKey()),Q=queued();p.innerHTML=`<div class="studio"><div class="top">${pl||Q||S.sched.some(x=>!x.done)?`<h1>${U.again?'Done for today':'Rest day'}</h1><p class="sub big17">${cu&&!doneToday()?`You removed ${esc(lc1(dayTitle(cu.name)))}. `:bl?`${esc(dayTitle(bl.name))} has no exercises left. `:''}${nx?`${esc(nx.name)} is next, ${esc(whenTxt(nx.k))}.`:Q?`${esc(planById(Q.id).name)} starts ${esc(whenTxt(Q.start))}.`:'Nothing planned.'}</p>`:`<h1>What do you want to train?</h1><p class="sub big17">Follow a plan and this page always knows what’s next.</p>`}</div>${pl?weekBar(weekPlates()):`<div class="rest1"><img src="${A('mat')}" alt=""></div>`}</div>
+ if(!d){const nx=nextDay(),cu=cutHere(todayKey()),bl=!cu&&!doneToday()&&blankOn(todayKey()),Q=queued();p.innerHTML=`<div class="studio"><div class="top">${pl||Q||S.sched.some(x=>!x.done)?`<h1>${U.again?'Done for today':'Rest day'}</h1><p class="sub big17">${cu&&!doneToday()?`You removed ${esc(lc1(dayTitle(cu.name)))}. `:bl?`${esc(dayTitle(bl.name))} has no exercises left. `:''}${nx?`${esc(nx.name)} is next, ${esc(whenTxt(nx.k))}.`:Q?`${esc(planById(Q.id).name)} starts ${esc(whenTxt(Q.start))}.`:'Nothing planned.'}</p>`:`<h1>What do you want to train?</h1><p class="sub big17">Follow a plan and this page always knows what’s next.</p>`}</div>${pl?weekBar(weekPlates()):`<div class="rest1"><img src="${A('mat')}" alt=""></div>`}</div>${stepLine()}
   <div class="sec"><ul class="group">${cu&&!doneToday()?kitRow('uncut:'+todayKey(),`Put ${esc(lc1(dayTitle(cu.name)))} back`):bl&&bl.id?kitRow(`dayEdit:${bl.id}:${bl.day}`,`Add exercises to ${esc(lc1(dayTitle(bl.name)))}`):''}${pl||Q?(nx?kitRow('startNext','Train today anyway',esc(nx.name)):''):kitRow('plans','Choose a plan')}${kitRow('quick','Pick a quick workout')}${kitRow('addEx','Choose exercises yourself')}${kitRow('cardio','Log cardio')}</ul></div>`;
   return act(pl||Q?'':'<button class="go" data-do="plans">Choose a plan</button>')}
  if(isYoga(d))return yogaReady(d);
  const x0=d.items[0],ex=exBy(x0[0]),fake={ex:x0[0],note:(x0[3]||{}).note,rng:(x0[3]||{}).rng,step:(x0[3]||{}).step,reps:x0[2],w0:(x0[3]||{}).w,ew:(x0[3]||{}).ew,sets:[]},g=gearOf(ex,fake),h=hint(fake),pv=workOnly(prevSets(x0[0]))[0];
  U.w=h&&h.w!=null?h.w:pv?sh(pv):fake.w0!=null?w0In(fake.w0):firstGuess(g);if(g.t==='stack')setStack(stepOf(fake));
  const parts=[...new Set(d.items.map(i=>exBy(i[0]).part))],pA={items:d.items.map(i=>({ex:i[0],sets:[]})),wu:d.planDay?wuPref(d.planDay.id):{w:S.cfg.wu},wuIds:wuIdsOfDay(d.planDay)};
- p.innerHTML=`<div class="bar"><span></span><b></b><button data-do="otherDay">Change</button></div><section class="studio st rd ${g.t==='stack'?'':'wide'}"><div class="left"><h1>${esc(dayTitle(d.name))}</h1><p class="sub">${esc(d.focus||joinParts(parts))}</p><div class="dials" style="width:150px"><div class="big">${d.items.length}<em>${d.items.length===1?'exercise':'exercises'}</em></div><p class="sub" style="margin-top:8px">About ${estMins(d.items)} minutes${d.cardio&&d.cardio[1]>=30?`, then the walk`:''}${d.planDay&&pl?`<br>Day ${d.planDay.day+1} of ${planById(d.planDay.id)?.days.length||''}`:''}</p></div></div><div class="rig"></div></section>
+ p.innerHTML=`<div class="bar"><span></span><b></b><button data-do="otherDay">Change</button></div><section class="studio st rd ${g.t==='stack'?'':'wide'}"><div class="left"><h1>${esc(dayTitle(d.name))}</h1><p class="sub">${esc(d.focus||joinParts(parts))}</p><div class="dials" style="width:150px"><div class="big">${d.items.length}<em>${d.items.length===1?'exercise':'exercises'}</em></div><p class="sub" style="margin-top:8px">About ${estMins(d.items)} minutes${d.cardio&&d.cardio[1]>=30?`, then the walk`:''}${d.planDay&&pl?`<br>Day ${d.planDay.day+1} of ${planById(d.planDay.id)?.days.length||''}`:''}</p></div></div><div class="rig"></div></section>${stepLine()}
  ${tipCard(d)}<div class="sec th" style="padding-top:22px"><h2>Today’s exercises</h2>${d.say||d.tip?`<p class="sub">${esc([d.say,d.tip].filter(Boolean).join(' '))}</p>`:''}<ul>${wuRow(pA,'w')}${d.items.map((x,j)=>`<li><button class="row" data-do="planEdit:${d.k}:${j}" aria-label="${esc(exBy(x[0]).name)}, ${esc(targetLine(x))}. Change it">${ico(exBy(x[0]),x[3])}<div><b>${esc(exBy(x[0]).name)}</b><small>${esc(targetLine(x))}</small></div>${ssTag((x[3]||{}).g)}${chev}</button></li>`).join('')}${walkRow(d.cardio)}</ul>${goneRow(d)}</div>`;
  act(`<button class="go" data-do="start">Start ${esc(lc1(dayTitle(d.name)))}</button>`);
  $('.rig').innerHTML=rig(g);if(g.t==='stack'){plates();pinAt(pinHome());const s=$('.stack');s.classList.add('still')}}
@@ -1196,7 +1200,7 @@ const wuIdsOfDay=pd=>{const d=pd&&(planById(pd.id)||{days:[]}).days[pd.day];retu
 const joinParts=ps=>{ps=ps.map(p=>p.toLowerCase()).slice(0,4);return (ps.length>1?ps.slice(0,-1).join(', ')+' and '+ps.at(-1):ps[0]||'').replace(/^./,c=>c.toUpperCase())};
 function emptyActive(){$('#p-today').innerHTML=`<div class="studio"><div class="top"><h1>Your own workout</h1><p class="sub big17">Add the first exercise and it’s ready to log.</p></div><div class="rest1"><img src="${A('mat')}" alt=""></div></div><div class="sec"><ul class="group">${kitRow('dropActive','Never mind, close it')}</ul></div>`;act('<button class="go" data-do="addEx">Add an exercise</button>')}
 function finished(w){if(w.yoga)return yogaDone(w);const ws=S.workouts.filter(x=>x!==w&&dkey(x.start)===dkey(w.start)),key=starKey(w.items),ms=msIn(w),first=S.workouts.length===1,cd=wuOn(w,'c')&&!(w.wuDone&&w.wuDone.c),pl=weekPlates(U.fresh);
- $('#p-today').innerHTML=`<div class="studio"><div class="top"><h1>${first?'Day one, done':esc(doneName(wTitle(w)))}</h1><p class="sub big17">${esc(daySum(w))}${esc(msTxt(ms))}</p></div>${weekBar(pl)}</div>
+ $('#p-today').innerHTML=`<div class="studio"><div class="top"><h1>${first?'Day one, done':esc(doneName(wTitle(w)))}</h1><p class="sub big17">${esc(daySum(w))}${esc(msTxt(ms))}</p></div>${weekBar(pl)}</div>${stepLine()}
  ${first&&!FB.user?`<div class="card"><h3>Keep it safe</h3><p class="sub">Save your plan and today’s numbers to your Google account, so a new phone never costs you your progress.</p><div class="pair"><button class="go gg" data-do="google">${G_}Save with Google</button></div></div>`:''}
  ${walkCard(w)}<div class="sec th"><h2>What you did</h2>${key?`<span class="sub">${key}</span>`:''}<ul>${w.items.map((x,j)=>didRow(w,x,j)).join('')}</ul>${leftTxt(w)}<div class="caps"><button class="cap" data-do="doneSheet:${w.start}">Remove</button></div></div>
  <div class="sec"><ul class="group">${ws.length?kitRow('day:'+todayKey(),'Earlier today',esc(ws.map(wTitle).join(', '))):''}${cd?kitRow('wu:c','Cool-down',rtMins(wuIdsFor(w,'c'))+' min'):''}${kitRow('cardio','Add cardio',cardioOn(todayKey()).length?cardioOn(todayKey()).reduce((a,c)=>a+c.mins,0)+' min':'')}${kitRow('again','Train something else')}</ul></div>`;
@@ -1268,6 +1272,41 @@ const leftTxt=w=>w.left&&w.left.length?`<p class="sub nt">Left out: ${esc(w.left
 function didSheet(start,j,k){const w=S.workouts.find(x=>x.start===+start)||(S.active&&S.active.start===+start?S.active:null),x=w&&w.items[j];if(!x)return hide();const e=exBy(x.ex),n=mainSets(x).length,g=goalOf(w,x);
  sheet(e.name,`<p class="sub">${esc(dayTitle(wTitle(w)))}, ${esc(onDay(w.start))}${n<g?`. ${n} of ${many(g,'set')}`:''}</p><ul style="margin-top:6px">${x.sets.map((s,i)=>`<li><div class="row set"><div><b>${setLabel(x,i)}</b>${failed(s)||s.type&&!s.dr?`<small>${failed(s)?'To failure':{w:'Warm-up',d:'Drop set'}[s.type]||''}</small>`:''}</div><span class="r">${marks(x.ex,[s])}<span class="v">${esc(setTxt(s,e))}</span></span></div></li>`).join('')}</ul>${x.unote?`<p class="sub nt">${esc(x.unote)}</p>`:''}
  <ul class="group" style="margin-top:14px">${kitRow(`howDid:${start}:${j}${k?':'+k:''}`,'How to do it')}</ul>`,k?{go:()=>daySheet(k)}:null)}
+
+/* ===== Steps (3.10.0): the day's total against 10,000, typed in by you, one total for every day =====
+   A website can't read the phone's Health app, so the number comes from you. The total you save for a day replaces the one before it: it is never added up.
+   Saved as S.steps = {'2026-12-29': {n: 7000, t: when you saved it}}. RepKit 1.1.0 kept plain numbers in the same place; those are read as they are.
+   A total you cleared is kept as n: 0, so an older copy in Google can't bring it back */
+const STEP_GOAL=10000,STEP_MAX=150000,nTxt=n=>n.toLocaleString('en');
+const stepsNum=x=>{const n=Math.round(+(x&&typeof x==='object'?x.n:x));return n>0?n:0},stepsAt=x=>x&&typeof x==='object'&&+x.t||0;
+const stepsOn=k=>stepsNum((S.steps||{})[k]);
+/* two copies come together day by day: the total saved last wins, whichever phone it was typed on */
+function mergeSteps(a={},b={}){const o={...a};for(const k in b||{})if(!(k in o)||stepsAt(b[k])>stepsAt(o[k])||stepsAt(b[k])===stepsAt(o[k])&&stepsNum(b[k])>stepsNum(o[k]))o[k]=b[k];return o}
+/* a backup file only adds: days it has and you don't. A day you have here keeps your number */
+function backSteps(d){for(const k in d||{}){const n=stepsNum(d[k]);if(/^\d{4}-\d\d-\d\d$/.test(k)&&n&&n<=STEP_MAX&&!stepsOn(k))S.steps[k]={n,t:Date.now()}}}
+
+/* ---- the line on Today: before and after a workout and on rest days, never while you train ---- */
+const stepLine=()=>{const n=stepsOn(todayKey());return `<button class="sline" data-do="steps" aria-label="Steps today, ${nTxt(n)} of ${nTxt(STEP_GOAL)}. Change it"><span>Steps</span><span class="n"><b>${nTxt(n)}</b>/${nTxt(STEP_GOAL)}</span>${chev}<i style="--p:${Math.min(100,n/STEP_GOAL*100)}%"></i></button>`};
+
+/* ---- typing a day's total. `list`: came from the list of days, and goes back to it ---- */
+const stepsDay=k=>{const d=Math.round((keyDate(todayKey())-keyDate(k))/864e5);return d===0?'today':d===1?'yesterday':'on '+(d<7?FULLD[wdOf(k)]:keyDate(k).toLocaleDateString('en',{month:'short',day:'numeric',...(k.slice(0,4)!==todayKey().slice(0,4)?{year:'numeric'}:{})}))};
+function stepsSheet(k=todayKey(),list){const n=stepsOn(k);sheet('Steps '+stepsDay(k),`<div class="typ"><input id="sn" class="sn" inputmode="numeric" autocomplete="off" maxlength="9" value="${n?nTxt(n):''}" placeholder="0" aria-label="Steps ${stepsDay(k)}"><span>/${nTxt(STEP_GOAL)}</span></div><p class="sub" id="snt" role="status">The day’s total, from your phone’s Health app.</p>
+ <div class="pair"><button class="go" data-do="stepsSave:${k}${list?':1':''}">Save</button></div>${list?'':`<ul class="group" style="margin-top:14px">${kitRow('stepsList','Past days')}</ul>`}`,list?{go:stepsList}:null);const e=$('#sn');e.focus();e.select()}
+/* 7000, 7,000, 7 000 and 6,999.6 are all understood. Nothing typed clears the day */
+const stepsRead=v=>{v=String(v).trim();if(!v)return 0;if(/^\d{1,3}([.,'’\s]\d{2,3})*[.,'’\s]\d{3}$/.test(v))return +v.replace(/\D/g,'');const n=/^\d+([.,]\d+)?$/.test(v)?parseFloat(v.replace(',','.')):/^\d{1,3}(,\d{2,3})*,\d{3}\.\d+$/.test(v)?parseFloat(v.replace(/,/g,'')):NaN;return Math.round(n)};
+function stepsSave(k,list){const e=$('#sn'),n=stepsRead(e.value),was=stepsOn(k);if(!(n>=0&&n<=STEP_MAX)){$('#snt').textContent=n>STEP_MAX?'That’s more than anyone walks in a day. Check the number.':'Just the number, like 7000.';e.focus();return e.select()}
+ noUndo();if(n||was||(S.steps||{})[k]){S.steps={...S.steps,[k]:{n,t:Date.now()}};save()}   // an Undo still on screen must never take these steps with it
+ redraw();if(list)stepsList();else hide();if(n>=STEP_GOAL&&was<STEP_GOAL)sfx('complete');toast(n>=STEP_GOAL&&was<STEP_GOAL?`${nTxt(STEP_GOAL)} reached`:n?`${nTxt(n)} steps saved`:'No steps saved for that day')}
+
+/* ---- every day: the last seven, so a missed one can still be filled in, then every older day that has a total ---- */
+let stepsAll=0;const STEP_SHOW=30;
+function stepsList(all){if(all!=null)stepsAll=all;const tk=todayKey(),wk=Array.from({length:7},(_,i)=>addDays(tk,-i)),old=Object.keys(S.steps||{}).filter(k=>k<wk[6]&&stepsOn(k)).sort().reverse(),show=stepsAll?old:old.slice(0,STEP_SHOW);
+ const row=k=>{const n=stepsOn(k),d=stepsDay(k).replace(/^on /,'').replace(/^./,c=>c.toUpperCase());return `<li><button class="row sday" data-do="steps:${k}:1" aria-label="${d}, ${n?nTxt(n)+' steps':'nothing saved'}${n>=STEP_GOAL?', goal reached':''}. Change it"><div>${d}</div><span class="r${n?' v':''}">${n>=STEP_GOAL?tick_:''}${n?nTxt(n):'Add'}</span></button></li>`};
+ sheet('Steps',`<ul>${wk.map(row).join('')}</ul>${old.length?`<h3 class="h3">Earlier</h3><ul>${show.map(row).join('')}</ul>${old.length>show.length?`<button class="link" data-do="stepsList:1">See all ${nTxt(old.length)}</button>`:''}`:''}`)}
+
+/* midnight with one of these open: a total you are typing stays with the day it was opened for, and its title says so */
+const stepsNight=()=>{if(!dlg.open||closing||document.hidden)return;const b=$('[data-do^="stepsSave:"]'),l=$('.sday');if(b)$('#ti').textContent='Steps '+stepsDay(b.dataset.do.split(':')[1]);else if(l&&l.dataset.do!==`steps:${todayKey()}:1`)stepsList()};
+for(const [o,t] of [[document,'visibilitychange'],[window,'pageshow'],[window,'focus']])o.addEventListener(t,()=>stepsNight());setInterval(()=>stepsNight(),15e3);
 
 /* ===== Count with me: the voice-paced set. Timing, words and rules are the working app's; only what it draws is new ===== */
 const C={on:false,i:0,ex:null,run:false,count:0,side:1,s1:0,el:0,last:0,lead:0,brace:0,sw:0,pi:0,pt:0,hit:false,done:false,ph:[],ci:-1,tip:null,pend:null,said:{},timer:0,
@@ -1658,9 +1697,9 @@ function me(anim){const pg=$('#p-me'),L=lifts(),now=new Date();if(!U.month)U.mon
  pg.innerHTML=`<div class="bar"><span></span><b></b></div>${top}
  <div class="sec"><div class="hh"><h2>${many(cnt,'workout')} in ${first.toLocaleDateString('en',{month:'long',...(y!==now.getFullYear()?{year:'numeric'}:{})})}</h2><span class="nav2"><button data-do="mon:-1" aria-label="Month before"><svg viewBox="0 0 8 14"><path d="M6.800 1.200L1.200 7l5.600 5.800"/></svg></button><button data-do="mon:1" aria-label="Month after" ${isNow?'disabled':''}><svg viewBox="0 0 8 14"><path d="M1.200 1.200L6.800 7l-5.600 5.800"/></svg></button></span></div><div class="cal">${['M','T','W','T','F','S','S'].map(d=>`<span class="h">${d}</span>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:n},(_,i)=>i+1).map(d=>{const k=`${pre}-${pad(d)}`,t=days.has(k);return `<${t?'button':'span'} class="${k===tk?'n':t?'t':''}" ${t?`data-do="day:${k}" aria-label="${dayWord(k)}, trained"`:''}>${d}</${t?'button':'span'}>`}).join('')}</div></div>
  ${bests.length?`<div class="sec th"><h2>Your best sets</h2><ul>${bests.slice(0,5).map(bestRow).join('')}</ul>${bests.length>5?`<button class="cap" style="margin-top:12px" data-do="allBests">See all ${bests.length}</button>`:''}</div>`:''}
- <div class="sec"><h2>Your kit</h2><ul class="group">${kitRow('library','Exercise library')}${kitRow('cardio','Cardio this week',S.cardioLive?'Running':wkC+' min')}${kitRow('body','Body weight',bw?`${r1(show(bw.kg))} ${S.unit}`:'')}${kitRow('restTimes','Rest times')}</ul>
+ <div class="sec"><h2>Your kit</h2><ul class="group">${kitRow('library','Exercise library')}${kitRow('stepsList:0','Steps today',nTxt(stepsOn(todayKey())))}${kitRow('cardio','Cardio this week',S.cardioLive?'Running':wkC+' min')}${kitRow('body','Body weight',bw?`${r1(show(bw.kg))} ${S.unit}`:'')}${kitRow('restTimes','Rest times')}</ul>
  <ul class="group" style="margin-top:14px">${kitRow('voice','Spoken guidance',S.vmode==='off'?'Off':'On')}<li><button class="row" role="switch" aria-checked="${progOn()}" data-do="prog"><div>Tell me when to go heavier</div><span class="sw"></span></button></li>${kitRow('googleSheet','Google backup',FB.user?(FB.state==='error'?'Waiting for signal':'On'):'Off')}${kitRow('more_','More')}</ul></div>
- <p class="end">RepKit <span id="ver">3.9.0</span></p>`}
+ <p class="end">RepKit <span id="ver">3.10.0</span></p>`}
 const bestRow=([id,p])=>{const e=exBy(id);return `<li><button class="row" data-do="how:${esc(id)}">${ico(e)}<div><b>${esc(e.name)}</b><small>${onDay(p.date).replace(/^./,c=>c.toUpperCase())}</small></div><span class="r v">${esc(setTxt(p.s,e))}</span></button></li>`};
 /* ---- cardio ---- */
 let ck='brisk',cm=15;const cardioLines=k=>{const c=cardioOn(k);return c.length?`<h3 class="h3">Cardio</h3><ul>${c.map(x=>`<li><div class="row"><div>${esc(cType(x.type)[1])}</div><span class="r">${x.mins} min${x.km?`, ${r1(showD(x.km))} ${distU()}`:''}</span></div></li>`).join('')}</ul>`:''};
@@ -1897,6 +1936,7 @@ const DO={
  rmCustom(id){if(S.active&&S.active.items.some(x=>x.ex===id))return toast('It’s in today’s workout');snapshot('Exercise removed');S.custom=S.custom.filter(e=>e.id!==id);save();libDraw()},
  cardio(){cardioSheet()},ck(k){ck=k;cardioSheet()},cm(d){cm=Math.max(5,Math.min(300,cm+ +d));cardioSheet()},cardioAdd(){const km=parseFloat(String($('#ckm')?.value||'').replace(',','.')),c={id:'c'+nid(),type:ck,t:Date.now()-cm*6e4,mins:cm};if(km>0)c.km=S.unit==='kg'?km:km*1.609;S.cardio.push(c);S.lastCardio=ck;save();sfx('complete');hide();redraw();toast(`${cm} minutes added`)},cardioRm(id){snapshot('Session removed');S.cardio=S.cardio.filter(c=>c.id!==id);save();redraw();cardioSheet()},
  cardioStart(){S.cardioLive={type:ck,start:Date.now()};S.lastCardio=ck;save();redraw();cardioSheet()},cardioStop(){const L=S.cardioLive;if(!L)return;const m=Math.max(1,Math.round((Date.now()-L.start)/6e4));S.cardio.push({id:'c'+nid(),type:L.type,t:L.start,mins:m});S.cardioLive=null;save();sfx('done');hide();redraw();toast(`${many(m,'minute')} saved`)},
+ steps(k,l){stepsSheet(k,l)},stepsList(a){stepsList(a==null?0:+a)},stepsSave(k,l){stepsSave(k,l)}, /* the day's steps: src/steps.js */
  body(){bodySheet()},bodySave(){const k=kg(U.bw,S.unit),l=S.body.log.at(-1),t=Date.now();if(k<20||k>400)return;if(l&&dkey(l.t??l.d)===todayKey()){l.kg=k;l.t=t}else S.body.log.push({t,kg:k});save();hide();redraw();toast('Saved')},
  restTimes(){restSheet()},restMode(m){if(m==='same')delete S.cfg.restPart;else S.cfg.restPart=S.cfg.restPart||Object.fromEntries(PARTS.map(p=>[p,S.cfg.smart?({Chest:120,Back:120,Quads:120,Hamstrings:120,Glutes:120}[p]||60):S.cfg.restSet]));save();restSheet()},rp(p,d){S.cfg.restPart[p]=Math.max(15,Math.min(420,(S.cfg.restPart[p]??60)+ +d));save();restSheet()},rs(k,d){S.cfg[k]=Math.max(15,Math.min(600,S.cfg[k]+ +d));S.cfg.smart=false;save();restSheet()},smart(){S.cfg.smart=!S.cfg.smart;save();restSheet()},
  voice(){voiceSheet()},vOn(){if(S.vmode==='off')S.vmode=S.vprev&&S.vprev!=='off'?S.vprev:'coach';else{S.vprev=S.vmode;S.vmode='off'}save();redraw();voiceSheet()},sfxT(){S.cfg.sfx=!S.cfg.sfx;if(S.cfg.sfx)sfx('complete');save();voiceSheet()},vName(k){S.vname=k;save();voiceSheet();DO.vTest()},vMode(k){S.vmode=k;save();voiceSheet()},vDown(k){S.down=k==='1';save();voiceSheet()},vTest(){ensureAC();loadVoice(S.vname).then(()=>['test','n1','n2','e_two'].forEach((k,i)=>setTimeout(()=>speak(k,'info'),i?1700+i*900:0)))},
@@ -1914,7 +1954,7 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 addEventListener('click',e=>{if(e.target===scrim)return hide();const b=e.target.closest('button');if(!e.target.closest('.menu,#pick'))menu(0);if(!b||wDragged)return;if(b.dataset.tab){hide();if(b.dataset.tab!==U.tab)go(b.dataset.tab);else $('#p-'+U.tab).scrollTo({top:0,behavior:calm?'auto':'smooth'});return}const d=b.dataset.do;if(!d)return;const [f,...a]=d.split(':');
  try{DO[f]?.(...a)}catch(err){console.error(f,err);if(dlg.open&&f!=='typed')hide();if(!U.ob)redraw()}});   // one bad tap never freezes the page
 addEventListener('input',e=>{const t=e.target;if(t.id==='q'){libQ=t.value;$('#ll').innerHTML=libList()}const d=t.dataset.in;if(d){const [f,id,i]=d.split(':'),p=planById(id);if(!p)return;if(f==='planName')p.name=t.value.slice(0,40)||'My plan';else p.days[+i].name=t.value.slice(0,40)||'Day '+(+i+1);save()}});
-addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ty')DO.typed();if(e.key==='Enter'&&e.target.id==='q')e.target.blur()});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ty')DO.typed();if(e.key==='Enter'&&e.target.id==='sn')$('[data-do^="stepsSave:"]').click();if(e.key==='Enter'&&e.target.id==='q')e.target.blur()});
 addEventListener('change',e=>{if(e.target.id==='wd'&&e.target.value){U.when.k=e.target.value<todayKey()?todayKey():e.target.value;return whenSheet()}if(e.target.id!=='bkfile'||!e.target.files[0])return;const f=e.target.files[0];f.text().then(t=>{const j=JSON.parse(t),n=restoreFrom(j),d=j.data||j;if(!S.plan&&d.plan){S.plan=d.plan}if(U.ob){for(const k of ['unit','goal','vname','vmode','down','name','streaks','wuPref'])if(d[k]!==undefined)S[k]=d[k];Object.assign(S.cfg,d.cfg||{});const have=(a,b)=>{const s=new Set((a||[]).map(x=>x.id));return [...(a||[]),...(b||[]).filter(x=>!s.has(x.id))]};S.cardio=have(S.cardio,d.cardio);S.sched=have(S.sched,d.sched);norm();S.cfg.ob=1}save();hide();obClose();go('today');toast(n?`${many(n,'workout')} brought back`:'Nothing new in that backup')}).catch(()=>toast('That file isn’t a RepKit backup'));e.target.value=''});
 all('.page').forEach(p=>p.addEventListener('scroll',()=>p.classList.toggle('scrolled',p.scrollTop>6),{passive:true}));
 $('#scr').addEventListener('scroll',()=>$('#ob').classList.toggle('scrolled',$('#scr').scrollTop>6),{passive:true});
@@ -1961,7 +2001,7 @@ function mergeCloud(base,wks){noUndo();const loc=S,byId=new Map();
   const newer=(base.updatedAt||0)>(loc.updatedAt||0)?base:loc;
   const active=mergeActive(loc,base,newer,wgone,byId),actStart=(active||{}).start;
   S=Object.assign({},loc,newer,{workouts:[...byId.values()].filter(w=>w.start!==actStart).sort((a,b)=>b.start-a.start),cardio:union(loc.cardio,base.cardio),custom:union(loc.custom,base.custom),...mergePlans(loc,base,newer),sched:newer===base?union(loc.sched,base.sched):union(base.sched,loc.sched),
-    ...(loc.cut||base.cut?{cut:mergeCut(loc.cut,base.cut)}:{}),...Object.fromEntries(['style','from','edit'].filter(k=>loc[k]||base[k]).map(k=>[k,mergeStyle(loc[k],base[k])])),streaks:union(loc.streaks,base.streaks),body:{h:newer.body?.h||loc.body?.h||0,log:union(loc.body?.log,base.body?.log,'t').sort((a,b)=>a.t-b.t)},...(Object.keys(wgone).length?{wgone}:{}),active});norm();applyCut();seePlans()}
+    ...(loc.cut||base.cut?{cut:mergeCut(loc.cut,base.cut)}:{}),...Object.fromEntries(['style','from','edit'].filter(k=>loc[k]||base[k]).map(k=>[k,mergeStyle(loc[k],base[k])])),steps:mergeSteps(loc.steps,base.steps),streaks:union(loc.streaks,base.streaks),body:{h:newer.body?.h||loc.body?.h||0,log:union(loc.body?.log,base.body?.log,'t').sort((a,b)=>a.t-b.t)},...(Object.keys(wgone).length?{wgone}:{}),active});norm();applyCut();seePlans()}
 async function fbInit(cfg){try{
   const V='13.3.0',app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),au=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),fs=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
   const fa=app.initializeApp(cfg),auth=au.getAuth(fa),db=fs.getFirestore(fa);FB.api={au,fs,auth,db};FB.ready=true;
