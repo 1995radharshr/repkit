@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.8.0 (29 Dec 2026)
+3.7.0 was only on the try-out page; its tick is part of this version.
+- New: a round tick on every exercise of the workout you're in, beside "Sets" for the current one and at the end of the row for the others (in place of the arrow). It marks the exercise complete, also with sets left. The rest that is running carries on and counts for the next exercise. A waiting drop is let go, a superset partner carries on alone, and the last open exercise ends the workout as usual. If nothing at all is logged, it asks first.
+- New: "Finish exercise" in words. While you rest with sets left it is a button beside "Start set 4"; on a set, once one is logged, it stands by the tick.
+- No set is ever made up: history, bests, totals and the spreadsheet hold what was logged. An exercise ticked off without a set isn't kept in the finished workout, as before.
+- Undo right after a tick brings back the place and the rest. Later, the tick opens the exercise again with the sets that were left, or room for one more.
+- New: completed exercises are grey on Today, in My Plan's strip and in the day's sheet. Screen readers hear "complete".
+- Changed: tapping a completed exercise opens it and it stays complete. Before, it got one more set straight away; Add set does that now.
+- New: Swap lists every muscle group, in the workout, on a planned exercise and in a plan's day. The same muscle keeps the planned reps and rest. Another muscle, or a hold for a lift, starts with its own reps, weight step and starting weight: from your plan, else from last time, else the usual ones. Halfway through an exercise, another muscle starts with all its sets.
+- Fixed: a swap no longer carries over the old exercise's weight for today, top or drop set, personal note, "per leg", or 8 to 10 as seconds of a hold.
+- New: Remove it on the sheet of a planned exercise. "Just today" has Undo and a "Put it back" line under the list, and moves along if the day is missed. "Every time" asks when the plan has that day twice. The last exercise of a day takes the workout off that date. A superset partner left alone becomes an ordinary exercise.
+- New: weights can be typed on the planned exercise's sheet too, and a small pencil shows where. Decimals are kept to two places; the spreadsheet and the going-heavier rule used to round them to one. A weight logged in the other unit is still shown to one decimal.
+- Fixed: exercises done out of order seemed to lose their sets. Tapping a finished one reopened it, took its sets off the list ("1 set left") and set the wheels back to the suggestion. It now stays complete, and an exercise left half way shows its sets under Still to come.
+- Fixed: the weight and reps you dialled in are kept for each exercise while you look at another one, when the phone locks, and when a Google sync redraws the page. The next set starts from the reps you just did, as it already did for the weight.
+- Fixed: typing a number in the sheet of a logged set saved it, and any other number changed there, before Save was tapped.
+- Fixed: Undo (after a swap, a removal and so on) put everything back as it was, including sets logged after it. Logging or changing a set now switches that Undo off.
+- Fixed: with Google backup, this phone's copy of the open workout always won, even when it was the older one, and Google's newer sets were wiped. A finished workout could also be replaced by an older open copy. The two are now joined set by set, by the moment each set was logged: the copy saved last leads, sets only the other one has are added, and removed sets stay removed. Two different open workouts: the older one goes to history.
+- New: RepKit open twice in the same browser picks up what the other copy saved before it saves itself.
+- Saved data, for the open workout only: `rm` (the times of removed sets) and `re` (opened again, when). Older versions keep them and don't use them.
+- Saved data: one new optional value, `rm: 1`, in the entries of `edit` (an exercise taken out just once). Older versions keep it and show the exercise. The tick uses `done` and `doneAt`, which have always been there.
+- New files `src/done.js`, `src/swap.js` and `src/keep.js`, new tests `done.mjs`, `tickall.mjs`, `swap.mjs`, `remove1.mjs`, `kept.mjs` and `order.mjs`, and more cases in `google.mjs`.
+- Offline helper renamed to `repkit-3.8.0` so phones update.
+
 ## 3.6.0 (28 Dec 2026)
 - New: tap a planned exercise on Today, or in a coming day of My Plan, and change its sets, reps, weight, or Normal / Top set / Drop set before starting.
 - "Just today" (or "Just this time") counts for that turn of the workout only and moves along if the day is missed. "Every time" is written into your own copy of the plan, in every day of the same name.

@@ -44,4 +44,13 @@ eng=sw(eng,"for(const s of it.sets){sets++;parts[p]=(parts[p]||0)+1;","for(const
 eng=sw(eng,"{w:'warm-up',d:'drop',f:'failure'}[s.type]||'normal'","csvType(it,s)")
 eng=sw(eng,"  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n","  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n  for(const k of ['style','from','edit'])if(d[k])S[k]=mergeStyle(S[k],d[k]);\n")
 cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","...Object.fromEntries(['style','from','edit'].filter(k=>loc[k]||base[k]).map(k=>[k,mergeStyle(loc[k],base[k])])),streaks:union(loc.streaks,base.streaks),")
+# weights keep the decimals you typed, like 21.25 (2.1.0 cut them to one in the spreadsheet and in the going-heavier rule).
+# A weight logged in the other unit is still rounded to one decimal, as before
+eng=sw(eng,"const show=k=>S.unit==='kg'?k:k/0.45359;","const show=k=>S.unit==='kg'?k:k/0.45359;\nconst r2=n=>Math.round(n*100)/100,wIn=s=>(s.u||'kg')===S.unit?r2(s.w):r1(show(kg(s.w,s.u))),w0In=k=>S.unit==='kg'?r2(k):r1(show(k));")
+eng=sw(eng,"s.w?r1(show(kg(s.w,s.u))):'',s.w?S.unit","s.w?wIn(s):'',s.w?S.unit")
+eng=sw(eng,"cur=r1(show(wt));","cur=wIn(last.find(s=>s.w&&kg(s.w,s.u)===wt));")
+eng=sw(eng,"const nw=r1(cur+step);","const nw=r2(cur+step);")
+eng=sw(eng,"const nw=r1(cur-step);","const nw=r2(cur-step);")
+# the open workout comes together set by set (src/keep.js: mergeActive); once Google's copy is in, an older Undo is off, or it would take that out again
+cloud=sw(cloud,"function mergeCloud(base,wks){","function mergeCloud(base,wks){noUndo();")
 (h/'src/engine.js').write_text(eng+'\n'); (h/'src/cloud.js').write_text(cloud+'\n'); print(len(eng),len(cloud))

@@ -5,8 +5,8 @@ const onDay=t=>{const k=dkey(t),d=Math.round((keyDate(todayKey())-keyDate(k))/86
 const doneName=n=>/^(push|pull|legs?|upper|lower|chest|back|arms|shoulders|core)$/i.test(n)?`${n} day is done`:`${n} is done`;
 const dayTitle=n=>/^(push|pull|legs?|upper|lower|chest|back|arms|core)$/i.test(n)?`${n} day`:n;
 /* what the screen remembers between visits (never the training data itself) */
-const keepUI=()=>{try{localStorage.setItem('repkit-ui',JSON.stringify({cur:UI.cur,rest:U.rest,said:U.said,last:U.last,yo:U.yo}))}catch(e){}};
-try{const j=JSON.parse(localStorage.getItem('repkit-ui')||'null');if(j)U.yo=j.yo;if(j&&S.active){UI.cur=j.cur;U.said=j.said||'';U.last=j.last;if(j.rest&&j.rest.end>Date.now())U.rest=j.rest}}catch(e){}
+const keepUI=()=>{try{localStorage.setItem('repkit-ui',JSON.stringify({cur:UI.cur,rest:U.rest,said:U.said,last:U.last,yo:U.yo,keep:U.keep}))}catch(e){}};
+try{const j=JSON.parse(localStorage.getItem('repkit-ui')||'null');if(j)U.yo=j.yo;if(j&&S.active){UI.cur=j.cur;U.said=j.said||'';U.last=j.last;U.keep=j.keep||{};if(j.rest&&j.rest.end>Date.now())U.rest=j.rest}}catch(e){}
 
 const targetOf=it=>Math.max(it.target||defSets(),it.sets.length),isDone=it=>!openIt(it);
 const setsDone=A=>A.items.reduce((a,x)=>a+mainSets(x).length,0),setsAll=A=>A.items.reduce((a,x)=>a+(x.done?mainSets(x).length:planned(x)),0);
@@ -22,17 +22,17 @@ const workOnly=a=>a.filter(s=>s.type!=='w'&&!s.dr);                             
 const firstGuess=g=>S.unit==='kg'?{stack:20,bar:20,db:8,kb:12}[g.t]||0:{stack:40,bar:45,db:15,kb:25}[g.t]||0;
 const stepOf=it=>S.unit==='kg'?(it.step||2.5):5;
 /* fill the wheels for the next set: your last set today, else today's target, else last time, else the plan */
-function load(){const A=S.active,it=A&&A.items[UI.cur];if(!it)return;checkDrops(A);const ex=exBy(it.ex),g=gearOf(ex,it),prev=workOnly(prevSets(it.ex)),mine=workOnly(it.sets),n=mine.length,h=hint(it),row=(it.rows||[])[0]||{},hold=ex.kind==='hold',ls=mine.at(-1);
+function load(){const A=S.active,it=A&&A.items[UI.cur];if(!it)return;wheelsKeep();checkDrops(A);const ex=exBy(it.ex),g=gearOf(ex,it),prev=workOnly(prevSets(it.ex)),mine=workOnly(it.sets),n=mine.length,h=hint(it),row=(it.rows||[])[0]||{},hold=ex.kind==='hold',ls=mine.at(-1);
  /* the drop: about 20% off the set you just did; as many reps as last time's drop, else a bit over half */
- if(it.dp&&ls){const p=prevSets(it.ex).find(s=>s.dr);U.w=lighter(sh(ls),DROPCUT,it)??sh(ls);U.addW=U.w>0;U.v=p?p.r:Math.max(1,Math.round((ls.r||10)*.6));return regrid(it,g)}
+ if(it.dp&&ls){const p=prevSets(it.ex).find(s=>s.dr);U.w=lighter(sh(ls),DROPCUT,it)??sh(ls);U.addW=U.w>0;U.v=p?p.r:Math.max(1,Math.round((ls.r||10)*.6));wheelsBack(it);return regrid(it,g)}
  const after=n&&wayOf(it)==='top'&&canStyle(it);                                                   // a set after the top set: lighter, at the top of the rep range
- let w=row.w!=null&&row.w!==''?+row.w:ls?sh(ls):h&&h.w!=null?h.w:prev.length?sh(prev[0]):it.w0!=null?r1(show(it.w0)):0;
+ let w=row.w!=null&&row.w!==''?+row.w:ls?sh(ls):h&&h.w!=null?h.w:prev.length?sh(prev[0]):it.w0!=null?w0In(it.w0):0;
  if(!w&&g.t!=='bw'&&!prev.length&&!ls)w=firstGuess(g);
  if(after&&n===1){const l=lighter(sh(ls),TOPCUT,it);if(l!=null)w=l}
  U.w=w;U.addW=w>0;
- U.v=Math.round(hold?(+row.s||(h?h.r:prev[n]?.s||it.reps||ex.hold||30)):(+row.r||(h?h.r:prev[n]?.r||prev.at(-1)?.r||it.reps||S.cfg.reps||10)));
+ U.v=Math.round(hold?(+row.s||(h?h.r:prev[n]?.s||it.reps||ex.hold||30)):(+row.r||(ls?ls.r:h?h.r:prev[n]?.r||prev.at(-1)?.r||it.reps||S.cfg.reps||10)));
  if(after&&!hold&&row.r==null)U.v=repRange(it)[1];
- regrid(it,g)}
+ wheelsBack(it);regrid(it,g)}
 function regrid(it,g){const st=stepOf(it);if(g.t==='stack'&&U.w>0)setStack(st);U.grid=gridFor(U.w||st,st);if(g.t==='bw')U.grid=[0,...gridFor(U.w||st,st)]}
 /* one quiet line under the exercise: how this set compares, or what the plan says */
 function note(it,ex){if(it.dp)return 'As many as you can';const prev=workOnly(prevSets(it.ex)),mine=workOnly(it.sets),n=mine.length;if(n&&wayOf(it)==='top'&&U.w<sh(mine[0])-.01)return 'Lighter than your top set';const hold=ex.kind==='hold',day=prev.length?onDay(lastStart(it.ex)):'';
@@ -56,28 +56,28 @@ function today(){const p=$('#p-today');cancelAnimationFrame(raf);const A=S.activ
  if(!A){U.rest=null;const dn=!U.again&&doneToday();if(dn)return finished(dn);return ready()}
  if(!A.items.length)return emptyActive();checkDrops(A);
  if(UI.cur==null||!A.items[UI.cur]){const f=focusIdx(A);UI.cur=f<0?A.items.length-1:f;load()}
- const it=A.items[UI.cur],ex=exBy(it.ex),g=gearOf(ex,it),i=mainSets(it).length,tg=planned(it),dp=it.dp&&!U.rest,resting=!!U.rest,hold=ex.kind==='hold',full=isDone(it);
+ const it=A.items[UI.cur],ex=exBy(it.ex),g=gearOf(ex,it),i=mainSets(it).length,shut=early(it),tg=shut?i:planned(it),dp=it.dp&&!U.rest,resting=!!U.rest,hold=ex.kind==='hold',full=isDone(it);
  if(!U.grid.length)load();
  const nxI=resting?focusIdx2(A):-1,nw=nxI>=0&&nxI!==UI.cur?A.items[nxI]:null,li=resting&&U.last?A.items[U.last.i]:null,ls=li&&li.sets.at(-1);
- const segs=`<div class="segs" role="group" aria-label="${i} of ${tg} sets done">${Array.from({length:tg},(_,j)=>`<i class="${dp&&j===i-1?'n':j<i?'d':j===i?'n':''}"></i>`).join('')}</div>`;
- const lv=C.on?C:null;
- const setN=dp?'Drop set, no rest':`${it.g?`Superset ${it.g}, set`:'Set'} ${Math.min(i+1,tg)} of ${tg}`;
+ const segs=`<div class="segs" role="group" aria-label="${shut?`Complete, ${many(i,'set')} done`:`${i} of ${tg} sets done`}">${Array.from({length:Math.max(1,tg)},(_,j)=>`<i class="${dp&&j===i-1?'n':shut||j<i?'d':j===i?'n':''}"></i>`).join('')}</div>`;
+ const lv=C.on?C:null,stop=resting&&!nw&&!full;   // resting with sets left: you can also stop here
+ const setN=dp?'Drop set, no rest':shut?i?`${many(i,'set')} done`:'No sets logged':`${it.g?`Superset ${it.g}, set`:'Set'} ${Math.min(i+1,tg)} of ${tg}`;
  const left=resting?`<h1 class="sd">${esc(U.said)}</h1><p class="sub">${ls?failBtn(setTxt(ls,exBy(li.ex),1),failed(ls),isPB(li.ex,ls)):''}</p><div class="dials" style="width:auto"><div><div class="big clock" id="rt" role="timer">${fmt(Math.max(0,(U.rest.end-Date.now())/1e3))}</div><p class="sub" style="margin-top:8px">${nw?`Rest, then ${esc(lc1(exBy(nw.ex).name))}`:`Rest, then set ${i+1} of ${tg}`}</p><div style="display:flex;gap:8px;margin-top:16px"><button class="cap" data-do="more">Add 30 s</button><button class="cap" data-do="undoSet">Undo</button></div></div></div>`
  :`<h1><button data-do="how:${esc(it.ex)}" aria-label="${esc(ex.name)}, how to do it">${esc(ex.name)}${play_}</button></h1><p class="sub">${full?setN:failBtn(setN,failOn())}<br><span id="snt">${esc(noteNow())}</span></p>
   <div class="dials">${g.t==='bw'&&!U.addW?`<div class="big bw"><span>Body<br>weight</span><button class="cap" data-do="addW">Add weight</button></div>`:wheel('w','Weight',U.grid,nearIdx(U.grid,U.w),()=>unitOf(ex,it)+(g.t==='bw'?' added':''),v=>setW(v,0,1),1)}
   ${lv?`<div class="cnt_"><div class="big"><span id="rp"></span><em id="ro"></em></div><p class="sub" id="cph"></p></div>`:hold?wheel('v','Seconds',holdGrid(U.v),nearIdx(holdGrid(U.v),U.v),v=>ex.sides==='each'?'s a side':'seconds',v=>{U.v=v},1):wheel('v','Reps',Array.from({length:100},(_,i)=>i+1),Math.max(0,U.v-1),repsUnit(ex),v=>{U.v=v},1)}</div>`;
- const then=A.items.map((y,j)=>[y,j]).filter(([y,j])=>j!==UI.cur&&openIt(y)),had=A.items.map((y,j)=>[y,j]).filter(([y,j])=>j!==UI.cur&&!openIt(y)&&y.sets.length);
+ const then=A.items.map((y,j)=>[y,j]).filter(([y,j])=>j!==UI.cur&&openIt(y)),had=A.items.map((y,j)=>[y,j]).filter(([y,j])=>j!==UI.cur&&!openIt(y));
  const kept=p.querySelector('.rig'),key=it.ex+g.t+(g.t==='stack'?U.per+'/'+U.off:''),same=kept&&kept.dataset.k===key&&g.t==='stack';
  const prev=workOnly(prevSets(it.ex));
  p.innerHTML=`<div class="bar"><span id="ck">${clockTxt(A)}</span><b>${esc(dayTitle(wTitle(A)))}</b><button data-do="finAsk">Finish</button></div>
  <section class="studio st ${g.t==='stack'?'':'wide'}">${segs}<div class="left">${left}</div><div class="rig"></div></section>
- <div class="sec" style="padding-top:22px"><h2>Sets</h2><ul>${Array.from({length:it.sets.length+(dp?1:0)+Math.max(0,tg-i)},(_,j)=>{const L=it.sets.length,s=it.sets[j],drop=dp&&j===L,nowS=j===L&&!full,q=i+j-L-(dp?1:0),pv=drop?prevSets(it.ex).find(x=>x.dr):prev[s?j:q],nm=s?setLabel(it,j):drop?'Drop':nowS?(resting?'Up next':'Now'):`Set ${q+1}`,
+ <div class="sec" style="padding-top:22px"><div class="hh"><h2>Sets</h2>${tickBtn(UI.cur,i&&!full&&!stop&&!dp)}</div><ul>${Array.from({length:it.sets.length+(dp?1:0)+Math.max(0,tg-i)},(_,j)=>{const L=it.sets.length,s=it.sets[j],drop=dp&&j===L,nowS=j===L&&!full,q=i+j-L-(dp?1:0),pv=drop?prevSets(it.ex).find(x=>x.dr):prev[s?j:q],nm=s?setLabel(it,j):drop?'Drop':nowS?(resting?'Up next':'Now'):`Set ${q+1}`,
    lt=!s&&!drop&&q>0&&wayOf(it)==='top'&&canStyle(it)&&!(pv&&pv.b),t0=lt&&workOnly(it.sets)[0],lw=t0&&lighter(sh(t0),TOPCUT,it);
   return `<li>${s?`<button class="row set" data-do="setSheet:${UI.cur}:${j}" aria-label="${nm}, ${esc(setTxt(s,ex,1))}${isPB(it.ex,s)?', your best':''}${failed(s)?', to failure':''}. Change it">`:`<div class="row set ${nowS?'now':'todo'}">`}<div><b>${nm}</b>${s&&(s.type&&!s.dr||failed(s))?`<small>${failed(s)?'To failure':{w:'Warm-up',d:'Drop set'}[s.type]||''}</small>`:''}</div><span class="r">${s?`${marks(it.ex,[s])}<span class="v">${esc(setTxt(s,ex))}</span>`:lt?(lw!=null?`Aim for ${esc(setTxt({w:lw,u:S.unit,r:repRange(it)[1]},ex))}`:t0?`Aim for ${esc(rngTxt(itemAsPlan(it),ex))}`:'About 10% lighter'):pv?`Last time ${esc(setTxt(pv,ex))}`:drop?`Aim for ${esc(U.w>0?`${num(U.w)} ${S.unit}`:'body weight')}`:`Aim for ${esc(rngTxt(itemAsPlan(it),ex))}`}</span>${s?'</button>':'</div>'}</li>`}).join('')}</ul>
  <div class="caps"><button class="cap" data-do="addSet">Add set</button><button class="cap" data-do="change:${UI.cur}">Change</button></div>${it.unote?`<p class="sub nt">${esc(it.unote)}</p>`:''}</div>
- <div class="sec th"><h2>${then.length?'Still to come':'That’s the last one'}</h2><ul>${wuRow(A,'w')}${then.map(([y,j])=>`<li><button class="row" data-do="now:${j}" aria-label="Do ${esc(exBy(y.ex).name)} now">${ico(exBy(y.ex),y)}<div><b>${esc(exBy(y.ex).name)}</b><small>${y.sets.length?`${many(planned(y)-mainSets(y).length,'set')} left`:esc(targetLine(itemAsPlan(y)))}</small></div>${ssTag(y.g)}${chev}</button></li>`).join('')}${walkRow(walkAfter(A.planDays))}<li><button class="row add" data-do="addEx"><i class="pl">${plus_}</i><div>Add an exercise</div></button></li></ul></div>
- ${had.length?`<div class="sec th"><h2>Done</h2><ul>${had.map(([y,j])=>{const e=exBy(y.ex);return `<li><button class="row" data-do="now:${j}">${ico(e,y)}<div><b>${esc(e.name)}</b><small>${esc(sumSets(y,e))}</small></div>${marks(y.ex,y.sets)}${chev}</button></li>`}).join('')}</ul></div>`:''}`;
- act(resting?`<button class="go" data-do="skip">${nw?'Start '+esc(lc1(exBy(nw.ex).name)):`Start set ${i+1}`}</button>`:lv?`<button class="go" data-do="stopCount">${hold?'Stop':'Stop counting'}</button>`:dp?'<button class="alt" data-do="skipDrop">Skip it</button><button class="go" data-do="log">Log drop</button>':full?`<button class="go" data-do="onward">${then.length?'Next exercise':'Finish'}</button>`:`<button class="alt" data-do="count">${hold?'Time it with me':'Count with me'}</button><button class="go" data-do="log">Log set</button>`);
+ <div class="sec th"><h2>${then.length?'Still to come':'That’s the last one'}</h2><ul>${wuRow(A,'w')}${then.map(([y,j])=>`<li class="ck"><button class="row" data-do="now:${j}" aria-label="Do ${esc(exBy(y.ex).name)} now">${ico(exBy(y.ex),y)}<div><b>${esc(exBy(y.ex).name)}</b><small>${y.sets.length?`${esc(sumSets(y,exBy(y.ex)))}. ${many(planned(y)-mainSets(y).length,'set')} left`:esc(targetLine(itemAsPlan(y)))}</small></div>${ssTag(y.g)}</button>${tickBtn(j)}</li>`).join('')}${walkRow(walkAfter(A.planDays))}<li><button class="row add" data-do="addEx"><i class="pl">${plus_}</i><div>Add an exercise</div></button></li></ul></div>
+ ${had.length?`<div class="sec th"><h2>Done</h2><ul>${had.map(([y,j])=>{const e=exBy(y.ex);return `<li class="ck"><button class="row dn" data-do="now:${j}" aria-label="${esc(e.name)}, complete, ${esc(didTxt(y))}${y.sets.some(s=>isPB(y.ex,s))?', your best':''}${y.sets.some(failed)?', to failure':''}. Open it">${ico(e,y)}<div><b>${esc(e.name)}</b><small>${esc(didTxt(y))}</small></div>${marks(y.ex,y.sets)}</button>${tickBtn(j)}</li>`}).join('')}</ul></div>`:''}`;
+ act(resting?`${stop?'<button class="alt" data-do="finEx">Finish exercise</button>':''}<button class="go" data-do="skip">${nw?'Start '+esc(lc1(exBy(nw.ex).name)):`Start set ${i+1}`}</button>`:lv?`<button class="go" data-do="stopCount">${hold?'Stop':'Stop counting'}</button>`:dp?'<button class="alt" data-do="skipDrop">Skip it</button><button class="go" data-do="log">Log drop</button>':full?`<button class="go" data-do="onward">${then.length?'Next exercise':'Finish'}</button>`:`<button class="alt" data-do="count">${hold?'Time it with me':'Count with me'}</button><button class="go" data-do="log">Log set</button>`);
  const r=$('.rig');if(same){r.replaceWith(kept);plates();pinAt(pinHome());if(!resting&&!lv)move(0)}else draw();$('.rig').dataset.k=key;fitLeft();placeWheels();if(lv)drawC();if(resting||lv)tick()}
 /* long exercise names: a size smaller, then the wheels give way, so nothing ever overlaps */
 function fitLeft(){const l=$('.left'),h=l&&l.querySelector('h1');if(!h)return;h.style.fontSize='';l.style.removeProperty('--num');const one=()=>h.getBoundingClientRect().height<parseFloat(getComputedStyle(h).fontSize)*1.7;
@@ -112,7 +112,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(U
 setInterval(()=>{if(U.rest&&document.hidden&&U.rest.end<=Date.now())restOver()},1000);
 
 /* ---- log one set. The saved shape is the same as always: {w,u,r or s,t,type} ---- */
-function log(extra={}){const A=S.active,i=UI.cur,it=A.items[i],ex=exBy(it.ex),hold=ex.kind==='hold',n=workOnly(it.sets).length,pv=workOnly(prevSets(it.ex))[n],t=Date.now(),row=(it.rows||[])[0]||{};ensureAC();
+function log(extra={}){noUndo();   // an Undo still on screen must never take this set with it
+ const A=S.active,i=UI.cur,it=A.items[i],ex=exBy(it.ex),hold=ex.kind==='hold',n=workOnly(it.sets).length,pv=workOnly(prevSets(it.ex))[n],t=Date.now(),row=(it.rows||[])[0]||{};ensureAC();
  const st={u:S.unit,t};if(U.w>0)st.w=U.w;else st.w=0;if(hold)st.s=U.v;else st.r=U.v;if(row.type)st.type=row.type;const drop=it.dp;if(drop){st.type='d';st.dr=1;if(failOn())st.f=1;delete it.dp}else if(failOn())st.type='f';U.fail=null;Object.assign(st,extra);
  it.sets.push(st);it.rows=(it.rows||[]).slice(1);if(it.sets.length>(it.target||defSets()))it.target=it.sets.length;it.done=false;tidySets(it);
  rebuildPB();const best=PBLOG.find(l=>l.s===st),had=prevSets(it.ex).length>0,d=pv?(hold?st.s-(pv.s||0):st.r-(pv.r||0)):0,dw=pv?sh(st)-sh(pv):0,day=had?onDay(lastStart(it.ex)):'';
@@ -129,7 +130,7 @@ function moveOn(it,best,t){const A=S.active;
  const another=nx!==it,len=restSecs(it,another&&!it.g);if(len<=0||t+len*1e3<=Date.now()){UI.cur=nf;load();keepUI();return today()}
  U.rest={end:t+len*1e3,len,ex:another?1:0};liftTill=performance.now()+420;keepUI();if(!best)setTimeout(()=>speak(another?'nextex':pick(['rest1','rest2','rest3']),'cue'),300);
  today();$('#p-today').scrollTop=0;if(!calm)spring({from:0,to:LIFT,damping:.85,response:.36,step:move})}
-function undoSet(){const it=U.last&&S.active&&S.active.items[U.last.i];if(!it||!it.sets.length)return;const s=it.sets.pop();it.done=false;if(s.dr)it.dp=1;tidySets(it);UI.cur=U.last.i;U.rest=null;rebuildPB();save();load();U.w=sh(s);U.v=s.s||s.r||U.v;U.addW=U.w>0;U.fail=failed(s)?failKey():null;regrid(it,gearOf(exBy(it.ex),it));keepUI();today()}
+function undoSet(){const it=U.last&&S.active&&S.active.items[U.last.i];if(!it||!it.sets.length)return;noUndo();const s=it.sets.pop();setGone(S.active,[s]);it.done=false;if(s.dr)it.dp=1;tidySets(it);UI.cur=U.last.i;U.rest=null;rebuildPB();save();load();U.w=sh(s);U.v=s.s||s.r||U.v;U.addW=U.w>0;U.fail=failed(s)?failKey():null;regrid(it,gearOf(exBy(it.ex),it));keepUI();today()}
 
 /* ---- to failure: the faint star after "Set 2 of 3", or after the set you just logged while you rest. One tap turns it red, another takes it back.
    It is saved as the set's type, 'f', the same mark the set sheet has always written, so older versions and backups read it too.
@@ -137,7 +138,7 @@ function undoSet(){const it=U.last&&S.active&&S.active.items[U.last.i];if(!it||!
 const failKey=()=>{const A=S.active,it=A&&A.items[UI.cur];return it?`${A.start}:${it.ex}:${it.sets.length}`:''},failOn=()=>!!U.fail&&U.fail===failKey();
 const failBtn=(t,on,best)=>`<button class="fs" data-do="fail" aria-pressed="${on}" aria-label="${esc(t)}${best?', your best':''}, to failure">${esc(t)}<span class="mk" aria-hidden="true">${best?star:''}${redStar}</span></button>`;
 /* the quiet line under it: what the red star means while it is on, else how this set compares */
-const noteNow=()=>{const it=S.active.items[UI.cur];return isDone(it)?'All sets done':failOn()?'To failure':C.on?'':note(it,exBy(it.ex))};
+const noteNow=()=>{const it=S.active.items[UI.cur];return isDone(it)?early(it)?'Marked complete':'All sets done':failOn()?'To failure':C.on?'':note(it,exBy(it.ex))};
 function toggleFail(){const it=U.rest&&U.last&&S.active&&S.active.items[U.last.i],s=it&&it.sets.at(-1),kb=$('.fs')?.matches(':focus-visible');
  if(s){if(s.dr){if(s.f)delete s.f;else s.f=1}else if(failed(s)){if(U.last.was)s.type=U.last.was;else delete s.type}else{U.last.was=s.type;s.type='f'}rebuildPB();save();keepUI();redraw();if(kb)$('.fs')?.focus({preventScroll:true});return}
  U.fail=failOn()?null:failKey();$('.fs').setAttribute('aria-pressed',failOn());$('#snt').textContent=noteNow()}   // only the star and its line change, so a spinning number wheel isn't disturbed
@@ -151,7 +152,7 @@ function begin(items,name,planDay){const had=todaySets().ids;if(!S.active)S.acti
  A.name=!A.name||A.name==='Workout'?name:(A.name.includes(name)?A.name:`${A.name} + ${name}`).slice(0,60);
  rebuildPB();save();U.again=false;U.rest=null;return add.length}
 function startDay(d){if(isYoga(d))return yogaGo(d);if(d.sched){const x=S.sched.find(y=>y.id===d.sched);if(x)x.done=true}UI.cur=null;U.grid=[];ensureAC();const own=!S.active;begin(d.items,d.name,d.planDay);if(d.sched&&own)S.active.sched=d.sched;UI.cur=0;load();keepUI();go('today');wake(true)}
-function finish(){const A=S.active;if(!A)return;if(leftOpen(A)){hide();return go('today')}stopCount();U.rest=null;   // begun on an earlier day: putAway() files it, on its own day
+function finish(){const A=S.active;if(!A)return;noUndo();if(leftOpen(A)){hide();return go('today')}stopCount();U.rest=null;   // begun on an earlier day: putAway() files it, on its own day
  if(!A.items.some(i=>i.sets.length)){unstart();goneW(A.start);S.active=null;UI.cur=null;save();U.grid=[];today();return}
  const lastT=Math.max(...A.items.flatMap(i=>i.sets.map(s=>s.t||A.start)));A.end=Date.now()-lastT>2*36e5?lastT+6e4:Date.now();   // left open overnight: it ended with its last set
  A.items=A.items.filter(i=>i.sets.length);A.items.forEach(cancelDrop);if(!A.name||A.name==='Workout'){A.name=wTitle(A);A.autoName=1}A.items.forEach(i=>{if(!i.done){i.done=true;i.doneAt=A.end}});S.workouts.unshift(A);
@@ -159,11 +160,11 @@ function finish(){const A=S.active;if(!A)return;if(leftOpen(A)){hide();return go
  S.active=null;UI.cur=null;U.grid=[];rebuildPB();save();keepUI();wake(false);sfx('done');setTimeout(()=>speak('wdone','info'),500);U.fresh=true;U.again=false;hide();go('today',1);U.fresh=false;
  requestAnimationFrame(()=>requestAnimationFrame(()=>all('.after').forEach(a=>a.style.opacity=1)))}
 /* an exercise leaves the workout you're in: with its sets when you removed it here (`all`), without them when it only left your plan */
-function dropEx(j,all){const A=S.active,it=A.items[j],kept=it.sets.length&&!all;if(kept){delete it.dp;it.target=it.sets.length;it.done=true;it.doneAt=Date.now()}else A.items.splice(j,1);
+function dropEx(j,all){const A=S.active,it=A.items[j],kept=it.sets.length&&!all;if(kept){delete it.dp;it.target=it.sets.length;it.done=true;it.doneAt=Date.now()}else{setGone(A,it.sets);A.items.splice(j,1)}
  const gone=!kept;if(j===UI.cur){stopCount();U.rest=null;UI.cur=null;U.grid=[]}else if(gone&&UI.cur>j)UI.cur--;if(gone&&U.last)U.last=U.last.i===j?null:{i:U.last.i-(U.last.i>j?1:0)};keepUI()}
 /* open today's finished workout again to add or fix a set */
 function reopen(){const w=doneToday();if(!w||w.yoga||S.active)return;S.workouts=S.workouts.filter(x=>x!==w);delete w.end;w.items.forEach(i=>{i.done=true;i.doneAt=i.doneAt||w.start});
- const pd=(w.planDays||[]).filter(x=>S.plan&&x.id===S.plan.id);if(pd.length)S.plan.next=Math.max(...pd.map(x=>x.day));S.active=w;UI.cur=w.items.length-1;U.grid=[];rebuildPB();save();load();today()}
+ const pd=(w.planDays||[]).filter(x=>S.plan&&x.id===S.plan.id);if(pd.length)S.plan.next=Math.max(...pd.map(x=>x.day));w.re=Date.now();S.active=w;UI.cur=w.items.length-1;U.grid=[];rebuildPB();save();load();today()}
 const doneToday=()=>S.workouts.find(w=>dkey(w.start)===todayKey())||null;
 
 /* ---- the three quiet screens: before, after, and nothing planned ---- */
@@ -178,10 +179,10 @@ function ready(){const p=$('#p-today'),d=planOn(todayKey()),pl=S.plan&&planById(
   return act(pl||Q?'':'<button class="go" data-do="plans">Choose a plan</button>')}
  if(isYoga(d))return yogaReady(d);
  const x0=d.items[0],ex=exBy(x0[0]),fake={ex:x0[0],note:(x0[3]||{}).note,rng:(x0[3]||{}).rng,step:(x0[3]||{}).step,reps:x0[2],w0:(x0[3]||{}).w,ew:(x0[3]||{}).ew,sets:[]},g=gearOf(ex,fake),h=hint(fake),pv=workOnly(prevSets(x0[0]))[0];
- U.w=h&&h.w!=null?h.w:pv?sh(pv):fake.w0!=null?r1(show(fake.w0)):firstGuess(g);if(g.t==='stack')setStack(stepOf(fake));
+ U.w=h&&h.w!=null?h.w:pv?sh(pv):fake.w0!=null?w0In(fake.w0):firstGuess(g);if(g.t==='stack')setStack(stepOf(fake));
  const parts=[...new Set(d.items.map(i=>exBy(i[0]).part))],pA={items:d.items.map(i=>({ex:i[0],sets:[]})),wu:d.planDay?wuPref(d.planDay.id):{w:S.cfg.wu},wuIds:wuIdsOfDay(d.planDay)};
  p.innerHTML=`<div class="bar"><span></span><b></b><button data-do="otherDay">Change</button></div><section class="studio st rd ${g.t==='stack'?'':'wide'}"><div class="left"><h1>${esc(dayTitle(d.name))}</h1><p class="sub">${esc(d.focus||joinParts(parts))}</p><div class="dials" style="width:150px"><div class="big">${d.items.length}<em>${d.items.length===1?'exercise':'exercises'}</em></div><p class="sub" style="margin-top:8px">About ${estMins(d.items)} minutes${d.cardio&&d.cardio[1]>=30?`, then the walk`:''}${d.planDay&&pl?`<br>Day ${d.planDay.day+1} of ${planById(d.planDay.id)?.days.length||''}`:''}</p></div></div><div class="rig"></div></section>
- ${tipCard(d)}<div class="sec th" style="padding-top:22px"><h2>Today’s exercises</h2>${d.say||d.tip?`<p class="sub">${esc([d.say,d.tip].filter(Boolean).join(' '))}</p>`:''}<ul>${wuRow(pA,'w')}${d.items.map((x,j)=>`<li><button class="row" data-do="planEdit:${d.k}:${j}" aria-label="${esc(exBy(x[0]).name)}, ${esc(targetLine(x))}. Change it">${ico(exBy(x[0]),x[3])}<div><b>${esc(exBy(x[0]).name)}</b><small>${esc(targetLine(x))}</small></div>${ssTag((x[3]||{}).g)}${chev}</button></li>`).join('')}${walkRow(d.cardio)}</ul></div>`;
+ ${tipCard(d)}<div class="sec th" style="padding-top:22px"><h2>Today’s exercises</h2>${d.say||d.tip?`<p class="sub">${esc([d.say,d.tip].filter(Boolean).join(' '))}</p>`:''}<ul>${wuRow(pA,'w')}${d.items.map((x,j)=>`<li><button class="row" data-do="planEdit:${d.k}:${j}" aria-label="${esc(exBy(x[0]).name)}, ${esc(targetLine(x))}. Change it">${ico(exBy(x[0]),x[3])}<div><b>${esc(exBy(x[0]).name)}</b><small>${esc(targetLine(x))}</small></div>${ssTag((x[3]||{}).g)}${chev}</button></li>`).join('')}${walkRow(d.cardio)}</ul>${goneRow(d)}</div>`;
  act(`<button class="go" data-do="start">Start ${esc(lc1(dayTitle(d.name)))}</button>`);
  $('.rig').innerHTML=rig(g);if(g.t==='stack'){plates();pinAt(pinHome());const s=$('.stack');s.classList.add('still')}}
 const wuIdsOfDay=pd=>{const d=pd&&(planById(pd.id)||{days:[]}).days[pd.day];return d&&(d.wu||d.cd)?{w:d.wu,c:d.cd}:undefined};

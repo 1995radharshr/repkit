@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RepKit 3.6.0. How this file is put together (built by dev/v3/app3/build.py, so change the parts there and not here):
+<!-- RepKit 3.8.0. How this file is put together (built by dev/v3/app3/build.py, so change the parts there and not here):
      1. Styles: colours and pages, then the first-run questions, then the library and the rest.
      2. The three pages (Today, My Plan, Me), the tab bar, the first-run questions and the sheet that slides up.
      3. The exercise list and plans, as data.
@@ -339,6 +339,20 @@ input,textarea{-webkit-user-select:text;user-select:text;outline-offset:0}
 .chips label{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:38px;padding-inline:14px;border-radius:19px;background:var(--fill);font-size:15px;font-weight:500}.chips .on{background:var(--ink);color:#fff}
 .chips label input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;-webkit-appearance:none;appearance:none}.chips label input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}.chips label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .group .row small{display:block;margin-top:2px}
+/* the round tick that marks an exercise complete (src/done.js), and the grey of completed ones: quieter, but still dark enough to read in a bright gym */
+.tk{flex:none;width:44px;height:44px;margin-inline-end:-9px;display:grid;place-items:center;border-radius:50%}.tk svg{width:26px;height:26px;fill:none;stroke:#8e8e93;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round;transition:fill .16s,transform .16s}.tk path{stroke-width:2;stroke:#b4b4ba}
+.tk[aria-pressed=true] svg{fill:#86868b;stroke:#86868b}.tk[aria-pressed=true] path{fill:none;stroke:#fff}.tk:active svg{transform:scale(.88)}
+.hh .tk{margin-block:-9px}.hh+ul{margin-top:6px}
+.ck{display:flex;align-items:center}.ck .row{flex:1;width:auto;min-width:0}.ck+.ck .row::before,li+.ck .row::before{right:calc(-35px - var(--m))}
+.dn b{color:var(--ink2);font-weight:500}.dn img{opacity:.38;filter:grayscale(1)}
+.mus.sg{margin-top:2px;margin-bottom:12px}.mus [aria-pressed=true]{background:var(--ink);color:#fff}
+/* a small pencil after the unit: tap the weight to type it, decimals too. A long number needs the room more */
+.wh.ty em::after,.pen{content:"";display:inline-block;width:14px;height:14px;margin-inline-start:6px;vertical-align:-1px;background:#8e8e93;-webkit-mask:var(--pen) center/contain no-repeat;mask:var(--pen) center/contain no-repeat}
+.wset.three em::after,.wi.lg em::after{display:none!important}
+:root{--pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M2.5 13.500l.7-3.200 7.600-7.600a1.300 1.300 0 011.800 0l.7.700a1.300 1.300 0 010 1.800l-7.600 7.600z'/%3E%3C/svg%3E")}
+.wset.three .mid{top:27%;height:46%}.wset.three .wh [data-do^=spin]{height:27%}
+.typ+.sub{margin-top:10px}
+.tk.tl{width:auto;display:flex;align-items:center;gap:9px;padding-inline:12px 9px;font-size:15px;font-weight:500;color:var(--ink2)}
 
 </style></head><body>
 <div class="app">
@@ -471,6 +485,7 @@ const restFor=ex=>S.cfg&&!S.cfg.smart?S.cfg.restSet:smartRest(ex);
 const restExFor=ex=>S.cfg&&!S.cfg.smart?S.cfg.restEx:smartRest(ex);
 const kg=(w,u)=>!w?0:(u==='lb'?w*0.45359:w);
 const show=k=>S.unit==='kg'?k:k/0.45359;
+const r2=n=>Math.round(n*100)/100,wIn=s=>(s.u||'kg')===S.unit?r2(s.w):r1(show(kg(s.w,s.u))),w0In=k=>S.unit==='kg'?r2(k):r1(show(k));
 const wTxt=k=>`${r1(show(k))} ${S.unit}`;
 const sideTxt=ex=>ex.sides==='each'?' each side':ex.sides==='alt'?' alternating':'';
 const goalName=()=>GOALS.find(g=>g[0]===S.goal)[1];
@@ -624,10 +639,10 @@ function nextHint(it){if(!progOn())return null;const ex=exBy(it.ex),[last,before
     return lowS>=hi?{r:lowS+5,txt:`You held ${lowS} s on every set. Try ${lowS+5} s.`}:{r:hi,txt:`Aim to hold ${hi} s on every set.`}}
   const reps=last.map(s=>s.r||0),low=Math.min(...reps),wt=Math.max(...last.map(s=>s.w?kg(s.w,s.u):0));
   if(!(wt>0)){const r=low>=lo?low+1:lo;return {r,txt:low>=lo?`You got ${low}+ on every set. Aim for ${r} reps.`:`Aim for ${r} reps on every set.`}}
-  const step=u==='kg'?(it.step||2.5):5,cur=r1(show(wt));
-  if(low>=hi&&!(last.top&&wayOf(it)!=='top')){const nw=r1(cur+step);return {w:nw,r:lo,txt:`You hit ${hi} on every set last time. Try ${nw} ${u} for ${lo} reps.`}}
+  const step=u==='kg'?(it.step||2.5):5,cur=wIn(last.find(s=>s.w&&kg(s.w,s.u)===wt));
+  if(low>=hi&&!(last.top&&wayOf(it)!=='top')){const nw=r2(cur+step);return {w:nw,r:lo,txt:`You hit ${hi} on every set last time. Try ${nw} ${u} for ${lo} reps.`}}
   if(low<lo){const wb=before?Math.max(...before.map(s=>s.w?kg(s.w,s.u):0)):0,missedBefore=before&&Math.min(...before.map(s=>s.r||0))<lo&&wb>=wt;
-    if(missedBefore&&cur-step>0){const nw=r1(cur-step);return {w:nw,r:lo,txt:`Short of ${lo} reps two sessions running. Drop to ${nw} ${u} and build back up.`}}
+    if(missedBefore&&cur-step>0){const nw=r2(cur-step);return {w:nw,r:lo,txt:`Short of ${lo} reps two sessions running. Drop to ${nw} ${u} and build back up.`}}
     return {w:cur,r:lo,txt:`Stay at ${cur} ${u} and aim for ${lo} reps on every set.`}}
   const r=Math.min(hi,low+1);return {w:cur,r,txt:`Stay at ${cur} ${u} and aim for ${r} reps on every set.`}}
 /* one short line for lists: what today's target is, before you lift */
@@ -667,7 +682,7 @@ function msIn(w){const got=msReplay();return MS.filter(([id])=>got[id]===w.start
 function dl(name,text,type){if(window.claude?.use){window.claude.use('downloads').then(d=>d?d.save({filename:name,data:new Blob([text],{type})}):Promise.reject()).catch(()=>toast('That file was not saved'));return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function csvOf(){const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},rows=[['date','time','workout','exercise','set','type','weight','unit','reps','seconds','note']];
-  for(const w of [...S.workouts].sort((a,b)=>a.start-b.start))for(const it of w.items){const ex=exBy(it.ex);it.sets.forEach((s,i)=>rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),ex.name,i+1,csvType(it,s),s.w?r1(show(kg(s.w,s.u))):'',s.w?S.unit:'',s.r||'',s.s||'',i===0?(it.unote||''):'']))}
+  for(const w of [...S.workouts].sort((a,b)=>a.start-b.start))for(const it of w.items){const ex=exBy(it.ex);it.sets.forEach((s,i)=>rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),ex.name,i+1,csvType(it,s),s.w?wIn(s):'',s.w?S.unit:'',s.r||'',s.s||'',i===0?(it.unote||''):'']))}
   for(const w of S.workouts)if(w.yoga)rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),'Yoga',1,'normal','','','',w.yoga.mins*60,'']);
   return rows.map(r=>r.map(q).join(',')).join('\n')}
 /* restore merges: workouts, custom exercises, plans and body-weight entries that aren't here yet are added; nothing is removed */
@@ -898,12 +913,13 @@ const move=y=>{const m=$('#mv');if(!m)return;m.style.transform=y?`translateY(${-
 
 /* ---- number wheels: spin with a finger, or tap the number above or below; tap the big one to type it ---- */
 const wheels={};
-function wheel(k,label,vals,i,unit,set,type){const w=wheels[k]={vals,pos:i,at:i,s:null,unit,set,type,label};
- w.place=p=>{w.pos=p;const e=$('#w-'+k);if(!e)return;const g=e.clientHeight*.36;all('.wi',e).forEach((n,j)=>{const i=Math.round(p)+j-2,d=i-p,a=Math.min(1,Math.abs(d)),v=vals[i],t=v===undefined?'':typeof v==='number'?String(num(v)):v,sp=n.firstChild,u=n.lastChild;if(sp.textContent!==t)sp.textContent=t;const ut=v===undefined?'':unit(v);if(u.textContent!==ut)u.textContent=ut;
+function wheel(k,label,vals,i,unit,set,type){const ty=type&&label==='Weight';   // the pencil shows where there is room for it
+ const w=wheels[k]={vals,pos:i,at:i,s:null,unit,set,type,label};
+ w.place=p=>{w.pos=p;const e=$('#w-'+k);if(!e)return;const g=e.clientHeight*.36;all('.wi',e).forEach((n,j)=>{const i=Math.round(p)+j-2,d=i-p,a=Math.min(1,Math.abs(d)),v=vals[i],t=v===undefined?'':typeof v==='number'?String(num(v)):v,sp=n.firstChild,u=n.lastChild;const ut=v===undefined?'':unit(v);if(u.textContent!==ut||sp.textContent!==t){sp.textContent=t;u.textContent=ut;if(ty){n.classList.remove('lg');n.classList.toggle('lg',t.length>4||n.offsetWidth>e.clientWidth-8)}}
   const y=Math.sign(d)*(a*g+Math.max(0,Math.abs(d)-1)*g*.45);n.style.transform=`translateY(${y.toFixed(2)}px) scale(${(1-.6*a).toFixed(4)})`;n.style.opacity=Math.max(0,Math.abs(d)>1?.34*(2-Math.abs(d)):1-.66*a);n.style.color=a>.5?'var(--ink2)':'';u.style.opacity=Math.max(0,1-a*3)})};
  w.go=(i,v=0,soft)=>{i=Math.max(0,Math.min(vals.length-1,i));if(w.s)[,v]=w.s.stop();w.aim=i;const e=$('#w-'+k);if(e){e.setAttribute('aria-valuenow',numT(vals[i]));e.setAttribute('aria-valuetext',numT(vals[i])+' '+unit(vals[i]))}w.s=spring({from:w.pos,to:i,v,damping:soft?.86:1,response:.32,eps:.002,step:w.place,end(){w.s=null}})};
  w.aim=i;
- return `<div class="wh" id="w-${k}" data-w="${k}" role="spinbutton" tabindex="0" aria-label="${label}" aria-valuenow="${numT(vals[i])}" aria-valuetext="${numT(vals[i])} ${unit(vals[i])}">${'<span class="wi"><span></span><em></em></span>'.repeat(5)}<button data-do="spin:${k}:-1" tabindex="-1" aria-label="Less ${label.toLowerCase()}"></button>${type?`<button class="mid" data-do="type:${k}" tabindex="-1" aria-label="Type the ${label.toLowerCase()}"></button>`:''}<button data-do="spin:${k}:1" tabindex="-1" aria-label="More ${label.toLowerCase()}"></button></div>`}
+ return `<div class="wh${ty?' ty':''}" id="w-${k}" data-w="${k}" role="spinbutton" tabindex="0" aria-label="${label}" aria-valuenow="${numT(vals[i])}" aria-valuetext="${numT(vals[i])} ${unit(vals[i])}">${'<span class="wi"><span></span><em></em></span>'.repeat(5)}<button data-do="spin:${k}:-1" tabindex="-1" aria-label="Less ${label.toLowerCase()}"></button>${type?`<button class="mid" data-do="type:${k}" tabindex="-1" aria-label="Type the ${label.toLowerCase()}"></button>`:''}<button data-do="spin:${k}:1" tabindex="-1" aria-label="More ${label.toLowerCase()}"></button></div>`}
 const placeWheels=()=>{for(const k in wheels)wheels[k].place(wheels[k].aim)};
 /* a wheel can also hold words, like a range of reps */
 const numT=v=>typeof v==='number'?num(v):v;
@@ -957,8 +973,37 @@ const SAY={'':'The same way on every set.',top:'One heavy set first, then about 
 const lightTill=()=>{const P=S.plan,p=P&&planById(P.id);return p&&P.start&&rampOf(p,P.start,todayKey())?addDays(P.start,7*p.ramp.length):''};
 function changeSheet(i){const it=S.active.items[i];if(!it)return hide();const k=wayOf(it),lt=k&&lightTill();
  sheet(exBy(it.ex).name,`${canStyle(it)?`<h3 class="h3" style="margin-top:2px">How you do the sets</h3><div class="seg">${[['','Normal'],['top','Top set'],['drop','Drop set']].map(([v,n])=>`<button data-do="style:${i}:${v}" aria-pressed="${k===v}">${n}</button>`).join('')}</div><p class="sub" style="margin-top:12px">${SAY[k]}${lt?` Your first weeks are light on purpose, so it fits better from ${dateTxt(lt)}.`:''}</p>`:''}<ul class="group" style="margin-top:${canStyle(it)?18:4}px">${kitRow('swapNow:'+i,'Swap it for another')}${kitRow('noteSheet:'+i,it.unote?'Change the note':'Add a note')}${kitRow('rmEx:'+i,'Remove it')}</ul>`)}
-function pickStyle(i,k){const it=S.active.items[i],had=it.dp;S.style={...S.style,[it.ex]:{k,t:Date.now()}};delete it.way;if(k!=='drop')cancelDrop(it);tidySets(it);save();
+function pickStyle(i,k){const it=S.active.items[i],had=it.dp;S.style={...S.style,[it.ex]:{k,t:Date.now()}};delete it.way;wheelsForget();if(k!=='drop')cancelDrop(it);tidySets(it);save();
  if(i===UI.cur&&!U.rest&&!C.on&&(had||mainSets(it).length))load();redraw();changeSheet(i)}
+
+/* ===== Marking an exercise complete yourself (3.8.0) =====
+   Every exercise in the workout you're in has a round tick: beside "Sets" for the one you're on, at the end of the row for the others.
+   Tap it to mark the exercise complete, also with sets left; tap it again to open it up. Completed ones turn grey wherever the workout is listed.
+   Nothing is ever added for you: only the sets you logged count in history, bests, totals and the spreadsheet.
+   It is saved as item.done and item.doneAt, which every version has always had, so older versions, backups and Google read it as they are */
+const mark_='<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12"/><path d="M8.200 13.500l3.300 3.300 6.400-7.200"/></svg>';
+/* `say`: with the words "Finish exercise" in front, once there is a set in the exercise you're on. While you rest the words are on the button below instead */
+const tickBtn=(i,say)=>{const it=S.active.items[i],n=esc(exBy(it.ex).name);return `<button class="tk${say?' tl':''}" data-do="tick:${i}" aria-pressed="${isDone(it)}" aria-label="${say?`Finish exercise, ${n}`:`${n} complete`}">${say?'<span>Finish exercise</span>':''}${mark_}</button>`};
+/* closed by hand while sets were still planned */
+const early=it=>!!it.done&&openIt({...it,done:false});
+/* what was logged, for a completed exercise. Words, so it never depends on the grey alone */
+const didTxt=it=>it.sets.length?sumSets(it,exBy(it.ex)):'No sets logged';
+/* one more set, on top of what is planned; after an early finish, on top of what was done */
+const oneMore=it=>{it.target=(early(it)?it.sets.length:targetOf(it))+1;it.done=false;delete it.doneAt};
+function tickEx(i){const A=S.active,it=A&&A.items[i];if(!it)return;const cur=i===UI.cur,b=$(`[data-do="tick:${i}"]`),kb=!!b&&document.activeElement===b;
+ /* the tick fills first, then the row moves to its new place; the keyboard stays on the same tick */
+ const show=()=>{b&&b.setAttribute('aria-pressed',isDone(it));setTimeout(()=>{if(S.active!==A||U.tab!=='today')return;redraw();if(kb)$(`[data-do="tick:${i}"]`)?.focus({preventScroll:true})},calm||cur?0:240)};
+ /* open again: the sets that were left are back; with none left, there is room for one more */
+ if(isDone(it)){noUndo();it.done=false;delete it.doneAt;if(!openIt(it))oneMore(it);save();if(cur&&!U.rest)load();keepUI();return show()}
+ const was={snap:JSON.stringify(S),cur:UI.cur,rest:U.rest,last:U.last,said:U.said};
+ if(cur)stopCount();cancelDrop(it);U.fail=null;it.done=true;it.doneAt=Date.now();save();ensureAC();sfx('set');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+ const over=A.items.every(x=>!openIt(x));
+ if(over&&!A.items.some(x=>x.sets.length)){show();return DO.finAsk()}                    // nothing logged at all: ask, never close the workout by itself
+ /* the last one ends the workout, and the one you're on hands over to the next, just as after its last set: the rest counts from that set */
+ if(cur||over){const l=it.sets.at(-1);if(cur&&!over&&!(U.last&&U.last.i===i)){U.last={i};U.said='Good set'}moveOn(it,false,l&&l.t||0)}else{keepUI();show()}
+ undoSnap=was.snap;U.back=was;toast(`${exBy(it.ex).name} is done`,{undo:true})}
+/* Undo brings back the exercise you were on and the rest that was running */
+function tickBack(){const b=U.back;U.back=null;if(!b||!S.active)return;UI.cur=b.cur;U.last=b.last;U.said=b.said;if(b.rest&&b.rest.end>Date.now())U.rest=b.rest;keepUI();wake(true)}
 
 /* ===== Today: get ready, train one exercise at a time, finish. Everything is read from and written to the saved state S ===== */
 const FULLD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],DAY3=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -967,8 +1012,8 @@ const onDay=t=>{const k=dkey(t),d=Math.round((keyDate(todayKey())-keyDate(k))/86
 const doneName=n=>/^(push|pull|legs?|upper|lower|chest|back|arms|shoulders|core)$/i.test(n)?`${n} day is done`:`${n} is done`;
 const dayTitle=n=>/^(push|pull|legs?|upper|lower|chest|back|arms|core)$/i.test(n)?`${n} day`:n;
 /* what the screen remembers between visits (never the training data itself) */
-const keepUI=()=>{try{localStorage.setItem('repkit-ui',JSON.stringify({cur:UI.cur,rest:U.rest,said:U.said,last:U.last,yo:U.yo}))}catch(e){}};
-try{const j=JSON.parse(localStorage.getItem('repkit-ui')||'null');if(j)U.yo=j.yo;if(j&&S.active){UI.cur=j.cur;U.said=j.said||'';U.last=j.last;if(j.rest&&j.rest.end>Date.now())U.rest=j.rest}}catch(e){}
+const keepUI=()=>{try{localStorage.setItem('repkit-ui',JSON.stringify({cur:UI.cur,rest:U.rest,said:U.said,last:U.last,yo:U.yo,keep:U.keep}))}catch(e){}};
+try{const j=JSON.parse(localStorage.getItem('repkit-ui')||'null');if(j)U.yo=j.yo;if(j&&S.active){UI.cur=j.cur;U.said=j.said||'';U.last=j.last;U.keep=j.keep||{};if(j.rest&&j.rest.end>Date.now())U.rest=j.rest}}catch(e){}
 
 const targetOf=it=>Math.max(it.target||defSets(),it.sets.length),isDone=it=>!openIt(it);
 const setsDone=A=>A.items.reduce((a,x)=>a+mainSets(x).length,0),setsAll=A=>A.items.reduce((a,x)=>a+(x.done?mainSets(x).length:planned(x)),0);
@@ -984,17 +1029,17 @@ const workOnly=a=>a.filter(s=>s.type!=='w'&&!s.dr);                             
 const firstGuess=g=>S.unit==='kg'?{stack:20,bar:20,db:8,kb:12}[g.t]||0:{stack:40,bar:45,db:15,kb:25}[g.t]||0;
 const stepOf=it=>S.unit==='kg'?(it.step||2.5):5;
 /* fill the wheels for the next set: your last set today, else today's target, else last time, else the plan */
-function load(){const A=S.active,it=A&&A.items[UI.cur];if(!it)return;checkDrops(A);const ex=exBy(it.ex),g=gearOf(ex,it),prev=workOnly(prevSets(it.ex)),mine=workOnly(it.sets),n=mine.length,h=hint(it),row=(it.rows||[])[0]||{},hold=ex.kind==='hold',ls=mine.at(-1);
+function load(){const A=S.active,it=A&&A.items[UI.cur];if(!it)return;wheelsKeep();checkDrops(A);const ex=exBy(it.ex),g=gearOf(ex,it),prev=workOnly(prevSets(it.ex)),mine=workOnly(it.sets),n=mine.length,h=hint(it),row=(it.rows||[])[0]||{},hold=ex.kind==='hold',ls=mine.at(-1);
  /* the drop: about 20% off the set you just did; as many reps as last time's drop, else a bit over half */
- if(it.dp&&ls){const p=prevSets(it.ex).find(s=>s.dr);U.w=lighter(sh(ls),DROPCUT,it)??sh(ls);U.addW=U.w>0;U.v=p?p.r:Math.max(1,Math.round((ls.r||10)*.6));return regrid(it,g)}
+ if(it.dp&&ls){const p=prevSets(it.ex).find(s=>s.dr);U.w=lighter(sh(ls),DROPCUT,it)??sh(ls);U.addW=U.w>0;U.v=p?p.r:Math.max(1,Math.round((ls.r||10)*.6));wheelsBack(it);return regrid(it,g)}
  const after=n&&wayOf(it)==='top'&&canStyle(it);                                                   // a set after the top set: lighter, at the top of the rep range
- let w=row.w!=null&&row.w!==''?+row.w:ls?sh(ls):h&&h.w!=null?h.w:prev.length?sh(prev[0]):it.w0!=null?r1(show(it.w0)):0;
+ let w=row.w!=null&&row.w!==''?+row.w:ls?sh(ls):h&&h.w!=null?h.w:prev.length?sh(prev[0]):it.w0!=null?w0In(it.w0):0;
  if(!w&&g.t!=='bw'&&!prev.length&&!ls)w=firstGuess(g);
  if(after&&n===1){const l=lighter(sh(ls),TOPCUT,it);if(l!=null)w=l}
  U.w=w;U.addW=w>0;
- U.v=Math.round(hold?(+row.s||(h?h.r:prev[n]?.s||it.reps||ex.hold||30)):(+row.r||(h?h.r:prev[n]?.r||prev.at(-1)?.r||it.reps||S.cfg.reps||10)));
+ U.v=Math.round(hold?(+row.s||(h?h.r:prev[n]?.s||it.reps||ex.hold||30)):(+row.r||(ls?ls.r:h?h.r:prev[n]?.r||prev.at(-1)?.r||it.reps||S.cfg.reps||10)));
  if(after&&!hold&&row.r==null)U.v=repRange(it)[1];
- regrid(it,g)}
+ wheelsBack(it);regrid(it,g)}
 function regrid(it,g){const st=stepOf(it);if(g.t==='stack'&&U.w>0)setStack(st);U.grid=gridFor(U.w||st,st);if(g.t==='bw')U.grid=[0,...gridFor(U.w||st,st)]}
 /* one quiet line under the exercise: how this set compares, or what the plan says */
 function note(it,ex){if(it.dp)return 'As many as you can';const prev=workOnly(prevSets(it.ex)),mine=workOnly(it.sets),n=mine.length;if(n&&wayOf(it)==='top'&&U.w<sh(mine[0])-.01)return 'Lighter than your top set';const hold=ex.kind==='hold',day=prev.length?onDay(lastStart(it.ex)):'';
@@ -1018,28 +1063,28 @@ function today(){const p=$('#p-today');cancelAnimationFrame(raf);const A=S.activ
  if(!A){U.rest=null;const dn=!U.again&&doneToday();if(dn)return finished(dn);return ready()}
  if(!A.items.length)return emptyActive();checkDrops(A);
  if(UI.cur==null||!A.items[UI.cur]){const f=focusIdx(A);UI.cur=f<0?A.items.length-1:f;load()}
- const it=A.items[UI.cur],ex=exBy(it.ex),g=gearOf(ex,it),i=mainSets(it).length,tg=planned(it),dp=it.dp&&!U.rest,resting=!!U.rest,hold=ex.kind==='hold',full=isDone(it);
+ const it=A.items[UI.cur],ex=exBy(it.ex),g=gearOf(ex,it),i=mainSets(it).length,shut=early(it),tg=shut?i:planned(it),dp=it.dp&&!U.rest,resting=!!U.rest,hold=ex.kind==='hold',full=isDone(it);
  if(!U.grid.length)load();
  const nxI=resting?focusIdx2(A):-1,nw=nxI>=0&&nxI!==UI.cur?A.items[nxI]:null,li=resting&&U.last?A.items[U.last.i]:null,ls=li&&li.sets.at(-1);
- const segs=`<div class="segs" role="group" aria-label="${i} of ${tg} sets done">${Array.from({length:tg},(_,j)=>`<i class="${dp&&j===i-1?'n':j<i?'d':j===i?'n':''}"></i>`).join('')}</div>`;
- const lv=C.on?C:null;
- const setN=dp?'Drop set, no rest':`${it.g?`Superset ${it.g}, set`:'Set'} ${Math.min(i+1,tg)} of ${tg}`;
+ const segs=`<div class="segs" role="group" aria-label="${shut?`Complete, ${many(i,'set')} done`:`${i} of ${tg} sets done`}">${Array.from({length:Math.max(1,tg)},(_,j)=>`<i class="${dp&&j===i-1?'n':shut||j<i?'d':j===i?'n':''}"></i>`).join('')}</div>`;
+ const lv=C.on?C:null,stop=resting&&!nw&&!full;   // resting with sets left: you can also stop here
+ const setN=dp?'Drop set, no rest':shut?i?`${many(i,'set')} done`:'No sets logged':`${it.g?`Superset ${it.g}, set`:'Set'} ${Math.min(i+1,tg)} of ${tg}`;
  const left=resting?`<h1 class="sd">${esc(U.said)}</h1><p class="sub">${ls?failBtn(setTxt(ls,exBy(li.ex),1),failed(ls),isPB(li.ex,ls)):''}</p><div class="dials" style="width:auto"><div><div class="big clock" id="rt" role="timer">${fmt(Math.max(0,(U.rest.end-Date.now())/1e3))}</div><p class="sub" style="margin-top:8px">${nw?`Rest, then ${esc(lc1(exBy(nw.ex).name))}`:`Rest, then set ${i+1} of ${tg}`}</p><div style="display:flex;gap:8px;margin-top:16px"><button class="cap" data-do="more">Add 30 s</button><button class="cap" data-do="undoSet">Undo</button></div></div></div>`
  :`<h1><button data-do="how:${esc(it.ex)}" aria-label="${esc(ex.name)}, how to do it">${esc(ex.name)}${play_}</button></h1><p class="sub">${full?setN:failBtn(setN,failOn())}<br><span id="snt">${esc(noteNow())}</span></p>
   <div class="dials">${g.t==='bw'&&!U.addW?`<div class="big bw"><span>Body<br>weight</span><button class="cap" data-do="addW">Add weight</button></div>`:wheel('w','Weight',U.grid,nearIdx(U.grid,U.w),()=>unitOf(ex,it)+(g.t==='bw'?' added':''),v=>setW(v,0,1),1)}
   ${lv?`<div class="cnt_"><div class="big"><span id="rp"></span><em id="ro"></em></div><p class="sub" id="cph"></p></div>`:hold?wheel('v','Seconds',holdGrid(U.v),nearIdx(holdGrid(U.v),U.v),v=>ex.sides==='each'?'s a side':'seconds',v=>{U.v=v},1):wheel('v','Reps',Array.from({length:100},(_,i)=>i+1),Math.max(0,U.v-1),repsUnit(ex),v=>{U.v=v},1)}</div>`;
- const then=A.items.map((y,j)=>[y,j]).filter(([y,j])=>j!==UI.cur&&openIt(y)),had=A.items.map((y,j)=>[y,j]).filter(([y,j])=>j!==UI.cur&&!openIt(y)&&y.sets.length);
+ const then=A.items.map((y,j)=>[y,j]).filter(([y,j])=>j!==UI.cur&&openIt(y)),had=A.items.map((y,j)=>[y,j]).filter(([y,j])=>j!==UI.cur&&!openIt(y));
  const kept=p.querySelector('.rig'),key=it.ex+g.t+(g.t==='stack'?U.per+'/'+U.off:''),same=kept&&kept.dataset.k===key&&g.t==='stack';
  const prev=workOnly(prevSets(it.ex));
  p.innerHTML=`<div class="bar"><span id="ck">${clockTxt(A)}</span><b>${esc(dayTitle(wTitle(A)))}</b><button data-do="finAsk">Finish</button></div>
  <section class="studio st ${g.t==='stack'?'':'wide'}">${segs}<div class="left">${left}</div><div class="rig"></div></section>
- <div class="sec" style="padding-top:22px"><h2>Sets</h2><ul>${Array.from({length:it.sets.length+(dp?1:0)+Math.max(0,tg-i)},(_,j)=>{const L=it.sets.length,s=it.sets[j],drop=dp&&j===L,nowS=j===L&&!full,q=i+j-L-(dp?1:0),pv=drop?prevSets(it.ex).find(x=>x.dr):prev[s?j:q],nm=s?setLabel(it,j):drop?'Drop':nowS?(resting?'Up next':'Now'):`Set ${q+1}`,
+ <div class="sec" style="padding-top:22px"><div class="hh"><h2>Sets</h2>${tickBtn(UI.cur,i&&!full&&!stop&&!dp)}</div><ul>${Array.from({length:it.sets.length+(dp?1:0)+Math.max(0,tg-i)},(_,j)=>{const L=it.sets.length,s=it.sets[j],drop=dp&&j===L,nowS=j===L&&!full,q=i+j-L-(dp?1:0),pv=drop?prevSets(it.ex).find(x=>x.dr):prev[s?j:q],nm=s?setLabel(it,j):drop?'Drop':nowS?(resting?'Up next':'Now'):`Set ${q+1}`,
    lt=!s&&!drop&&q>0&&wayOf(it)==='top'&&canStyle(it)&&!(pv&&pv.b),t0=lt&&workOnly(it.sets)[0],lw=t0&&lighter(sh(t0),TOPCUT,it);
   return `<li>${s?`<button class="row set" data-do="setSheet:${UI.cur}:${j}" aria-label="${nm}, ${esc(setTxt(s,ex,1))}${isPB(it.ex,s)?', your best':''}${failed(s)?', to failure':''}. Change it">`:`<div class="row set ${nowS?'now':'todo'}">`}<div><b>${nm}</b>${s&&(s.type&&!s.dr||failed(s))?`<small>${failed(s)?'To failure':{w:'Warm-up',d:'Drop set'}[s.type]||''}</small>`:''}</div><span class="r">${s?`${marks(it.ex,[s])}<span class="v">${esc(setTxt(s,ex))}</span>`:lt?(lw!=null?`Aim for ${esc(setTxt({w:lw,u:S.unit,r:repRange(it)[1]},ex))}`:t0?`Aim for ${esc(rngTxt(itemAsPlan(it),ex))}`:'About 10% lighter'):pv?`Last time ${esc(setTxt(pv,ex))}`:drop?`Aim for ${esc(U.w>0?`${num(U.w)} ${S.unit}`:'body weight')}`:`Aim for ${esc(rngTxt(itemAsPlan(it),ex))}`}</span>${s?'</button>':'</div>'}</li>`}).join('')}</ul>
  <div class="caps"><button class="cap" data-do="addSet">Add set</button><button class="cap" data-do="change:${UI.cur}">Change</button></div>${it.unote?`<p class="sub nt">${esc(it.unote)}</p>`:''}</div>
- <div class="sec th"><h2>${then.length?'Still to come':'That’s the last one'}</h2><ul>${wuRow(A,'w')}${then.map(([y,j])=>`<li><button class="row" data-do="now:${j}" aria-label="Do ${esc(exBy(y.ex).name)} now">${ico(exBy(y.ex),y)}<div><b>${esc(exBy(y.ex).name)}</b><small>${y.sets.length?`${many(planned(y)-mainSets(y).length,'set')} left`:esc(targetLine(itemAsPlan(y)))}</small></div>${ssTag(y.g)}${chev}</button></li>`).join('')}${walkRow(walkAfter(A.planDays))}<li><button class="row add" data-do="addEx"><i class="pl">${plus_}</i><div>Add an exercise</div></button></li></ul></div>
- ${had.length?`<div class="sec th"><h2>Done</h2><ul>${had.map(([y,j])=>{const e=exBy(y.ex);return `<li><button class="row" data-do="now:${j}">${ico(e,y)}<div><b>${esc(e.name)}</b><small>${esc(sumSets(y,e))}</small></div>${marks(y.ex,y.sets)}${chev}</button></li>`}).join('')}</ul></div>`:''}`;
- act(resting?`<button class="go" data-do="skip">${nw?'Start '+esc(lc1(exBy(nw.ex).name)):`Start set ${i+1}`}</button>`:lv?`<button class="go" data-do="stopCount">${hold?'Stop':'Stop counting'}</button>`:dp?'<button class="alt" data-do="skipDrop">Skip it</button><button class="go" data-do="log">Log drop</button>':full?`<button class="go" data-do="onward">${then.length?'Next exercise':'Finish'}</button>`:`<button class="alt" data-do="count">${hold?'Time it with me':'Count with me'}</button><button class="go" data-do="log">Log set</button>`);
+ <div class="sec th"><h2>${then.length?'Still to come':'That’s the last one'}</h2><ul>${wuRow(A,'w')}${then.map(([y,j])=>`<li class="ck"><button class="row" data-do="now:${j}" aria-label="Do ${esc(exBy(y.ex).name)} now">${ico(exBy(y.ex),y)}<div><b>${esc(exBy(y.ex).name)}</b><small>${y.sets.length?`${esc(sumSets(y,exBy(y.ex)))}. ${many(planned(y)-mainSets(y).length,'set')} left`:esc(targetLine(itemAsPlan(y)))}</small></div>${ssTag(y.g)}</button>${tickBtn(j)}</li>`).join('')}${walkRow(walkAfter(A.planDays))}<li><button class="row add" data-do="addEx"><i class="pl">${plus_}</i><div>Add an exercise</div></button></li></ul></div>
+ ${had.length?`<div class="sec th"><h2>Done</h2><ul>${had.map(([y,j])=>{const e=exBy(y.ex);return `<li class="ck"><button class="row dn" data-do="now:${j}" aria-label="${esc(e.name)}, complete, ${esc(didTxt(y))}${y.sets.some(s=>isPB(y.ex,s))?', your best':''}${y.sets.some(failed)?', to failure':''}. Open it">${ico(e,y)}<div><b>${esc(e.name)}</b><small>${esc(didTxt(y))}</small></div>${marks(y.ex,y.sets)}</button>${tickBtn(j)}</li>`}).join('')}</ul></div>`:''}`;
+ act(resting?`${stop?'<button class="alt" data-do="finEx">Finish exercise</button>':''}<button class="go" data-do="skip">${nw?'Start '+esc(lc1(exBy(nw.ex).name)):`Start set ${i+1}`}</button>`:lv?`<button class="go" data-do="stopCount">${hold?'Stop':'Stop counting'}</button>`:dp?'<button class="alt" data-do="skipDrop">Skip it</button><button class="go" data-do="log">Log drop</button>':full?`<button class="go" data-do="onward">${then.length?'Next exercise':'Finish'}</button>`:`<button class="alt" data-do="count">${hold?'Time it with me':'Count with me'}</button><button class="go" data-do="log">Log set</button>`);
  const r=$('.rig');if(same){r.replaceWith(kept);plates();pinAt(pinHome());if(!resting&&!lv)move(0)}else draw();$('.rig').dataset.k=key;fitLeft();placeWheels();if(lv)drawC();if(resting||lv)tick()}
 /* long exercise names: a size smaller, then the wheels give way, so nothing ever overlaps */
 function fitLeft(){const l=$('.left'),h=l&&l.querySelector('h1');if(!h)return;h.style.fontSize='';l.style.removeProperty('--num');const one=()=>h.getBoundingClientRect().height<parseFloat(getComputedStyle(h).fontSize)*1.7;
@@ -1074,7 +1119,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(U
 setInterval(()=>{if(U.rest&&document.hidden&&U.rest.end<=Date.now())restOver()},1000);
 
 /* ---- log one set. The saved shape is the same as always: {w,u,r or s,t,type} ---- */
-function log(extra={}){const A=S.active,i=UI.cur,it=A.items[i],ex=exBy(it.ex),hold=ex.kind==='hold',n=workOnly(it.sets).length,pv=workOnly(prevSets(it.ex))[n],t=Date.now(),row=(it.rows||[])[0]||{};ensureAC();
+function log(extra={}){noUndo();   // an Undo still on screen must never take this set with it
+ const A=S.active,i=UI.cur,it=A.items[i],ex=exBy(it.ex),hold=ex.kind==='hold',n=workOnly(it.sets).length,pv=workOnly(prevSets(it.ex))[n],t=Date.now(),row=(it.rows||[])[0]||{};ensureAC();
  const st={u:S.unit,t};if(U.w>0)st.w=U.w;else st.w=0;if(hold)st.s=U.v;else st.r=U.v;if(row.type)st.type=row.type;const drop=it.dp;if(drop){st.type='d';st.dr=1;if(failOn())st.f=1;delete it.dp}else if(failOn())st.type='f';U.fail=null;Object.assign(st,extra);
  it.sets.push(st);it.rows=(it.rows||[]).slice(1);if(it.sets.length>(it.target||defSets()))it.target=it.sets.length;it.done=false;tidySets(it);
  rebuildPB();const best=PBLOG.find(l=>l.s===st),had=prevSets(it.ex).length>0,d=pv?(hold?st.s-(pv.s||0):st.r-(pv.r||0)):0,dw=pv?sh(st)-sh(pv):0,day=had?onDay(lastStart(it.ex)):'';
@@ -1091,7 +1137,7 @@ function moveOn(it,best,t){const A=S.active;
  const another=nx!==it,len=restSecs(it,another&&!it.g);if(len<=0||t+len*1e3<=Date.now()){UI.cur=nf;load();keepUI();return today()}
  U.rest={end:t+len*1e3,len,ex:another?1:0};liftTill=performance.now()+420;keepUI();if(!best)setTimeout(()=>speak(another?'nextex':pick(['rest1','rest2','rest3']),'cue'),300);
  today();$('#p-today').scrollTop=0;if(!calm)spring({from:0,to:LIFT,damping:.85,response:.36,step:move})}
-function undoSet(){const it=U.last&&S.active&&S.active.items[U.last.i];if(!it||!it.sets.length)return;const s=it.sets.pop();it.done=false;if(s.dr)it.dp=1;tidySets(it);UI.cur=U.last.i;U.rest=null;rebuildPB();save();load();U.w=sh(s);U.v=s.s||s.r||U.v;U.addW=U.w>0;U.fail=failed(s)?failKey():null;regrid(it,gearOf(exBy(it.ex),it));keepUI();today()}
+function undoSet(){const it=U.last&&S.active&&S.active.items[U.last.i];if(!it||!it.sets.length)return;noUndo();const s=it.sets.pop();setGone(S.active,[s]);it.done=false;if(s.dr)it.dp=1;tidySets(it);UI.cur=U.last.i;U.rest=null;rebuildPB();save();load();U.w=sh(s);U.v=s.s||s.r||U.v;U.addW=U.w>0;U.fail=failed(s)?failKey():null;regrid(it,gearOf(exBy(it.ex),it));keepUI();today()}
 
 /* ---- to failure: the faint star after "Set 2 of 3", or after the set you just logged while you rest. One tap turns it red, another takes it back.
    It is saved as the set's type, 'f', the same mark the set sheet has always written, so older versions and backups read it too.
@@ -1099,7 +1145,7 @@ function undoSet(){const it=U.last&&S.active&&S.active.items[U.last.i];if(!it||!
 const failKey=()=>{const A=S.active,it=A&&A.items[UI.cur];return it?`${A.start}:${it.ex}:${it.sets.length}`:''},failOn=()=>!!U.fail&&U.fail===failKey();
 const failBtn=(t,on,best)=>`<button class="fs" data-do="fail" aria-pressed="${on}" aria-label="${esc(t)}${best?', your best':''}, to failure">${esc(t)}<span class="mk" aria-hidden="true">${best?star:''}${redStar}</span></button>`;
 /* the quiet line under it: what the red star means while it is on, else how this set compares */
-const noteNow=()=>{const it=S.active.items[UI.cur];return isDone(it)?'All sets done':failOn()?'To failure':C.on?'':note(it,exBy(it.ex))};
+const noteNow=()=>{const it=S.active.items[UI.cur];return isDone(it)?early(it)?'Marked complete':'All sets done':failOn()?'To failure':C.on?'':note(it,exBy(it.ex))};
 function toggleFail(){const it=U.rest&&U.last&&S.active&&S.active.items[U.last.i],s=it&&it.sets.at(-1),kb=$('.fs')?.matches(':focus-visible');
  if(s){if(s.dr){if(s.f)delete s.f;else s.f=1}else if(failed(s)){if(U.last.was)s.type=U.last.was;else delete s.type}else{U.last.was=s.type;s.type='f'}rebuildPB();save();keepUI();redraw();if(kb)$('.fs')?.focus({preventScroll:true});return}
  U.fail=failOn()?null:failKey();$('.fs').setAttribute('aria-pressed',failOn());$('#snt').textContent=noteNow()}   // only the star and its line change, so a spinning number wheel isn't disturbed
@@ -1113,7 +1159,7 @@ function begin(items,name,planDay){const had=todaySets().ids;if(!S.active)S.acti
  A.name=!A.name||A.name==='Workout'?name:(A.name.includes(name)?A.name:`${A.name} + ${name}`).slice(0,60);
  rebuildPB();save();U.again=false;U.rest=null;return add.length}
 function startDay(d){if(isYoga(d))return yogaGo(d);if(d.sched){const x=S.sched.find(y=>y.id===d.sched);if(x)x.done=true}UI.cur=null;U.grid=[];ensureAC();const own=!S.active;begin(d.items,d.name,d.planDay);if(d.sched&&own)S.active.sched=d.sched;UI.cur=0;load();keepUI();go('today');wake(true)}
-function finish(){const A=S.active;if(!A)return;if(leftOpen(A)){hide();return go('today')}stopCount();U.rest=null;   // begun on an earlier day: putAway() files it, on its own day
+function finish(){const A=S.active;if(!A)return;noUndo();if(leftOpen(A)){hide();return go('today')}stopCount();U.rest=null;   // begun on an earlier day: putAway() files it, on its own day
  if(!A.items.some(i=>i.sets.length)){unstart();goneW(A.start);S.active=null;UI.cur=null;save();U.grid=[];today();return}
  const lastT=Math.max(...A.items.flatMap(i=>i.sets.map(s=>s.t||A.start)));A.end=Date.now()-lastT>2*36e5?lastT+6e4:Date.now();   // left open overnight: it ended with its last set
  A.items=A.items.filter(i=>i.sets.length);A.items.forEach(cancelDrop);if(!A.name||A.name==='Workout'){A.name=wTitle(A);A.autoName=1}A.items.forEach(i=>{if(!i.done){i.done=true;i.doneAt=A.end}});S.workouts.unshift(A);
@@ -1121,11 +1167,11 @@ function finish(){const A=S.active;if(!A)return;if(leftOpen(A)){hide();return go
  S.active=null;UI.cur=null;U.grid=[];rebuildPB();save();keepUI();wake(false);sfx('done');setTimeout(()=>speak('wdone','info'),500);U.fresh=true;U.again=false;hide();go('today',1);U.fresh=false;
  requestAnimationFrame(()=>requestAnimationFrame(()=>all('.after').forEach(a=>a.style.opacity=1)))}
 /* an exercise leaves the workout you're in: with its sets when you removed it here (`all`), without them when it only left your plan */
-function dropEx(j,all){const A=S.active,it=A.items[j],kept=it.sets.length&&!all;if(kept){delete it.dp;it.target=it.sets.length;it.done=true;it.doneAt=Date.now()}else A.items.splice(j,1);
+function dropEx(j,all){const A=S.active,it=A.items[j],kept=it.sets.length&&!all;if(kept){delete it.dp;it.target=it.sets.length;it.done=true;it.doneAt=Date.now()}else{setGone(A,it.sets);A.items.splice(j,1)}
  const gone=!kept;if(j===UI.cur){stopCount();U.rest=null;UI.cur=null;U.grid=[]}else if(gone&&UI.cur>j)UI.cur--;if(gone&&U.last)U.last=U.last.i===j?null:{i:U.last.i-(U.last.i>j?1:0)};keepUI()}
 /* open today's finished workout again to add or fix a set */
 function reopen(){const w=doneToday();if(!w||w.yoga||S.active)return;S.workouts=S.workouts.filter(x=>x!==w);delete w.end;w.items.forEach(i=>{i.done=true;i.doneAt=i.doneAt||w.start});
- const pd=(w.planDays||[]).filter(x=>S.plan&&x.id===S.plan.id);if(pd.length)S.plan.next=Math.max(...pd.map(x=>x.day));S.active=w;UI.cur=w.items.length-1;U.grid=[];rebuildPB();save();load();today()}
+ const pd=(w.planDays||[]).filter(x=>S.plan&&x.id===S.plan.id);if(pd.length)S.plan.next=Math.max(...pd.map(x=>x.day));w.re=Date.now();S.active=w;UI.cur=w.items.length-1;U.grid=[];rebuildPB();save();load();today()}
 const doneToday=()=>S.workouts.find(w=>dkey(w.start)===todayKey())||null;
 
 /* ---- the three quiet screens: before, after, and nothing planned ---- */
@@ -1140,10 +1186,10 @@ function ready(){const p=$('#p-today'),d=planOn(todayKey()),pl=S.plan&&planById(
   return act(pl||Q?'':'<button class="go" data-do="plans">Choose a plan</button>')}
  if(isYoga(d))return yogaReady(d);
  const x0=d.items[0],ex=exBy(x0[0]),fake={ex:x0[0],note:(x0[3]||{}).note,rng:(x0[3]||{}).rng,step:(x0[3]||{}).step,reps:x0[2],w0:(x0[3]||{}).w,ew:(x0[3]||{}).ew,sets:[]},g=gearOf(ex,fake),h=hint(fake),pv=workOnly(prevSets(x0[0]))[0];
- U.w=h&&h.w!=null?h.w:pv?sh(pv):fake.w0!=null?r1(show(fake.w0)):firstGuess(g);if(g.t==='stack')setStack(stepOf(fake));
+ U.w=h&&h.w!=null?h.w:pv?sh(pv):fake.w0!=null?w0In(fake.w0):firstGuess(g);if(g.t==='stack')setStack(stepOf(fake));
  const parts=[...new Set(d.items.map(i=>exBy(i[0]).part))],pA={items:d.items.map(i=>({ex:i[0],sets:[]})),wu:d.planDay?wuPref(d.planDay.id):{w:S.cfg.wu},wuIds:wuIdsOfDay(d.planDay)};
  p.innerHTML=`<div class="bar"><span></span><b></b><button data-do="otherDay">Change</button></div><section class="studio st rd ${g.t==='stack'?'':'wide'}"><div class="left"><h1>${esc(dayTitle(d.name))}</h1><p class="sub">${esc(d.focus||joinParts(parts))}</p><div class="dials" style="width:150px"><div class="big">${d.items.length}<em>${d.items.length===1?'exercise':'exercises'}</em></div><p class="sub" style="margin-top:8px">About ${estMins(d.items)} minutes${d.cardio&&d.cardio[1]>=30?`, then the walk`:''}${d.planDay&&pl?`<br>Day ${d.planDay.day+1} of ${planById(d.planDay.id)?.days.length||''}`:''}</p></div></div><div class="rig"></div></section>
- ${tipCard(d)}<div class="sec th" style="padding-top:22px"><h2>Today’s exercises</h2>${d.say||d.tip?`<p class="sub">${esc([d.say,d.tip].filter(Boolean).join(' '))}</p>`:''}<ul>${wuRow(pA,'w')}${d.items.map((x,j)=>`<li><button class="row" data-do="planEdit:${d.k}:${j}" aria-label="${esc(exBy(x[0]).name)}, ${esc(targetLine(x))}. Change it">${ico(exBy(x[0]),x[3])}<div><b>${esc(exBy(x[0]).name)}</b><small>${esc(targetLine(x))}</small></div>${ssTag((x[3]||{}).g)}${chev}</button></li>`).join('')}${walkRow(d.cardio)}</ul></div>`;
+ ${tipCard(d)}<div class="sec th" style="padding-top:22px"><h2>Today’s exercises</h2>${d.say||d.tip?`<p class="sub">${esc([d.say,d.tip].filter(Boolean).join(' '))}</p>`:''}<ul>${wuRow(pA,'w')}${d.items.map((x,j)=>`<li><button class="row" data-do="planEdit:${d.k}:${j}" aria-label="${esc(exBy(x[0]).name)}, ${esc(targetLine(x))}. Change it">${ico(exBy(x[0]),x[3])}<div><b>${esc(exBy(x[0]).name)}</b><small>${esc(targetLine(x))}</small></div>${ssTag((x[3]||{}).g)}${chev}</button></li>`).join('')}${walkRow(d.cardio)}</ul>${goneRow(d)}</div>`;
  act(`<button class="go" data-do="start">Start ${esc(lc1(dayTitle(d.name)))}</button>`);
  $('.rig').innerHTML=rig(g);if(g.t==='stack'){plates();pinAt(pinHome());const s=$('.stack');s.classList.add('still')}}
 const wuIdsOfDay=pd=>{const d=pd&&(planById(pd.id)||{days:[]}).days[pd.day];return d&&(d.wu||d.cd)?{w:d.wu,c:d.cd}:undefined};
@@ -1155,6 +1201,50 @@ function finished(w){if(w.yoga)return yogaDone(w);const kgs=vol(w),n=setsDone(w)
  ${walkCard(w)}<div class="sec th"><h2>What you did</h2>${key?`<span class="sub">${key}</span>`:''}<ul>${w.items.map(x=>{const e=exBy(x.ex);return `<li><button class="row" data-do="how:${esc(x.ex)}">${ico(e,x)}<div><b>${esc(e.name)}</b><small>${esc(sumSets(x,e))}</small></div>${marks(x.ex,x.sets)}</button></li>`}).join('')}</ul><div class="caps"><button class="cap" data-do="doneSheet:${w.start}">Remove</button></div></div>
  <div class="sec"><ul class="group">${cd?kitRow('wu:c','Cool-down',rtMins(wuIdsFor(w,'c'))+' min'):''}${kitRow('cardio','Add cardio',cardioOn(todayKey()).length?cardioOn(todayKey()).reduce((a,c)=>a+c.mins,0)+' min':'')}${kitRow('again','Train something else')}</ul></div>`;
  act('<button class="alt" data-do="reopen">Not finished</button><button class="go" data-do="tab:plan">See my week</button>')}
+
+/* ===== What you logged and what you dialled in stays put (3.8.0) =====
+   A set changes only when you change that set yourself. This file holds the rules that make sure of it. */
+
+/* ---- the big numbers wait for you ----
+   Spin the wheels, go and look at another exercise, lock the phone: they are as you left them when you come back.
+   U.sg is what RepKit suggested for the set on screen; only numbers you changed yourself are kept, one pair for each waiting set */
+const wheelKey=it=>`${S.active.start}:${it.ex}:${it.sets.length}${it.dp?'d':''}`;
+function wheelsKeep(){const g=U.sg;if(!g)return;const K=U.keep=U.keep||{};if(U.w!==g.w||U.v!==g.v)K[g.k]=[U.w,U.v];else delete K[g.k]}
+function wheelsBack(it){const k=wheelKey(it),K=U.keep=U.keep||{};for(const x in K)if(!x.startsWith(S.active.start+':'))delete K[x];U.sg={k,w:U.w,v:U.v};if(K[k]){[U.w,U.v]=K[k];U.addW=U.w>0}}
+const wheelsForget=()=>{U.keep={};U.sg=null};                                                    // another way of doing the sets, or another unit: suggest again
+for(const [o,t] of [[document,'visibilitychange'],[window,'pagehide']])o.addEventListener(t,()=>{if(S.active&&UI.cur!=null&&(t==='pagehide'||document.hidden)){wheelsKeep();keepUI()}});
+
+/* ---- Undo only ever takes back the last thing ----
+   It puts everything back as it was, so once you log or change a set after it, it is off: it would take that set along */
+function noUndo(){if(!undoSnap&&!U.cut)return;undoSnap=null;U.back=null;U.cut=null;const t=$('.toast');if(t.classList.contains('u'))t.classList.remove('on')}
+
+/* ---- two copies of the workout you're in come together, set by set ----
+   Google keeps one copy and this phone another. Before, this phone's always won, so an older one (the phone lost its last save, or RepKit was
+   open twice) wiped sets that were safely in Google. Now the copy saved last leads, and every set the other one has as well is added to it.
+   A set is known by the moment you logged it (s.t). One you removed is noted in A.rm, so an older copy can't bring it back */
+const setGone=(A,ss)=>{const t=ss.map(s=>s.t).filter(Boolean);if(A&&t.length)A.rm=[...(A.rm||[]),...t]};
+/* the exercises of B that hold sets A doesn't have */
+const setsMore=(A,B)=>{const has=new Set([...setTimes(A),...(A.rm||[])]);return B.items.map((i,j)=>[{...i,sets:i.sets.filter(s=>s.t&&!has.has(s.t))},j]).filter(([i])=>i.sets.length)};
+function joinSets(A,B){const more=setsMore(A,B);if(!more.length)return A;A=JSON.parse(JSON.stringify(A));
+ for(const [i,j] of JSON.parse(JSON.stringify(more))){const to=(A.items[j]||{}).ex===i.ex?A.items[j]:A.items.find(x=>x.ex===i.ex);if(!to){A.items.push(i);continue}
+  to.sets=[...to.sets,...i.sets].sort((a,b)=>(a.t||0)-(b.t||0));if(to.sets.length>(to.target||0))to.target=to.sets.length;if(to.dp&&to.sets.some(s=>s.dr))delete to.dp}
+ return A}
+/* the workout you're in, from this phone (loc) and Google (base). `newer` is the one saved last, `gone` the workouts thrown away, `byId` the finished ones */
+function mergeActive(loc,base,newer,gone,byId=new Map()){const thrown=x=>gone[x.start]>(x.ed||0),older=newer===loc?base:loc;let A=newer.active||null,B=older.active||null;
+ if(base.active&&thrown(base.active)){if(A===base.active)A=null;else B=null}
+ if(!A&&B){A=B;B=null}                                                                           // finished on one: decided below, by its sets
+ if(A&&B){if(A.start===B.start)A=joinSets(A,B);
+  else for(const w of filed(B))if(!byId.has(String(w.start))&&!(gone[w.start]>(w.ed||0)))byId.set(String(w.start),w)}   // two different ones: the other goes to history, never away
+ /* finished on one copy and still open on the other: it stays finished, unless you opened it again (A.re) or the open one has sets the finished one lacks */
+ const q=A&&byId.get(String(A.start));if(q&&q.end&&!((A.re||0)>q.end)){if(!setsMore(q,A).length)return null;A=joinSets(A,q)}
+ /* left open days ago and already in history: it stays there */
+ return A&&leftOpen(A)&&filed(A).length&&filed(A).every(w=>{const q=byId.get(String(w.start));return gone[w.start]>(A.ed||0)||q&&setsDone(q)>=setsDone(w)})?null:A}
+
+/* ---- RepKit open twice in the same browser: the one you come back to picks up what the other saved, before it can write over it ---- */
+function catchUp(){let j;try{j=JSON.parse(localStorage.getItem('repkit')||'null')}catch(e){}if(!j||!((j.updatedAt||0)>(S.updatedAt||0)))return;
+ noUndo();wheelsKeep();S=Object.assign({},S,j);if(!j.active)S.active=null;norm();seePlans();rebuildPB();if(!S.active){U.rest=null;UI.cur=null}else if(!S.active.items[UI.cur])UI.cur=null;if(dlg.open)hide();view()}
+addEventListener('storage',e=>{if(e.key==='repkit')catchUp()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)catchUp()});addEventListener('pageshow',e=>{if(e.persisted)catchUp()});
 
 /* ===== Count with me: the voice-paced set. Timing, words and rules are the working app's; only what it draws is new ===== */
 const C={on:false,i:0,ex:null,run:false,count:0,side:1,s1:0,el:0,last:0,lead:0,brace:0,sw:0,pi:0,pt:0,hit:false,done:false,ph:[],ci:-1,tip:null,pend:null,said:{},timer:0,
@@ -1335,7 +1425,7 @@ function plan(){const p=S.plan&&planById(S.plan.id),Q=queued(),pg=$('#p-plan'),w
  const nxt=wk.filter(d=>!d.today&&d.k>todayKey()),more=nxt.length<2||!nxt.some(d=>d.plan),up=[...nxt];if(more){const a=agenda(14);for(let i=1;up.length<5&&i<14;i++){const k=addDays(todayKey(),i);if(!up.some(d=>d.k===k))up.push({k,i:wdOf(k),plan:a[k],nw:1})}}
  const past=wk.filter(d=>d.k<todayKey()&&d.done.length),wks=S.plan&&S.plan.start?Math.floor((keyDate(weekStart(todayKey()))-keyDate(weekStart(S.plan.start)))/6048e5)+1:0;
  pg.innerHTML=`<div class="bar"><span></span><b></b></div><div class="studio"><div class="top"><h1>${done?`${done} done, ${left} to go`:left?many(left,'workout')+' this week':Q&&!p?`Starts ${whenTxt(Q.start)}`:'Nothing left this week'}</h1><p class="sub big17">${wks?`Week ${wks}${S.plan.weeks?` of ${S.plan.weeks}`:''}${p?' of '+esc(p.name):''}`.replace(/ of (\d+) of .*/,' of $1'):p?esc(p.name):Q?esc(planById(Q.id).name):'Your own workouts'}</p></div>${pl.length?weekBar(pl):Q&&!p?`<div class="rest1"><img src="${A('o_days3')}" class="w100" alt=""></div>`:''}</div>
- ${td||t.done.length?`<div class="sec" style="padding-top:20px"><button class="focus" data-do="day:${S.active?dkey(S.active.start):t.k}"><span class="fh"><span><b>${esc(td?td.name:wTitle(t.done[0]))}</b><small>${S.active?`${setsDone(S.active)} of ${setsAll(S.active)} sets done${dkey(S.active.start)===t.k?' today':''}`:td?`Today, about ${dayMins(td)} minutes`:'Done today'}</small></span>${chev}</span><span class="strip">${(S.active?S.active.items:td?td.items.map(x=>({ex:x[0],note:(x[3]||{}).note,sets:[],target:x[1]})):t.done[0].items.map(x=>({...x,done:true}))).slice(0,10).map((x,j)=>`<span class="${S.active&&j===UI.cur?'on':''}">${ico(exBy(x.ex),x)}<i><u style="width:${x.done?100:Math.min(100,x.sets.length/targetOf(x)*100)}%"></u></i></span>`).join('')}</span></button></div>`:''}
+ ${td||t.done.length?`<div class="sec" style="padding-top:20px"><button class="focus" data-do="day:${S.active?dkey(S.active.start):t.k}"${S.active?` aria-label="${esc(td.name)}, ${setsDone(S.active)} of ${setsAll(S.active)} sets done, ${S.active.items.filter(isDone).length} of ${many(S.active.items.length,'exercise')} complete. Open it"`:''}><span class="fh"><span><b>${esc(td?td.name:wTitle(t.done[0]))}</b><small>${S.active?`${setsDone(S.active)} of ${setsAll(S.active)} sets done${dkey(S.active.start)===t.k?' today':''}`:td?`Today, about ${dayMins(td)} minutes`:'Done today'}</small></span>${chev}</span><span class="strip">${(S.active?S.active.items:td?td.items.map(x=>({ex:x[0],note:(x[3]||{}).note,sets:[],target:x[1]})):t.done[0].items.map(x=>({...x,done:true}))).slice(0,10).map((x,j)=>`<span class="${S.active&&j===UI.cur?'on':''}${S.active&&isDone(x)?' dn':''}">${ico(exBy(x.ex),x)}<i><u style="width:${x.done?100:Math.min(100,x.sets.length/targetOf(x)*100)}%"></u></i></span>`).join('')}</span></button></div>`:''}
  ${slip?`<div class="card"><h3>${slip.n===1?`${esc(slip.first.name)} is still open from ${esc(onDay(keyDate(slip.first.date).getTime()))}`:`${slip.n} workouts are still open`}</h3><p class="sub">Move the plan along and nothing is lost.</p><div class="pair"><button class="alt" data-do="slipSkip">Skip ${slip.n===1?'it':'them'}</button><button class="go" data-do="slipMove">Carry on from today</button></div></div>`:tipCard(td||nextDay())}
  <div class="sec" style="--ins:62px"><h2>Next</h2><ul>${up.map(d=>`<li><button class="row day" data-do="day:${d.k}"><span class="w">${d.nw?keyDate(d.k).toLocaleDateString('en',{month:'short',day:'numeric'}):DAY3[d.i]}</span><div>${d.plan?`<b>${esc(d.plan.name)}</b><small>${esc(d.plan.focus||joinParts([...new Set(d.plan.items.map(i=>exBy(i[0]).part))]))}</small>`:`<span class="sub" style="font-size:17px">Rest</span>${cutHere(d.k)?`<small>${esc(cutHere(d.k).name)} removed</small>`:blankOn(d.k)?`<small>${esc(blankOn(d.k).name)} is empty</small>`:''}`}</div>${chev}</button></li>`).join('')}</ul></div>
  ${past.length?`<div class="sec" style="--ins:62px"><h2>Earlier this week</h2><ul>${past.map(d=>`<li><button class="row day past" data-do="day:${d.k}"><span class="w">${DAY3[d.i]}</span><div>${esc(wTitle(d.done[0]))}</div><span class="r">${Math.max(1,Math.round((d.done[0].end-d.done[0].start)/6e4))} min</span>${chev}</button></li>`).join('')}</ul></div>`:''}
@@ -1351,13 +1441,13 @@ function tipCard(d){if(!d||!progOn())return '';for(const x of d.items){const o=x
  return ''}
 /* ---- one day ---- */
 function daySheet(k){const tk=todayKey(),ws=S.workouts.filter(w=>dkey(w.start)===k),act=S.active&&dkey(S.active.start)===k,d=k>=tk?planOn(k):null,nm=k===tk?'today':k<tk?onDay(keyDate(k).getTime()):whenTxt(k),on=/^[A-Z][a-z]+day$/.test(nm)?'on '+nm:nm;
- if(act)return sheet(wTitle(S.active)+(k===tk?' today':''),`<ul class="th">${S.active.items.map(x=>{const e=exBy(x.ex);return `<li><button class="row" data-do="how:${esc(x.ex)}:day:${k}">${ico(e,x)}<div><b>${esc(e.name)}</b><small>${esc(targetLine(itemAsPlan(x)))}</small></div><span class="r">${isDone(x)?'Done':x.sets.length?`${mainSets(x).length} of ${planned(x)}`:''}</span></button></li>`}).join('')}</ul><div class="pair">${runningDay()?'<button class="alt" data-do="rmNow">Remove</button>':''}<button class="go" data-do="tab:today">Keep training</button></div>`);
+ if(act)return sheet(wTitle(S.active)+(k===tk?' today':''),`<ul class="th">${S.active.items.map(x=>{const e=exBy(x.ex);return `<li><button class="row${isDone(x)?' dn':''}" data-do="how:${esc(x.ex)}:day:${k}">${ico(e,x)}<div><b>${esc(e.name)}</b><small>${esc(isDone(x)?didTxt(x):targetLine(itemAsPlan(x)))}</small></div><span class="r">${isDone(x)?'Done':x.sets.length?`${mainSets(x).length} of ${planned(x)}`:''}</span></button></li>`}).join('')}</ul><div class="pair">${runningDay()?'<button class="alt" data-do="rmNow">Remove</button>':''}<button class="go" data-do="tab:today">Keep training</button></div>`);
  if(ws.length&&(k<tk||!d))return sheet(`${wTitle(ws[0])} ${on}`,ws.map((w,i)=>`${i?`<h3 class="h3">${esc(wTitle(w))}</h3>`:''}<div class="caps" style="margin:2px 0 6px"><button class="cap" data-do="${w.yoga?'rmWhole':'doneSheet'}:${w.start}">Remove</button></div><p class="sub">${doneLine(w)}</p><ul class="th">${w.items.map(x=>{const e=exBy(x.ex);return `<li><button class="row" data-do="how:${esc(x.ex)}:day:${k}">${ico(e,x)}<div><b>${esc(e.name)}</b><small>${esc(sumSets(x,e))}</small></div>${marks(x.ex,x.sets)}</button></li>`}).join('')}</ul>${w.unote?`<p class="sub nt">${esc(w.unote)}</p>`:''}`).join('')+cardioLines(k)+(k===tk&&!ws[0].yoga?`<div class="pair"><button class="alt" data-do="reopen">Open it again</button></div>`:''));
  const cu=k>=tk&&!d&&cutHere(k);if(cu)return sheet(`Rest ${on}`,`<p class="sub">You removed ${esc(lc1(dayTitle(cu.name)))}. Your other workouts keep their days.</p>${cardioLines(k)}<div class="col2"><button class="alt" data-do="uncut:${k}">Put ${esc(lc1(dayTitle(cu.name)))} back</button><button class="alt" data-do="putOn:${k}">Put another workout here</button></div>`);
  const bl=k>=tk&&!d&&blankOn(k);if(bl)return sheet(`Rest ${on}`,`<p class="sub">${esc(dayTitle(bl.name))} has no exercises left, so this is a rest day.</p>${cardioLines(k)}<div class="col2">${bl.id?`<button class="alt" data-do="dayEdit:${bl.id}:${bl.day}">Add exercises to it</button>`:''}<button class="alt" data-do="putOn:${k}">Put another workout here</button></div>`);
  if(!d)return sheet(k<tk?dayWord(k):`Rest ${on}`,k<tk?(cardioLines(k)||'<p class="sub" style="padding-bottom:10px">Nothing logged.</p>'):`<p class="sub">Your muscles grow on days like this one.</p><div class="col2">${S.plan&&planById(S.plan.id)?`<button class="alt" data-do="extra:${k}">Train ${esc(on)} instead</button>`:''}<button class="alt" data-do="putOn:${k}">Put a workout here</button></div>`);
  const own=!!d.planDay;
- sheet(`${d.name} ${on}`,`<div class="caps" style="margin:2px 0 6px"><button class="cap" data-do="skipDay:${k}">${k===tk?'Rest today':'Rest that day'}</button><button class="cap" data-do="cutDay:${k}">Remove</button></div>${isYoga(d)?yogaList(d):`${d.say||d.tip?`<p class="sub">${esc([d.say,d.tip].filter(Boolean).join(' '))}</p>`:''}<ul class="th">${d.items.map((x,j)=>{const e=exBy(x[0]);return `<li><button class="row" data-do="planEdit:${k}:${j}:day">${ico(e,x[3])}<div><b>${esc(e.name)}</b><small>${esc(targetLine(x))}</small></div>${ssTag((x[3]||{}).g)}${chev}</button></li>`}).join('')}${walkRow(d.cardio)}</ul>`}
+ sheet(`${d.name} ${on}`,`<div class="caps" style="margin:2px 0 6px"><button class="cap" data-do="skipDay:${k}">${k===tk?'Rest today':'Rest that day'}</button><button class="cap" data-do="cutDay:${k}">Remove</button></div>${isYoga(d)?yogaList(d):`${d.say||d.tip?`<p class="sub">${esc([d.say,d.tip].filter(Boolean).join(' '))}</p>`:''}<ul class="th">${d.items.map((x,j)=>{const e=exBy(x[0]);return `<li><button class="row" data-do="planEdit:${k}:${j}:day">${ico(e,x[3])}<div><b>${esc(e.name)}</b><small>${esc(targetLine(x))}</small></div>${ssTag((x[3]||{}).g)}${chev}</button></li>`}).join('')}${walkRow(d.cardio)}</ul>${goneRow(d)}`}
  <div class="pair">${k===tk?`<button class="go" data-do="start">Start</button>`:`<button class="alt" data-do="doNow:${k}">Do it today</button>`}</div>`)}
 const dayWord=k=>keyDate(k).toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'});
 /* ---- taking out what you have already logged ----
@@ -1366,14 +1456,11 @@ const dayWord=k=>keyDate(k).toLocaleDateString('en',{weekday:'long',month:'long'
 const goneW=start=>{S.wgone={...S.wgone,[start]:Date.now()}};
 function mergeWorkouts(m,loc,base,wks){const gone={...loc.wgone};for(const k in base.wgone||{})gone[k]=Math.max(gone[k]||0,base.wgone[k]);
  for(const w of [...(loc.workouts||[]),...wks]){const k=String(w.start),q=m.get(k);if(gone[k]>(w.ed||0))continue;if(!q||((w.ed||0)-(q.ed||0)||(w.end||0)-(q.end||0))>0)m.set(k,w)}return gone}
-/* the workout you're in: this phone's, else Google's, unless this phone has finished it or thrown it away since */
-const mergeActive=(loc,base,newer,gone,byId=new Map())=>{const b=base.active,o=x=>leftOpen(x)&&filed(x).length&&filed(x).every(w=>{const q=byId.get(String(w.start));return gone[w.start]>(x.ed||0)||q&&setsDone(q)>=setsDone(w)})?null:x;   // left open days ago and already in history: it stays there
- if(loc.active||!b)return o(loc.active||null);return gone[b.start]>(b.ed||0)||newer===loc&&(loc.workouts||[]).some(w=>w.start===b.start)?null:o(b)};
 /* a finished workout goes. Today's also comes off the plan, like a planned one: today is free, the next one keeps its day, and it can be put back */
 function removeDone(w){const k=dkey(w.start),p=S.plan&&planById(S.plan.id),pd=p&&(w.planDays||[]).find(x=>x.id===p.id),d=w.sched&&S.sched.find(x=>x.id===w.sched),n=p?p.days.length:0;S.workouts=S.workouts.filter(x=>x!==w);goneW(w.start);
  if(k===todayKey()){if(d)noteCut(k,[{name:d.name,s:d.id,...(d.planDay||{})}]);else if(pd&&p.days[pd.day]&&isTrain(k)&&(S.plan.next||0)%n===(pd.day+1)%n){S.plan.next=pd.day;noteCut(k,[{name:p.days[pd.day].name,id:p.id,day:pd.day}])}}
  rebuildPB();save()}
-function dropDone(w,j){if(w.items.length<2)return removeDone(w);w.items.splice(j,1);w.ed=Date.now();rebuildPB();save()}
+function dropDone(w,j){if(w.items.length<2)return removeDone(w);setGone(w,w.items.splice(j,1)[0].sets);w.ed=Date.now();rebuildPB();save()}
 const doneSheet=start=>{const w=S.workouts.find(x=>x.start===+start);if(!w)return hide();sheet('What should go?',`<p class="sub">From ${esc(lc1(dayTitle(wTitle(w))))}, ${esc(dateTxt(dkey(w.start)))}. Your best sets and progress follow.</p><ul class="th">${w.items.map((x,j)=>{const e=exBy(x.ex);return `<li><div class="row"><span class="nm">${ico(e,x)}<div><b>${esc(e.name)}</b><small>${esc(sumSets(x,e))}</small></div></span><button class="cap" data-do="rmDone:${w.start}:${j}" aria-label="Remove ${esc(e.name)}">Remove</button></div></li>`}).join('')}</ul><div class="pair"><button class="alt" data-do="rmWhole:${w.start}">Remove the whole workout</button></div>`,U.tab==='today'?null:{go:()=>daySheet(dkey(w.start))})};
 /* which copy of a plan is the latest: each of your own plans carries `ed`, the time it was last changed, set here when anything is saved.
    Deleting one leaves a note in S.gone, {id:time}, so an older copy in Google can't bring it back; undoing the delete, or opening a
@@ -1387,8 +1474,6 @@ function mergePlans(loc,base,newer){const m=new Map(),gone={...loc.gone},followi
  return Object.keys(gone).length?{plans,gone}:{plans}}
 /* changing a ready-made plan makes your own copy first and follows that */
 function ownPlan(id){let p=planById(id);if(S.plans.includes(p))return p;const c={...JSON.parse(JSON.stringify(p)),id:'p'+nid(),name:S.plans.some(x=>x.name===p.name)?p.name+' (yours)':p.name};delete c.lvl;S.plans.push(c);if(S.plan&&S.plan.id===id)S.plan.id=c.id;if(S.active)(S.active.planDays||[]).forEach(x=>{if(x.id===id)x.id=c.id});if(S.edit)S.edit=Object.fromEntries(Object.entries(S.edit).map(([q,e])=>e.id===id?[q.replace(`|${id}|`,`|${c.id}|`),{...e,id:c.id}]:[q,e]));S.workouts.filter(w=>dkey(w.start)>=weekStart(todayKey())).forEach(w=>(w.planDays||[]).forEach(x=>{if(x.id===id)x.id=c.id}));S.sched.forEach(x=>{if(!x.done&&x.planDay&&x.planDay.id===id)x.planDay.id=c.id});for(const x of Object.values(S.cut||{}).flatMap(y=>y.items))if(x.id===id&&!x.used)x.id=c.id;if(S.queue&&S.queue.id===id)S.queue={...S.queue,id:c.id};if(S.wuPref[id])S.wuPref[c.id]=S.wuPref[id];return c}
-const like=(ex,skip)=>allEx().filter(e=>e.part===ex.part&&e.id!==ex.id&&!skip.has(e.id)&&(e.kind===ex.kind||(e.kind!=='hold'&&ex.kind!=='hold'))).sort((a,b)=>(b.pat===ex.pat)-(a.pat===ex.pat)||(b.pri===ex.pri)-(a.pri===ex.pri)||(!!IMGS[b.id])-(!!IMGS[a.id])||a.lvl-b.lvl||a.name.localeCompare(b.name));
-const swapList=(ex,skip,cb,back)=>sheet(`Swap ${lc1(ex.name)}`,`<p class="sub">These work the same muscles, closest first.</p><ul class="th">${like(ex,skip).slice(0,14).map(e=>`<li><button class="row" data-do="${cb}:${esc(e.id)}">${ico(e)}<div><b>${esc(e.name)}</b><small>${esc(e.pri||e.part)}</small></div>${chev}</button></li>`).join('')}</ul>`,back);
 /* ---- plans ---- */
 const planRow=p=>`<li><button class="row" data-do="planSheet:${esc(p.id)}"><div><b>${esc(p.name)}</b><small>${esc(String(p.per||many(p.days.length,'day')).split(' · ')[0].replace('–',' to '))}${p.goal?`, ${esc(p.goal[0].toLowerCase()+p.goal.slice(1))}`:''}</small></div>${S.plan&&S.plan.id===p.id?'<span class="r">Yours</span>':queued()&&S.queue.id===p.id?`<span class="r">From ${esc(dateTxt(S.queue.start))}</span>`:''}${chev}</button></li>`;
 const plansSheet=()=>sheet('Plans',`${S.plans.length?`<h3 class="h3">Yours</h3><ul>${S.plans.map(planRow).join('')}</ul>`:''}<h3 class="h3">Ready-made</h3><ul>${PLANS.map(planRow).join('')}</ul><div class="pair"><button class="alt" data-do="newPlan">Make your own</button></div>`);
@@ -1415,9 +1500,40 @@ const TIMES={morn:['Morning','7 am',7,0],noon:['Midday','12:30 pm',12,30],eve:['
 function ics(){const T=TIMES[S.cfg.time||'eve'],d=trainDays();if(!d.length)return;let f=todayKey();while(!d.includes(wdOf(f))||(f===todayKey()&&new Date().getHours()>=T[2]))f=addDays(f,1);const z=n=>String(n).padStart(2,'0'),D=f.replace(/-/g,''),mins=S.cfg.len||60,e=T[2]*60+T[3]+mins,BY=['MO','TU','WE','TH','FR','SA','SU'];
  dl('repkit-training.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RepKit//EN','BEGIN:VEVENT',`UID:repkit-${nid()}@repkit`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${D}T${z(T[2])}${z(T[3])}00`,`DTEND:${D}T${z(Math.floor(e/60))}${z(e%60)}00`,`RRULE:FREQ=WEEKLY;BYDAY=${d.map(i=>BY[i]).join(',')};COUNT=${d.length*12}`,'SUMMARY:Training','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Training in half an hour','TRIGGER:-PT30M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'),'text/calendar')}
 
-/* ===== Changing a planned exercise before you do it (3.6.0): sets, reps, weight, and normal, top set or drop set =====
+/* ===== Swap: another exercise in the same place (3.8.0: from any muscle group) =====
+   One list for all three places you can swap: during a workout, a planned exercise, and a day of your plan.
+   It opens on the same muscle, closest first; the row of muscles on top shows the others. */
+const like=(ex,skip)=>allEx().filter(e=>e.part===ex.part&&e.id!==ex.id&&!skip.has(e.id)&&(e.kind===ex.kind||(e.kind!=='hold'&&ex.kind!=='hold'))).sort((a,b)=>(b.pat===ex.pat)-(a.pat===ex.pat)||(b.pri===ex.pri)-(a.pri===ex.pri)||a.lvl-b.lvl||a.name.localeCompare(b.name));
+/* one muscle's exercises: its own muscle by likeness, with what is done another way (holds) last; any other muscle as in the library, the ones you do first */
+function swapFor(p){const {ex,skip}=U.sw,all=allEx().filter(e=>e.part===p&&e.id!==ex.id&&!skip.has(e.id)).sort((a,b)=>(PB[b.id]?1:0)-(PB[a.id]?1:0)||(a.kind==="hold")-(b.kind==="hold")||(a.lvl||9)-(b.lvl||9)||a.name.localeCompare(b.name));if(p!==ex.part)return all;const l=like(ex,skip);return[...l,...all.filter(e=>!l.includes(e))]}
+const swapRows=p=>`<p class="sub">${p===U.sw.ex.part?'These work the same muscles, closest first.':'Reps and weight will fit the new exercise.'}</p><ul class="th">${swapFor(p).map(e=>`<li><button class="row" data-do="${U.sw.cb}:${esc(e.id)}">${ico(e)}<div><b>${esc(e.name)}</b><small>${esc(e.pri||e.part)}</small></div>${chev}</button></li>`).join('')}</ul>`;
+function swapList(ex,skip,cb,back){U.sw={ex,skip,cb};sheet(`Swap ${lc1(ex.name)}`,`<div class="mus sg" role="group" aria-label="Muscles">${[ex.part,...PARTS.filter(p=>p!==ex.part)].map((p,i)=>`<button data-do="swapPart:${esc(p)}" aria-pressed="${!i}">${esc(p)}</button>`).join('')}</div><div id="sl">${swapRows(ex.part)}</div>`,back)}
+/* only the list changes, so the row of muscles stays where your thumb left it */
+function swapPart(p){if(!U.sw||!$('#sl'))return;$('#sl').innerHTML=swapRows(p);all('.mus.sg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.do==='swapPart:'+p));$('.in').scrollTop=0}
+
+/* ---- what the new exercise starts with ----
+   The numbers it already has: from the plan you follow, else as you did it last. null when it is new to you */
+function ownNums(id){const p=S.plan&&planById(S.plan.id),y=p&&p.days.flatMap(d=>d.items||[]).find(y=>y[0]===id);if(y)return{reps:y[2],...y[3]};
+ for(const w of S.workouts){const i=w.items.find(x=>x.ex===id&&x.sets.length);if(i)return{reps:i.reps,rng:i.rng,step:i.step}}return null}
+/* old = the place it goes into: {ex, reps, rng, g, rest}. Same muscle: the reps you had planned stay, as long as they make sense for it.
+   Another muscle, or a hold for a lift: its own reps, or the usual ones for it. Its place in a superset always stays; a rest time set for
+   the old exercise only with the same muscle or in a superset. Weight, notes and top or drop set never come from the old one:
+   the weight follows from its own history, and how you do its sets is remembered for each exercise (S.style) */
+function fitTo(old,id){const e=exBy(id),was=exBy(old.ex),same=e.part===was.part,hold=e.kind==='hold',n=ownNums(id)||{},o={};let reps,rng;
+ if(same&&hold===(was.kind==='hold')){reps=!hold&&old.reps>30?10:old.reps;if(e.kind===was.kind)rng=old.rng}else{reps=n.reps;rng=n.rng}
+ if(rng&&/leg|side/.test(rng)&&e.sides!=='each')rng=rng.replace(/\s*(per|a)\s.*$/,'');
+ if(old.g)o.g=old.g;if(rng)o.rng=rng;if(old.rest!=null&&(same||old.g))o.rest=old.rest;for(const k of ['step','w','note'])if(n[k]!=null)o[k]=n[k];
+ return{same,reps:reps||(hold?e.hold||30:e.def||S.cfg.reps),o}}
+/* the same place in the plan with another exercise in it */
+const swapItem=(x,id)=>{const f=fitTo({ex:x[0],reps:x[2],rng:(x[3]||{}).rng,g:(x[3]||{}).g,rest:(x[3]||{}).rest},id);return[id,x[1],f.reps,f.o]};
+/* in the workout you're in. Sets you logged stay where they are, and the new exercise comes right after them: with the sets that were left
+   for the same muscle, with all of them for another */
+function swapNow(i,id){const A=S.active,it=A.items[i];snapshot(`${exBy(id).name} is in`);stopCount();U.rest=null;cancelDrop(it);const f=fitTo(it,id),{w:w0,...o}=f.o,did=it.sets.length,n={ex:id,sets:[],target:did&&f.same?Math.max(1,targetOf(it)-did):planned(it),reps:f.reps,...o,...(w0!=null?{w0}:{})};
+ if(did){it.target=did;it.done=true;it.doneAt=Date.now();A.items.splice(++i,0,n)}else A.items[i]=n;UI.cur=i;rebuildPB();save();hide();load();keepUI();today();$('#p-today').scrollTop=0}
+
+/* ===== Changing a planned exercise before you do it (3.6.0): sets, reps, weight, and normal, top set or drop set. Taking it out (3.8.0) =====
    Tap an exercise on Today, or in a coming day of My Plan. It counts once or every time, as you choose on the sheet.
-   Once:       S.edit = {'date|plan|day|exercise': {t, k, id, day, ex, and what you changed: s sets, rng reps, w + u weight, way, sw another exercise}}.
+   Once:       S.edit = {'date|plan|day|exercise': {t, k, id, day, ex, and what you changed: s sets, rng reps, w + u weight, way, sw another exercise, rm: 1 taken out}}.
                It belongs to that turn of the workout, not to the date: miss the day and it moves along. After that turn it does nothing
    Every time: sets and reps are written into the plan (your own copy of a ready-made one), top or drop set into S.style, and the weight into
                S.from = {exercise: {w, u, t, at}}: start there next time. Once that session is logged, going heavier carries on from it
@@ -1427,20 +1543,22 @@ const fromW=id=>{const f=S.from&&S.from[id];return f&&f.at===lastStart(id)?f:nul
 /* "8–10", "12", "10 per leg", "30 s": the numbers, and the words after them */
 function repsOf(x){const e=exBy(x[0]),hold=e.kind==='hold',t=String((x[3]||{}).rng||x[2]||(hold?e.hold||30:S.cfg.reps)),n=(t.match(/\d+/g)||[S.cfg.reps]).map(Number),hi=n[1]||n[0];return{hold,hi,gap:hi-n[0],tail:hold?' s':t.replace(/^[\d\s–-]+/,' ').replace(/^ $/,'')}}
 const rngText=(r,hi)=>r.gap?`${Math.max(1,hi-r.gap)}–${hi}${r.tail}`:hi+r.tail;
-/* the same place in the plan with another exercise in it */
-const swapItem=(x,id)=>{const e=exBy(id),o=x[3]||{};return [id,x[1],e.kind==='hold'?(e.hold||30):x[2]>30?10:x[2],{...(o.g?{g:o.g}:{}),...(o.rng&&e.kind===exBy(x[0]).kind?{rng:o.rng}:{})}]};
 const origin=x=>(x[3]||{}).o||x[0];
 /* is that turn of the workout over? Done, being done, or taken out */
 const turnOver=e=>{const same=x=>x.id===e.id&&x.day===e.day;return[...S.workouts,S.active].some(w=>w&&dkey(w.start)>=e.k&&(w.planDays||[]).some(same))||Object.entries(S.cut||{}).some(([k,c])=>k>=e.k&&c.items.some(x=>!x.s&&same(x)))||!!(S.plan&&S.plan.id===e.id&&(S.plan.at||0)>e.t)};
 /* the changes you made for one turn, laid over the coming days (agenda() in plan.js calls this last) */
 function withEdits(out){const l=Object.values(S.edit||{}).filter(e=>!e.off&&!turnOver(e)),at={};
- for(const e of l){const g=e.k+e.id+'|'+e.day,k=at[g]??=Object.keys(out).find(k=>k>=e.k&&out[k]&&!out[k].sched&&out[k].planDay&&out[k].planDay.id===e.id&&out[k].planDay.day===e.day)||'';if(!k)continue;
+ const gone={};for(const e of l){const g=e.k+e.id+'|'+e.day,k=at[g]??=Object.keys(out).find(k=>k>=e.k&&out[k]&&!out[k].sched&&out[k].planDay&&out[k].planDay.id===e.id&&out[k].planDay.day===e.day)||'';if(!k)continue;
   if(!out[k].ek)out[k]={...out[k],ek:e.k,items:out[k].items.map(x=>[x[0],x[1],x[2],{...x[3]}])};
-  const L=out[k].items,j=L.findIndex(x=>origin(x)===e.ex);if(j<0)continue;let x=L[j];if(e.sw){x=swapItem(x,e.sw);x[3].o=e.ex}
+  const L=out[k].items,j=L.findIndex(x=>origin(x)===e.ex);if(j<0)continue;if(e.rm){(gone[k]??=[]).push(e);continue}let x=L[j];if(e.sw){x=swapItem(x,e.sw);x[3].o=e.ex}
   if(e.s)x[1]=e.s;if(e.rng){x[3].rng=e.rng;x[2]=repsOf([x[0],0,0,{rng:e.rng}]).hi}if(e.w!=null)x[3].ew={w:e.w,u:e.u};if(e.way!=null)x[3].way=e.way;L[j]=x}
+ // taken out just for this turn: out[k].gone keeps them, so they can be put back. If nothing would be left they stay (removing the last one takes the whole day out instead)
+ for(const k in gone){const left=out[k].items.filter(x=>!gone[k].some(e=>e.ex===origin(x)));if(left.length)Object.assign(out[k],{items:loneG(left),gone:gone[k]})}
  return out}
+/* a superset needs two: whoever is left alone is an ordinary exercise again, with an ordinary rest */
+const loneG=l=>{const n={};for(const x of l)if((x[3]||{}).g)n[x[3].g[0]]=(n[x[3].g[0]]||0)+1;return l.map(x=>{if(!(x[3]||{}).g||n[x[3].g[0]]>1)return x;const{g,...o}=x[3];return[x[0],x[1],x[2],o]})}
 /* the weight a planned exercise will open with */
-function planW(x){const o=x[3]||{},h=hint({ex:x[0],rng:o.rng,reps:x[2],step:o.step,ew:o.ew,way:o.way}),p=workOnly(prevSets(x[0]))[0];return h&&h.w!=null?h.w:p?sh(p):o.w!=null?r1(show(o.w)):0}
+function planW(x){const o=x[3]||{},h=hint({ex:x[0],rng:o.rng,reps:x[2],step:o.step,ew:o.ew,way:o.way}),p=workOnly(prevSets(x[0]))[0];return h&&h.w!=null?h.w:p?sh(p):o.w!=null?w0In(o.w):0}
 
 /* ---- the sheet ---- */
 const WAYS={'':'',top:'One heavy set first, the others about 10% lighter.',drop:'After the last set, once more with about 20% less.'};
@@ -1450,9 +1568,9 @@ const editId=(d,ex)=>`${d.ek||d.k}|${d.planDay&&d.planDay.id}|${d.planDay&&d.pla
 function editSheet(){const q=U.pe,{x,raw,k}=q,e=exBy(x[0]),o=x[3]||{},r=repsOf(x),g=gearOf(e,o),st=stepOf(o),w0=planW(x)||(g.t==='bw'||r.hold?0:firstGuess(g)),w=q.w??w0,hi=q.hi??r.hi,s=q.s??(q.sc==='all'&&raw?raw[1]:x[1]),way=q.way??wayOf({ex:x[0],way:o.way}),free=g.t==='bw'||r.hold;
  const V=r.hold?holdGrid(hi):Array.from({length:60},(_,i)=>i+1+r.gap),R=r.hold||!r.gap?V:V.map(v=>`${v-r.gap}–${v}`),G=free?[0,...gridFor(w||st,st)]:gridFor(w||st,st),can=canStyle({ex:x[0],sets:[],...o,w1:w}),u=unitOf(e,o),day=k===todayKey()?'Just today':'Just this time';
  const say=[can?WAYS[way]:'',q.light&&q.sc==='all'?`This is a light week, so ${k===todayKey()?'today':'that day'} stays at ${many(x[1],'set')}.`:''].filter(Boolean).join(' ');
- sheet(e.name,`<div class="wset three"><div><small>Sets</small>${wheel('ps','Sets',Array.from({length:10},(_,i)=>i+1),s-1,()=>'',v=>{q.s=v})}</div><div><small>${r.hold?'Seconds':'Reps'}${e.sides==='each'?' a side':''}</small>${wheel('pr',r.hold?'Seconds':'Reps',R,nearIdx(V,hi),()=>'',v=>{q.hi=V[R.indexOf(v)]})}</div><div><small>${u.replace(/^./,c=>c.toUpperCase()).replace(/^Kg/,'kg').replace(/^Lb/,'lb')}${g.t==='bw'?' added':''}</small>${wheel('pw','Weight',G,nearIdx(G,w),()=>'',v=>{q.w=v})}</div></div>
+ sheet(e.name,`<div class="wset three"><div><small>Sets</small>${wheel('ps','Sets',Array.from({length:10},(_,i)=>i+1),s-1,()=>'',v=>{q.s=v})}</div><div><small>${r.hold?'Seconds':'Reps'}${e.sides==='each'?' a side':''}</small>${wheel('pr',r.hold?'Seconds':'Reps',R,nearIdx(V,hi),()=>'',v=>{q.hi=V[R.indexOf(v)]})}</div><div><small>${u.replace(/^./,c=>c.toUpperCase()).replace(/^Kg/,'kg').replace(/^Lb/,'lb')}${g.t==='bw'?' added':''}<i class="pen"></i></small>${wheel('pw','Weight',G,nearIdx(G,w),()=>'',v=>{q.w=v},1)}</div></div>
  ${can?`<div class="seg">${[['','Normal'],['top','Top set'],['drop','Drop set']].map(([v,n])=>`<button data-do="peWay:${v}" aria-pressed="${way===v}">${n}</button>`).join('')}</div>`:''}${q.sc?`<div class="seg" style="margin-top:10px">${[['1',day],['all','Every time']].map(([v,n])=>`<button data-do="peSc:${v}" aria-pressed="${q.sc===v}">${n}</button>`).join('')}</div>`:''}${say?`<p class="sub" style="margin-top:12px">${say}</p>`:''}
- <ul class="group" style="margin-top:16px">${kitRow(`how:${x[0]}:edit`,'How to do it')}${kitRow(`swapDay:${k}:${q.j}`,'Swap it for another')}</ul><div class="pair">${q.mine?'<button class="alt" data-do="peBack">Back to the plan</button>':''}<button class="go" data-do="peSave">Save</button></div>`,q.from==='day'?{go:()=>daySheet(k)}:null);placeWheels()}
+ <ul class="group" style="margin-top:16px">${kitRow(`how:${x[0]}:edit`,'How to do it')}${kitRow(`swapDay:${k}:${q.j}`,'Swap it for another')}${kitRow('peRm','Remove it')}</ul><div class="pair">${q.mine?'<button class="alt" data-do="peBack">Back to the plan</button>':''}<button class="go" data-do="peSave">Save</button></div>`,q.from==='day'?{go:()=>daySheet(k)}:null);placeWheels()}
 /* write one turn's changes; old ones are cleared out on the way */
 function putEdit(d,ex,f){const id=editId(d,ex),was=(S.edit||{})[id],old=addDays(todayKey(),-28);S.edit=Object.fromEntries(Object.entries(S.edit||{}).filter(([,e])=>e.k>=old));
  S.edit[id]={...(was&&!was.off?was:{}),k:d.ek||d.k,id:d.planDay.id,day:d.planDay.day,ex,...f,t:Date.now()}}
@@ -1471,6 +1589,28 @@ function backToPlan(){const q=U.pe,d=planOn(q.k),x=d&&d.items[q.j];if(!x)return 
 /* swapped from the sheet: once, or in the plan */
 function swapPlanned(k,j,id){const d=planOn(k),q=U.pe,once=q&&q.k===k&&q.j===j&&q.sc==='1'&&!d.sched,n=exBy(id).name;snapshot(d.sched?`${n} is in`:once?k===todayKey()?'Swapped for today':'Swapped for this time':'Swapped for every time');
  if(once)putEdit(d,origin(d.items[j]),{sw:id,rng:undefined,w:undefined,u:undefined,way:undefined});else{if(!d.sched)dropEdit(d,origin(d.items[j]));planSwapToday(d,j,id)}save();hide();redraw()}
+/* ---- taking one out ----
+   It follows the choice on the sheet. Just this time: a note in S.edit (rm: 1), and "Put it back" under the list. Every time: out of the plan.
+   `all` answers the question for a plan with that day twice. The last exercise of a day takes the whole workout off that date, as Remove there does */
+function removePlanned(all){const q=U.pe,d=planOn(q.k),x=d&&d.items[q.j];if(!x)return hide();const n=exBy(x[0]).name,ex=origin(x),last=d.items.length===1;
+ if(q.sc==='all'&&!d.sched){const {id,day}=d.planDay,j=planById(id).days[day].items.findIndex(y=>y[0]===ex);if(j<0)return hide();
+  if(all==null&&twinDays(id,day,ex).length)return askTwins(id,day,ex,'peRm',editSheet);
+  snapshot(`${n} is out of your plan`);dropEdit(d,ex);const to=rmFromPlan(id,day,j,all==='1');if(last&&hasWork(planById(to).days[day]))cutDay(q.k)}
+ else if(last)return DO.cutDay(q.k);
+ else if(d.sched){snapshot(`${n} is out`);const s=S.sched.find(z=>z.id===d.sched);s.items=loneG(s.items.filter((_,i)=>i!==q.j))}
+ else{snapshot(`${n} is out ${q.k===todayKey()?'today':'this time'}`);putEdit(d,ex,{rm:1})}
+ save();hide();redraw()}
+const goneRow=d=>d.gone?`<button class="link" data-do="putBack:${d.k}">Put ${d.gone.length===1?esc(lc1(exBy(d.gone[0].sw||d.gone[0].ex).name)):`${d.gone.length} exercises`} back</button>`:'';
+function putBack(k){const d=planOn(k);if(!d||!d.gone)return;for(const [id,e] of Object.entries(S.edit))if(d.gone.includes(e)){const{rm,...o}=e;S.edit={...S.edit,[id]:{...o,t:Date.now(),...(['s','rng','w','way','sw'].some(f=>o[f]!=null)?{}:{off:1})}}}
+ save();redraw();if(dlg.open)daySheet(k)}
+/* other days of the plan with the same name that have it too: push twice a week */
+const twinDays=(id,i,ex)=>{const p=planById(id);return p.days.map((y,q)=>q).filter(q=>q!==i&&p.days[q].name===p.days[i].name&&p.days[q].items.some(x=>x[0]===ex))};
+const askTwins=(id,i,ex,cb,go)=>{const nm=esc(lc1(dayTitle(planById(id).days[i].name)));sheet(`Remove ${lc1(exBy(ex).name)}?`,`<p class="sub">Your plan has more than one ${nm} with it.</p><div class="pair"><button class="alt" data-do="${cb}:0">Only day ${i+1}</button><button class="go" data-do="${cb}:1">Every ${nm}</button></div>`,{go})};
+/* out of the plan for good. It also leaves what was copied from the plan: dated workouts still to come, and the workout you're in (logged sets stay) */
+function rmFromPlan(id,i,j,all){const p=planById(id),ex=p.days[i].items[j][0],at=[i,...(all?twinDays(id,i,ex):[])],was=at.map(q=>JSON.stringify(p.days[q].items)),tk=todayKey();
+ return plansEdit(id,p=>at.forEach((q,z)=>{const D=p.days[q];D.items.splice(z?D.items.findIndex(x=>x[0]===ex):j,1);D.items=loneG(D.items);
+  for(const x of S.sched)if(!x.done&&x.date>=tk&&x.planDay&&x.planDay.id===p.id&&x.planDay.day===q&&JSON.stringify(x.items)===was[z])x.items=JSON.parse(JSON.stringify(D.items));
+  const A=S.active,m=A&&(A.planDays||[]).some(x=>x.id===p.id&&x.day===q)?A.items.findIndex(x=>x.ex===ex):-1;if(m>=0)dropEx(m)}))}
 
 /* ===== Me: proof that it's working, then your history, then your kit ===== */
 /* one number per workout for a lift: heaviest working set, or most reps, or longest hold */
@@ -1496,7 +1636,7 @@ function me(anim){const pg=$('#p-me'),L=lifts(),now=new Date();if(!U.month)U.mon
  ${bests.length?`<div class="sec th"><h2>Your best sets</h2><ul>${bests.slice(0,5).map(bestRow).join('')}</ul>${bests.length>5?`<button class="cap" style="margin-top:12px" data-do="allBests">See all ${bests.length}</button>`:''}</div>`:''}
  <div class="sec"><h2>Your kit</h2><ul class="group">${kitRow('library','Exercise library')}${kitRow('cardio','Cardio this week',S.cardioLive?'Running':wkC+' min')}${kitRow('body','Body weight',bw?`${r1(show(bw.kg))} ${S.unit}`:'')}${kitRow('restTimes','Rest times')}</ul>
  <ul class="group" style="margin-top:14px">${kitRow('voice','Spoken guidance',S.vmode==='off'?'Off':'On')}<li><button class="row" role="switch" aria-checked="${progOn()}" data-do="prog"><div>Tell me when to go heavier</div><span class="sw"></span></button></li>${kitRow('googleSheet','Google backup',FB.user?(FB.state==='error'?'Waiting for signal':'On'):'Off')}${kitRow('more_','More')}</ul></div>
- <p class="end">RepKit <span id="ver">3.6.0</span></p>`}
+ <p class="end">RepKit <span id="ver">3.8.0</span></p>`}
 const bestRow=([id,p])=>{const e=exBy(id);return `<li><button class="row" data-do="how:${esc(id)}">${ico(e)}<div><b>${esc(e.name)}</b><small>${onDay(p.date).replace(/^./,c=>c.toUpperCase())}</small></div><span class="r v">${esc(setTxt(p.s,e))}</span></button></li>`};
 /* ---- cardio ---- */
 let ck='brisk',cm=15;const cardioLines=k=>{const c=cardioOn(k);return c.length?`<h3 class="h3">Cardio</h3><ul>${c.map(x=>`<li><div class="row"><div>${esc(cType(x.type)[1])}</div><span class="r">${x.mins} min${x.km?`, ${r1(showD(x.km))} ${distU()}`:''}</span></div></li>`).join('')}</ul>`:''};
@@ -1575,11 +1715,11 @@ function libList(){const q=libQ.trim().toLowerCase(),xs=allEx();
 let nx={kind:'reps',part:'Chest'};
 const newExSheet=()=>sheet('Your own exercise',`<label class="fld line">Name<input id="nxn" maxlength="60" value="${esc(nx.name||'')}" placeholder="Landmine press"></label><h3 class="h3">It’s done with</h3><div class="seg">${[['reps','Weights'],['bw','Body weight'],['hold','A hold']].map(([k,n])=>`<button data-do="nxk:${k}" aria-pressed="${nx.kind===k}">${n}</button>`).join('')}</div><h3 class="h3">It works your</h3><div class="chips">${PARTS.map(p=>`<button data-do="nxp:${p}" aria-pressed="${nx.part===p}">${p}</button>`).join('')}</div><div class="pair"><button class="go" data-do="nxSave">Save it</button></div>`,{go:libDraw});
 
-/* ---- one logged set: change it, mark it, or remove it ---- */
-function setSheet(i,j){const it=S.active.items[i],s=it.sets[j],ex=exBy(it.ex),g=gearOf(ex,it),st=stepOf(it),w=sh(s),hold=ex.kind==='hold',gr=[0,...gridFor(w||st,st)],vs=hold?holdGrid(s.s):Array.from({length:100},(_,k)=>k+1);U.ed={i,j,w,v:hold?s.s:s.r,type:s.dr?(s.f?'f':'d'):s.type||''};
+/* ---- one logged set: change it, mark it, or remove it. Nothing changes until you tap Save; `keep` holds what you have dialled in so far ---- */
+function setSheet(i,j,keep){const it=S.active.items[i],s=it.sets[j],ex=exBy(it.ex),g=gearOf(ex,it),st=stepOf(it),hold=ex.kind==='hold',{w,v}=U.ed=keep||{i,j,w:sh(s),v:hold?s.s:s.r,type:s.dr?(s.f?'f':'d'):s.type||''},gr=[0,...gridFor(w||st,st)],vs=hold?holdGrid(v):Array.from({length:Math.max(100,v)},(_,k)=>k+1);
  sheet(setLabel(it,j),`<p class="sub">${esc(ex.name)}</p><div class="wset two">${wheel('ew','Weight',gr,nearIdx(gr,w),()=>S.unit,x=>{U.ed.w=x},1)}${wheel('ev',hold?'Seconds':'Reps',vs,nearIdx(vs,U.ed.v),v=>hold?'s':v===1?'rep':'reps',x=>{U.ed.v=x},1)}</div><div class="seg">${(s.dr?[['d','Drop'],['f','To failure']]:[['','Normal'],['w','Warm-up'],['d','Drop'],['f','To failure']]).map(([k,n])=>`<button data-do="edType:${k}" aria-pressed="${U.ed.type===k}">${n}</button>`).join('')}</div><div class="pair"><button class="alt" data-do="edRm">Remove</button><button class="go" data-do="edSave">Save</button></div>`);placeWheels()}
 const noteSheet=i=>{const it=S.active.items[i];sheet('Note',`<p class="sub">${esc(exBy(it.ex).name)}${it.note?`. Your plan says: ${esc(it.note)}`:''}</p><textarea id="nt" rows="3" maxlength="200" placeholder="Seat on 4, narrow grip">${esc(it.unote||'')}</textarea><div class="pair"><button class="go" data-do="noteSave:${i}">Save</button></div>`,{go:()=>changeSheet(i)})};
-function typeSheet(k){const w=wheels[k];if(!w)return;U.typ=k;const v=w.vals[w.aim];sheet(w.label,`<div class="typ"><input id="ty" inputmode="decimal" value="${num(v)}" aria-label="${w.label}"><span>${w.unit(v)}</span></div><div class="pair"><button class="go" data-do="typed">Done</button></div>`,k==='ew'||k==='ev'?{go(){setSheet(U.ed.i,U.ed.j)}}:k==='bw'?{go:bodySheet}:null);const e=$('#ty');e.focus();e.select()}
+function typeSheet(k){const w=wheels[k];if(!w)return;U.typ=k;const v=w.vals[w.aim];sheet(w.label,`<div class="typ"><input id="ty" inputmode="decimal" value="${num(v)}" aria-label="${w.label}"><span>${w.unit(v)||(w.label==='Weight'?S.unit:'')}</span></div>${w.label==='Weight'?'<p class="sub">Decimals work too, like 21.25.</p>':''}<div class="pair"><button class="go" data-do="typed">Done</button></div>`,k==='pw'?{go:editSheet}:k==='ew'||k==='ev'?{go(){setSheet(U.ed.i,U.ed.j,U.ed)}}:k==='bw'?{go:bodySheet}:null);const e=$('#ty');e.focus();e.select()}
 const otherSheet=()=>{const p=S.plan&&planById(S.plan.id),d=planOn(todayKey());sheet('Something else today?',`${p?`<h3 class="h3" style="margin-top:4px">From your plan</h3><ul>${p.days.map((x,i)=>d&&d.planDay&&d.planDay.day===i||p.days.findIndex(y=>y.name===x.name)<i&&p.days.length===6?'':`<li><button class="row" data-do="trainDay:${p.id}:${i}"><div><b>${esc(x.name)}</b><small>${esc(x.focus||joinParts([...new Set(x.items.map(q=>exBy(q[0]).part))]))}</small></div>${chev}</button></li>`).join('')}</ul>`:''}<ul class="group" style="margin-top:16px">${kitRow('quick','A quick workout')}${kitRow('ownNew','Choose exercises myself')}</ul>${d?`<ul class="group" style="margin-top:14px"><li><button class="row" data-do="skipDay:${todayKey()}"><div>Rest today<small>${esc(dayTitle(d.name))} waits for your next training day</small></div></button></li><li><button class="row" data-do="cutDay:${todayKey()}"><div>Remove ${esc(lc1(dayTitle(d.name)))}<small>Your plan carries on without it</small></div></button></li></ul>`:''}`)};
 const quickSheet=(cb='quickGo')=>sheet('Quick workouts',`<ul>${SPLITS.map(s=>`<li><button class="row" data-do="${cb}:${s.id}"><div><b>${s.name}</b><small>${esc(s.about)}</small></div><span class="r">${estMins(QUICK[s.id].items)} min</span>${chev}</button></li>`).join('')}</ul>`,{go:hide,none:1});
 
@@ -1672,7 +1812,7 @@ const menu=o=>{$('.menu')?.classList.toggle('shut',!o);$('#pick')?.setAttribute(
 const redraw=()=>{const y=$('#p-'+U.tab).scrollTop;paint();$('#p-'+U.tab).scrollTop=y};
 const plansEdit=(id,f)=>{const p=ownPlan(id);f(p);save();redraw();return p.id};
 const addTo=id=>{const e=exBy(id),A=S.active;if(!A){S.active={start:Date.now(),name:'Workout',items:[],planDays:[]}}
- const B=S.active;if(B.items.some(x=>x.ex===id)){const j=B.items.findIndex(x=>x.ex===id);B.items[j].target=targetOf(B.items[j])+1;B.items[j].done=false}else begin([[id,defSets(),e.kind==='hold'?(e.hold||e.def):0]],B.name||'Workout');save();if(UI.cur==null||isDone(B.items[UI.cur])&&!U.rest)UI.cur=B.items.findIndex(x=>x.ex===id);if(!U.rest)load();U.again=false;hide();go('today');toast(`${e.name} is in`)};
+ const B=S.active;if(B.items.some(x=>x.ex===id)){const j=B.items.findIndex(x=>x.ex===id);oneMore(B.items[j])}else begin([[id,defSets(),e.kind==='hold'?(e.hold||e.def):0]],B.name||'Workout');save();if(UI.cur==null||isDone(B.items[UI.cur])&&!U.rest)UI.cur=B.items.findIndex(x=>x.ex===id);if(!U.rest)load();U.again=false;hide();go('today');toast(`${e.name} is in`)};
 const planSwapToday=(d,j,id)=>{const was=d.items[j],n=x=>swapItem(x,id);
  if(d.sched){const s=S.sched.find(x=>x.id===d.sched);s.items[j]=n(was);save()}else{const p=ownPlan(d.planDay.id);p.days[d.planDay.day].items[j]=n(p.days[d.planDay.day].items[j]);save()}};
 const DO={
@@ -1680,21 +1820,20 @@ const DO={
  typed(){const k=U.typ,w=wheels[k];let v=parseFloat(String($('#ty').value).replace(',','.'));if(!(v>=0)||v>1000)return $('#ty').focus();
   if(k==='w'){U.w=Math.round(v*100)/100;const it=S.active.items[UI.cur];U.addW=U.w>0||U.addW;regrid(it,gearOf(exBy(it.ex),it));hide();$('.rig').dataset.k='';today()}
   else if(k==='v'){U.v=Math.max(1,Math.round(v));hide();today()}else if(k==='bw'){U.bw=v;DO.bodySave()}
-  else{const ed=U.ed;if(k==='ew')ed.w=v;else ed.v=Math.max(1,Math.round(v));edWrite();setSheet(ed.i,ed.j)}},
+  else if(k==='pw'){U.pe.w=Math.round(v*100)/100;editSheet()}
+  else{const ed=U.ed;if(k==='ew')ed.w=Math.round(v*100)/100;else ed.v=Math.max(1,Math.round(v));setSheet(ed.i,ed.j,ed)}},
  how(id,from,a,b,c){explain(id,from==='day'?{from,go:()=>daySheet(a)}:from==='edit'?{from,go:editSheet}:from==='item'?{from,go:()=>itemEdit(a,+b,+c)}:null)},howLib(id){const y=$('.in').scrollTop,q=libQ;explain(id,{from:'lib',pick:!!libPick,tall:1,go(){libQ=q;libDraw();$('.in').scrollTop=y}})},
- log(){log()},count(){startCount()},stopCount(){endCount()},skip(){if(U.rest)advance()},more(){U.rest.end+=3e4;U.rest.len+=30;U.rest.w=0;keepUI()},undoSet(){undoSet()},fail(){toggleFail()},skipDrop(){skipDrop()},change(i){changeSheet(+i)},planEdit(k,j,from){planEdit(k,+j,from)},peWay(v){U.pe.way=v||'';editSheet()},peSc(v){U.pe.sc=v;editSheet()},peSave(){saveEdit()},peBack(){backToPlan()},style(i,k){pickStyle(+i,k||'')},
+ log(){log()},count(){startCount()},stopCount(){endCount()},skip(){if(U.rest)advance()},more(){U.rest.end+=3e4;U.rest.len+=30;U.rest.w=0;keepUI()},undoSet(){undoSet()},fail(){toggleFail()},skipDrop(){skipDrop()},change(i){changeSheet(+i)},planEdit(k,j,from){planEdit(k,+j,from)},peWay(v){U.pe.way=v||'';editSheet()},peSc(v){U.pe.sc=v;editSheet()},peSave(){saveEdit()},peRm(a){removePlanned(a)},putBack(k){putBack(k)},peBack(){backToPlan()},style(i,k){pickStyle(+i,k||'')},
  addW(){U.addW=true;const it=S.active.items[UI.cur];U.w=stepOf(it);regrid(it,{t:'bw'});today()},
- now(j){const o=S.active.items[UI.cur];stopCount();if(+j!==UI.cur&&o.dp){cancelDrop(o);save()}U.rest=null;UI.cur=+j;const it=S.active.items[+j];if(isDone(it)){it.done=false;it.target=it.sets.length+1;save()}load();keepUI();today();$('#p-today').scrollTo({top:0,behavior:calm?'auto':'smooth'});if(o&&o!==it&&!isDone(o)&&o.sets.length)toast(`${exBy(o.ex).name} will wait for you`)},
- onward(){const f=focusIdx2(S.active);if(f<0)return finish();UI.cur=f;load();keepUI();today();$('#p-today').scrollTop=0},
- addSet(){const it=S.active.items[UI.cur];it.target=targetOf(it)+1;it.done=false;save();redraw()},
+ now(j){const o=S.active.items[UI.cur];stopCount();if(+j!==UI.cur&&o.dp){cancelDrop(o);save()}U.rest=null;UI.cur=+j;const it=S.active.items[+j];load();keepUI();today();$('#p-today').scrollTo({top:0,behavior:calm?'auto':'smooth'});if(o&&o!==it&&!isDone(o)&&o.sets.length)toast(`${exBy(o.ex).name} will wait for you`)},
+ tick(i){tickEx(+i)},finEx(){tickEx(UI.cur)},onward(){const f=focusIdx2(S.active);if(f<0)return DO.finAsk();UI.cur=f;load();keepUI();today();$('#p-today').scrollTop=0},
+ addSet(){const it=S.active.items[UI.cur];oneMore(it);save();redraw()},
  setSheet(i,j){setSheet(+i,+j)},edType(k){U.ed.type=k;all('.in .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.do==='edType:'+k))},
- edSave(){edWrite();hide();redraw()},edRm(){const {i,j}=U.ed;snapshot('Set removed');const it=S.active.items[i],[was]=(cancelDrop(it),it.sets.splice(j,1));it.done=false;if(was.dr)it.target=Math.max(it.sets.length,targetOf(it)-1);tidySets(it);rebuildPB();save();hide();if(i===UI.cur&&!U.rest)load();redraw()},
+ edSave(){edWrite();hide();redraw()},edRm(){const {i,j}=U.ed;snapshot('Set removed');const it=S.active.items[i],shut=early(it),[was]=(cancelDrop(it),it.sets.splice(j,1));setGone(S.active,[was]);if(!shut)it.done=false;if(was.dr)it.target=Math.max(it.sets.length,targetOf(it)-1);tidySets(it);rebuildPB();save();hide();if(i===UI.cur&&!U.rest)load();redraw()},
  noteSheet(i){noteSheet(+i)},noteSave(i){const v=$('#nt').value.trim().slice(0,200),it=S.active.items[+i];if(v)it.unote=v;else delete it.unote;save();hide();redraw()},
  swapNow(i){const it=S.active.items[+i];swapList(exBy(it.ex),new Set(S.active.items.map(x=>x.ex)),'swapNowTo:'+i,{go:()=>changeSheet(+i)})},
- swapNowTo(i,id){i=+i;const A=S.active,it=A.items[i],name=exBy(id).name;snapshot(`${name} is in`);stopCount();U.rest=null;cancelDrop(it);
-  if(it.sets.length){const n={ex:id,sets:[],target:Math.max(1,targetOf(it)-it.sets.length),reps:it.reps||0};for(const k of ['g','rest','rng'])if(it[k]!=null)n[k]=it[k];it.target=it.sets.length;it.done=true;it.doneAt=Date.now();A.items.splice(i+1,0,n);UI.cur=i+1}
-  else{it.ex=id;it.rows=[];delete it.note;delete it.w0;delete it.step;UI.cur=i}rebuildPB();save();hide();load();keepUI();today();$('#p-today').scrollTop=0},
- finAsk(){const A=S.active,n=setsAll(A)-setsDone(A);n>0?sheet('Finish here?',`<p class="sub" style="font-size:17px">${setsDone(A)?`${many(n,'set')} left. What you’ve done is saved either way.`:'Nothing logged yet, so there is nothing to save.'}</p><div class="pair"><button class="alt" data-do="close">Keep going</button><button class="go" data-do="fin">${setsDone(A)?'Finish':'Close it'}</button></div>${setsDone(A)?'<button class="link" data-do="discard">Throw this workout away</button>':''}${runningDay()?`<button class="link" data-do="cutNow">Remove ${esc(lc1(dayTitle(runningDay().x.name)))}${setsDone(A)?' and these sets':' from your plan'}</button>`:''}`):finish()},
+ swapNowTo(i,id){swapNow(+i,id)},swapPart(p){swapPart(p)},
+ finAsk(){const A=S.active,n=setsAll(A)-setsDone(A);n>0||!A.items.some(x=>x.sets.length)?sheet('Finish here?',`<p class="sub" style="font-size:17px">${setsDone(A)?`${many(n,'set')} left. What you’ve done is saved either way.`:'Nothing logged yet, so there is nothing to save.'}</p><div class="pair"><button class="alt" data-do="close">Keep going</button><button class="go" data-do="fin">${setsDone(A)?'Finish':'Close it'}</button></div>${setsDone(A)?'<button class="link" data-do="discard">Throw this workout away</button>':''}${runningDay()?`<button class="link" data-do="cutNow">Remove ${esc(lc1(dayTitle(runningDay().x.name)))}${setsDone(A)?' and these sets':' from your plan'}</button>`:''}`):finish()},
  fin(){hide();finish()}, /* finished workouts: one exercise, or all of it */
  doneSheet(t){doneSheet(t)},rmDone(t,j){const w=S.workouts.find(x=>x.start===+t);if(!w)return hide();snapshot(`${exBy(w.items[+j].ex).name} is out`);dropDone(w,+j);hide();redraw()},
  rmWhole(t){const w=S.workouts.find(x=>x.start===+t);if(!w)return hide();snapshot(`${dayTitle(wTitle(w))} is gone`);removeDone(w);U.again=false;hide();redraw()},
@@ -1703,7 +1842,7 @@ const DO={
  rmEx(i,sure){const it=S.active.items[+i],n=exBy(it.ex).name;if(it.sets.length&&!sure)return sheet(`Remove ${lc1(n)}?`,`<p class="sub">${it.sets.length===1?'The set you logged goes':`The ${it.sets.length} sets you logged go`} with it.</p><div class="pair"><button class="alt" data-do="close">Keep it</button><button class="go" data-do="rmEx:${i}:1">Remove</button></div>`);
   snapshot(`${n} is out`);dropEx(+i,true);rebuildPB();save();hide();redraw();if(U.tab==='today')$('#p-today').scrollTop=0},
  discard(){if(!S.active)return hide();snapshot('Workout thrown away');stopCount();unstart();goneW(S.active.start);S.active=null;UI.cur=null;U.rest=null;U.grid=[];rebuildPB();save();hide();today();$('#p-today').scrollTop=0},dropActive(){unstart();goneW(S.active.start);S.active=null;UI.cur=null;save();today()},
- undo(){const was=S.wgone||{};if(!undoSnap&&U.cut){uncut(U.cut);U.cut=null;redraw()}else if(undoSnap){S=JSON.parse(undoSnap);norm();undoSnap=null;for(const w of [...S.workouts,S.active])if(w&&was[w.start]&&!(S.wgone||{})[w.start])w.ed=Date.now();rebuildPB();save();U.rest=null;view()}$('.toast').classList.remove('on')},
+ undo(){const was=S.wgone||{},tk=U.back&&U.back.snap===undoSnap;if(!undoSnap&&U.cut){uncut(U.cut);U.cut=null;redraw()}else if(undoSnap){S=JSON.parse(undoSnap);norm();undoSnap=null;for(const w of [...S.workouts,S.active])if(w&&was[w.start]&&!(S.wgone||{})[w.start])w.ed=Date.now();rebuildPB();save();U.rest=null;if(tk)tickBack();view()}$('.toast').classList.remove('on')},
  start(){const d=planOn(todayKey());hide();if(d)startDay(d)},startNext(){const d=nextDay();hide();if(d)startDay(d)},doNow(k){const d=planOn(k);if(S.active){toast('Finish the workout you’re in first');return}hide();if(d)startDay(d)},trainDay(id,i){if(S.active)return toast('Finish the workout you’re in first');const p=planById(id),d=p.days[+i];hide();const r=S.plan&&S.plan.id===id?rampOf(p,S.plan.start,todayKey()):null;startDay({name:d.name,items:eased(d.items,r),yoga:d.yoga,planDay:{id,day:+i}})},
  walkGo(k,m){ck=k;cm=+m;DO.cardioStart()},walkAdd(k,m){S.cardio.push({id:'c'+nid(),type:k,t:Date.now()-m*6e4,mins:+m});S.lastCardio=k;save();sfx('complete');redraw();toast(`${m} minutes added`)},yogaOwn(){yogaOwn()},ym(d){ym=Math.max(5,Math.min(180,ym+ +d));yogaOwn()},yogaAdd(){const d=planOn(todayKey());yogaSave(ym,d&&isYoga(d)?d.planDay:null)},yogaEnd(){yogaSave(Math.max(1,Math.round(WP.el/60)),WP.pd)},
  reopen(){hide();if(S.active)return;reopen();go('today')},again(){otherSheet()},otherDay(){otherSheet()},quick(){quickSheet()},quickGo(k){const q=QUICK[k],s=SPLITS.find(x=>x.id===k);hide();startDay({name:s.name,items:q.items})},ownNew(){library({cb:addTo,back:otherSheet})},addEx(){library({cb:addTo})},
@@ -1724,13 +1863,8 @@ const DO={
   for(const x of [...S.sched.filter(x=>!x.done).map(x=>x.planDay),...Object.values(S.cut||{}).flatMap(c=>c.items)])if(x&&x.id===id&&x.day>i)x.day--;save();redraw();planSheet(id)},
  pickFor(id,i){library({cb(x){const e=exBy(x),n=plansEdit(id,p=>p.days[+i].items.push([x,defSets(),e.kind==='hold'?(e.hold||e.def):S.cfg.reps]));dayEdit(n,+i)},back:()=>dayEdit(id,+i)})},
  it(id,i,j,k,d){d=+d;const n=plansEdit(id,p=>{const x=p.days[+i].items[+j],e=exBy(x[0]);if(k==='sets')x[1]=Math.max(1,Math.min(10,x[1]+d));else if(k==='reps'){x[2]=Math.max(1,Math.min(300,(x[2]||10)+d));if(x[3]&&x[3].rng)x[3].rng=e.kind==='hold'?x[2]+' s':String(x[2])}else{x[3]=x[3]||{};x[3].rest=Math.max(0,Math.min(600,(x[3].rest!=null?x[3].rest:restFor(e))+d))}});itemEdit(n,+i,+j)},
- /* taking an exercise out of the plan also reaches what was copied from it: dated workouts still to come and the workout you're in.
-    When the plan has that day twice (push, pull and legs, each twice), it asks whether both are meant */
- rmItem(id,i,j,all){i=+i;j=+j;const p=planById(id),d=p.days[i],ex=d.items[j][0],e=exBy(ex),tw=p.days.map((y,q)=>q).filter(q=>q!==i&&p.days[q].name===d.name&&p.days[q].items.some(x=>x[0]===ex));
-  if(tw.length&&all==null)return sheet(`Remove ${lc1(e.name)}?`,`<p class="sub">Your plan has more than one ${esc(lc1(dayTitle(d.name)))} with it.</p><div class="pair"><button class="alt" data-do="rmItem:${id}:${i}:${j}:0">Only day ${i+1}</button><button class="go" data-do="rmItem:${id}:${i}:${j}:1">Every ${esc(lc1(dayTitle(d.name)))}</button></div>`,{go:()=>itemEdit(id,i,j)});
-  const at=[i,...(all==='1'?tw:[])],was=at.map(q=>JSON.stringify(p.days[q].items)),tk=todayKey(),n=plansEdit(id,p=>at.forEach((q,z)=>{const l=p.days[q].items;l.splice(z?l.findIndex(x=>x[0]===ex):j,1);
-   for(const x of S.sched)if(!x.done&&x.date>=tk&&x.planDay&&x.planDay.id===p.id&&x.planDay.day===q&&JSON.stringify(x.items)===was[z])x.items=JSON.parse(JSON.stringify(l));
-   const A=S.active,m=A&&(A.planDays||[]).some(x=>x.id===p.id&&x.day===q)?A.items.findIndex(x=>x.ex===ex):-1;if(m>=0)dropEx(m)}));dayEdit(n,i)},upItem(id,i,j){const n=plansEdit(id,p=>{const l=p.days[+i].items;[l[+j-1],l[+j]]=[l[+j],l[+j-1]]});dayEdit(n,+i)},
+ /* taking an exercise out of the plan: src/edit.js, rmFromPlan. When the plan has that day twice, it asks whether both are meant */
+ rmItem(id,i,j,all){i=+i;j=+j;const ex=planById(id).days[i].items[j][0];if(all==null&&twinDays(id,i,ex).length)return askTwins(id,i,ex,`rmItem:${id}:${i}:${j}`,()=>itemEdit(id,i,j));dayEdit(rmFromPlan(id,i,j,all==='1'),i)},upItem(id,i,j){const n=plansEdit(id,p=>{const l=p.days[+i].items;[l[+j-1],l[+j]]=[l[+j],l[+j-1]]});dayEdit(n,+i)},
  swapPlan(id,i,j){const p=planById(id),d=p.days[+i];swapList(exBy(d.items[+j][0]),new Set(d.items.map(x=>x[0])),`swapPlanTo:${id}:${i}:${j}`,{go:()=>itemEdit(id,+i,+j)})},swapPlanTo(id,i,j,x){const n=plansEdit(id,()=>{});planSwapToday({planDay:{id:n,day:+i},items:planById(n).days[+i].items},+j,x);redraw();dayEdit(n,+i)},
  trainDays(){trainSheet()},td(i){i=+i;let t=[...trainDays()];t=t.includes(i)?t.filter(x=>x!==i):[...t,i];if(!t.length)return;S.cfg.days=t.sort((a,b)=>a-b);save();redraw();trainSheet()},tt(k){S.cfg.time=k;save();trainSheet()},ics(){ics()},
  menu(){menu($('.menu').classList.contains('shut'))},lift(id){U.lift=id;me(true)},mon(d){let [y,m]=U.month;m+=+d;if(m<0){m=11;y--}if(m>11){m=0;y++}U.month=[y,m];redraw()},allBests(){sheet('Your best sets',`<ul class="th">${Object.entries(PB).filter(([id])=>pbShown(id)).sort((a,b)=>b[1].date-a[1].date).map(bestRow).join('')}</ul>`)},
@@ -1743,14 +1877,14 @@ const DO={
  restTimes(){restSheet()},restMode(m){if(m==='same')delete S.cfg.restPart;else S.cfg.restPart=S.cfg.restPart||Object.fromEntries(PARTS.map(p=>[p,S.cfg.smart?({Chest:120,Back:120,Quads:120,Hamstrings:120,Glutes:120}[p]||60):S.cfg.restSet]));save();restSheet()},rp(p,d){S.cfg.restPart[p]=Math.max(15,Math.min(420,(S.cfg.restPart[p]??60)+ +d));save();restSheet()},rs(k,d){S.cfg[k]=Math.max(15,Math.min(600,S.cfg[k]+ +d));S.cfg.smart=false;save();restSheet()},smart(){S.cfg.smart=!S.cfg.smart;save();restSheet()},
  voice(){voiceSheet()},vOn(){if(S.vmode==='off')S.vmode=S.vprev&&S.vprev!=='off'?S.vprev:'coach';else{S.vprev=S.vmode;S.vmode='off'}save();redraw();voiceSheet()},sfxT(){S.cfg.sfx=!S.cfg.sfx;if(S.cfg.sfx)sfx('complete');save();voiceSheet()},vName(k){S.vname=k;save();voiceSheet();DO.vTest()},vMode(k){S.vmode=k;save();voiceSheet()},vDown(k){S.down=k==='1';save();voiceSheet()},vTest(){ensureAC();loadVoice(S.vname).then(()=>['test','n1','n2','e_two'].forEach((k,i)=>setTimeout(()=>speak(k,'info'),i?1700+i*900:0)))},
  prog(){S.cfg.prog=!progOn();save();redraw()},googleSheet(){googleSheet()},google(){if(FB.ready){UI.gnote='';fbSignIn()}else googleSheet()},signOut(){fbSignOut().then(googleSheet)},more_(){moreSheet()},
- unit(k){S.unit=k;save();if(S.active)load();redraw();moreSheet()},bkDown(){dl(`repkit-backup-${todayKey()}.json`,JSON.stringify({app:'RepKit',saved:new Date().toISOString(),data:S}),'application/json');toast('Backup saved')},bkCsv(){dl(`repkit-workouts-${todayKey()}.csv`,csvOf(),'text/csv');toast('Spreadsheet saved')},async install(){if(!INSTALL)return;INSTALL.prompt();try{await INSTALL.userChoice}catch(e){}INSTALL=null;hide()},
+ unit(k){S.unit=k;wheelsForget();save();if(S.active)load();redraw();moreSheet()},bkDown(){dl(`repkit-backup-${todayKey()}.json`,JSON.stringify({app:'RepKit',saved:new Date().toISOString(),data:S}),'application/json');toast('Backup saved')},bkCsv(){dl(`repkit-workouts-${todayKey()}.csv`,csvOf(),'text/csv');toast('Spreadsheet saved')},async install(){if(!INSTALL)return;INSTALL.prompt();try{await INSTALL.userChoice}catch(e){}INSTALL=null;hide()},
  wu(k){wuSheet(k)},wuGo(k){wuGo(k)},wuNext(){wpNext()},wuPause(){WP.run=!WP.run;WP.last=performance.now();clearInterval(WP.t);if(WP.run)WP.t=setInterval(wpTick,200);wpDraw()},wuSkip(k){wuMark(k);if(!S.active&&k==='w')toast('You can still start without it');hide();redraw()},
  close(){hide()},back(){backTo?.go()},
  obNext(){if(OB===2)P.daysOk=1;obGo(OB+1)},obBack(){obGo(OB===7?5:OB-1)},obPick(k,v){const q=OB;P[k]=k==='len'?+v:v;all('.opt').forEach(o=>o.setAttribute('aria-checked',o.dataset.do===`obPick:${k}:${v}`));$('#ob .qs').innerHTML=obList(q-1);obPlates(answered().slice(0,q).filter(Boolean).length,90);clearTimeout(obAuto);obAuto=setTimeout(()=>OB===q&&obGo(q+1),calm?300:820)},
  obDay(i){i=+i;const t=P.train;if(t.includes(i))t.splice(t.indexOf(i),1);else if(t.length<P.days){t.push(i);t.sort((a,b)=>a-b)}else toast(`That’s your ${WORD[P.days]}. Turn one off first.`);obWhen()},obTime(k){P.time=k;obWhen()},obIcs(){const c=S.cfg,o=[c.days,c.time,c.len];c.days=[...P.train];c.time=P.time;c.len=P.len||45;ics();[c.days,c.time,c.len]=o},obEnd(s){obEnd(s)},
  obHave(){sheet('Welcome back',`${FB.ready?`<p class="sub">Sign in and your workouts and plans come with you.</p><div class="pair"><button class="go gg" data-do="google">${G_}Continue with Google</button></div>`:`<p class="sub">${TRIAL?'Google sign-in works on the live RepKit site only. To try this version with your real workouts, open the live app, go to Progress, tap Download a backup, then open that file here.':'Sign-in needs a connection. You can also open a backup file.'}</p>`}<ul class="group" style="margin-top:16px"><li><label class="row" for="bkfile"><div>Open a backup file</div>${chev}</label></li></ul>`)}
 };
-function edWrite(){const {i,j,w,v,type}=U.ed,it=S.active.items[i],s=it.sets[j],hold=exBy(it.ex).kind==='hold';if(Math.abs(w-sh(s))>.001){s.w=w;s.u=S.unit}if(hold)s.s=v;else s.r=v;if(s.dr){if(type==='f')s.f=1;else delete s.f}else if(type)s.type=type;else delete s.type;tidySets(it);rebuildPB();save();if(i===UI.cur&&!U.rest)load()}
+function edWrite(){noUndo();const {i,j,w,v,type}=U.ed,it=S.active.items[i],s=it.sets[j],hold=exBy(it.ex).kind==='hold';if(Math.abs(w-sh(s))>.001){s.w=w;s.u=S.unit}if(hold)s.s=v;else s.r=v;if(s.dr){if(type==='f')s.f=1;else delete s.f}else if(type)s.type=type;else delete s.type;tidySets(it);rebuildPB();save();if(i===UI.cur&&!U.rest)load()}
 let wDragged=false;
 document.addEventListener('touchstart',()=>{},{passive:true});
 addEventListener('click',e=>{if(e.target===scrim)return hide();const b=e.target.closest('button');if(!e.target.closest('.menu,#pick'))menu(0);if(!b||wDragged)return;if(b.dataset.tab){hide();if(b.dataset.tab!==U.tab)go(b.dataset.tab);else $('#p-'+U.tab).scrollTo({top:0,behavior:calm?'auto':'smooth'});return}const d=b.dataset.do;if(!d)return;const [f,...a]=d.split(':');
@@ -1797,7 +1931,7 @@ setTimeout(()=>loadVoice(S.vname),800);
    users/{uid}/workouts/{start} -> {json: one finished workout}
    Each user can only read and write their own documents (see firestore.rules). */
 function wid(w){return String(w.start)}
-function mergeCloud(base,wks){const loc=S,byId=new Map();
+function mergeCloud(base,wks){noUndo();const loc=S,byId=new Map();
   const wgone=mergeWorkouts(byId,loc,base,wks);
   const union=(a=[],b=[],key='id')=>{const m=new Map();[...a,...b].forEach(x=>m.set(x[key],x));return [...m.values()]};
   const newer=(base.updatedAt||0)>(loc.updatedAt||0)?base:loc;

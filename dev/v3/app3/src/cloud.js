@@ -4,7 +4,7 @@
    users/{uid}/workouts/{start} -> {json: one finished workout}
    Each user can only read and write their own documents (see firestore.rules). */
 function wid(w){return String(w.start)}
-function mergeCloud(base,wks){const loc=S,byId=new Map();
+function mergeCloud(base,wks){noUndo();const loc=S,byId=new Map();
   const wgone=mergeWorkouts(byId,loc,base,wks);
   const union=(a=[],b=[],key='id')=>{const m=new Map();[...a,...b].forEach(x=>m.set(x[key],x));return [...m.values()]};
   const newer=(base.updatedAt||0)>(loc.updatedAt||0)?base:loc;

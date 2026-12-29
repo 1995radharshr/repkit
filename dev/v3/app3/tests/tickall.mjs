@@ -1,0 +1,12 @@
+// 3.8.0: hundreds of ticks, sets, undos and jumps in random order inside a workout. A tick may never add or lose a set, and the page must always draw.
+// node tests/tickall.mjs [seed]
+import {start,ok,errs} from './lib.mjs';import {state} from './state.mjs';const seed=+(process.argv[2]||1),s=await start('tickall'+seed),st=state({active:true});
+st.active.items=[['pecdeck','A1'],['machinepress','A2'],['incdb'],['plank'],['pullup']].map(([ex,g],i)=>({ex,sets:[],target:2+i%2,reps:10,...(g?{g}:{})}));st.style={pecdeck:{k:'drop',t:1},machinepress:{k:'top',t:1}};const g=await s.page(st);
+const r=await g.evaluate(([seed,st])=>window.__e(`(()=>{let x=${seed}*7919,bad=[],n={},R=()=>(x=(x*48271)%2147483647)/2147483647;const st=${JSON.stringify(st)},logged=()=>S.active?S.active.items.flatMap(i=>i.sets.map(s=>i.ex+s.t+s.r+(s.w||0))).sort().join():null,W=()=>S.workouts.length;
+ for(let k=0;k<900;k++){if(!S.active){n.over=(n.over||0)+1;if(R()<.4&&undoSnap)DO.undo();if(!S.active){S.active=JSON.parse(JSON.stringify({...st.active,start:Date.now()+k}));S.workouts=S.workouts.slice(-14);UI.cur=null;U.rest=null;U.last=null;undoSnap=null;today()}}
+  if(dlg.open)hide();const A=S.active,I=Math.floor(R()*A.items.length),q=R(),was=logged(),w0=W();let a;
+  if(q<.38){a='tick';DO.tick(I)}else if(q<.6&&!U.rest&&!isDone(A.items[UI.cur])){a='log';U.w=20;U.v=8+k%4;log()}else if(q<.72){a='skip';U.rest&&advance()}else if(q<.8){a='now';DO.now(I)}else if(q<.88){a='undo';DO.undo()}else if(q<.94){a='addSet';DO.addSet()}else{a='onward';if(isDone(A.items[UI.cur]))DO.onward()}
+  n[a]=(n[a]||0)+1;const kept=S.active?logged():W()>w0?S.workouts[0].items.flatMap(i=>i.sets.map(s=>i.ex+s.t+s.r+(s.w||0))).sort().join():was;if(a!=='log'&&kept!==was)bad.push(k+a+' changed the sets');
+  if(S.active){if(!S.active.items[UI.cur])bad.push(k+a+' no exercise');for(const i of S.active.items)if(i.done&&i.dp||(i.target||0)<1||i.sets.length>Math.max(i.target,0)&&!i.done)bad.push(k+a+' '+JSON.stringify(i));document.querySelector('#p-today .tk')||bad.push(k+a+' no tick drawn');const li=document.querySelectorAll('#p-today .ck').length;if(U.tab==='today'&&li!==S.active.items.length-1&&a!=='tick')bad.push(k+a+' rows '+li)}}
+ return JSON.stringify({bad:bad.slice(0,6),n})})()`),[seed,st]).then(JSON.parse);
+console.log(seed,JSON.stringify(r.n));ok('900 random steps: no set added or lost by a tick, every page drawn',!r.bad.length,r.bad.join(' | '));ok('no errors',!errs.length,errs.slice(0,3).join());await s.end();

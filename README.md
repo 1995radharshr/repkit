@@ -2,7 +2,16 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.6.0** (28 Dec 2026)
+**Version 3.8.0** (29 Dec 2026)
+
+## What's new in 3.8
+- **Finish an exercise when you say so.** Resting with sets left? Tap **Finish exercise**, beside Start set 4. Every exercise in your workout also has a round tick that does the same. Tap it again to open the exercise up, or use Undo right after. Only the sets you logged are saved.
+- **Completed exercises turn grey**, on Today and in My Plan. Your stars keep their colour, and a tap still opens the exercise to change a set.
+- **Swap reaches every muscle.** The closest matches still come first. A row of muscles on top opens the rest, and the new exercise starts with reps and a weight of its own.
+- **Remove a planned exercise.** Tap it on Today, or in a coming day of My Plan, then Remove it: just today or every time. One you took out just today can be put back from under the list.
+- **Weights with decimals.** Tap the weight, where the small pencil is, and type it, like 21.25. It stays exact in your sets, your best, the spreadsheet and the next target.
+- **Fix: what you logged stays put, in any order.** Tapping a finished exercise no longer opens it again and hides its sets. An exercise you left half way shows the sets you did, and numbers you dialled in wait for you, also after locking the phone.
+- **Fix: a logged set changes only when you tap Save on it.** Undo can no longer take a newer set with it, and an older copy of a workout can no longer replace newer sets from Google backup.
 
 ## What's new in 3.6
 - **Change a planned exercise before you do it.** Tap it on Today, or in a coming day of My Plan, and set the sets, reps and weight, or choose Normal, Top set or Drop set.

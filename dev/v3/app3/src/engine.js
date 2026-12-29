@@ -109,6 +109,7 @@ const restFor=ex=>S.cfg&&!S.cfg.smart?S.cfg.restSet:smartRest(ex);
 const restExFor=ex=>S.cfg&&!S.cfg.smart?S.cfg.restEx:smartRest(ex);
 const kg=(w,u)=>!w?0:(u==='lb'?w*0.45359:w);
 const show=k=>S.unit==='kg'?k:k/0.45359;
+const r2=n=>Math.round(n*100)/100,wIn=s=>(s.u||'kg')===S.unit?r2(s.w):r1(show(kg(s.w,s.u))),w0In=k=>S.unit==='kg'?r2(k):r1(show(k));
 const wTxt=k=>`${r1(show(k))} ${S.unit}`;
 const sideTxt=ex=>ex.sides==='each'?' each side':ex.sides==='alt'?' alternating':'';
 const goalName=()=>GOALS.find(g=>g[0]===S.goal)[1];
@@ -262,10 +263,10 @@ function nextHint(it){if(!progOn())return null;const ex=exBy(it.ex),[last,before
     return lowS>=hi?{r:lowS+5,txt:`You held ${lowS} s on every set. Try ${lowS+5} s.`}:{r:hi,txt:`Aim to hold ${hi} s on every set.`}}
   const reps=last.map(s=>s.r||0),low=Math.min(...reps),wt=Math.max(...last.map(s=>s.w?kg(s.w,s.u):0));
   if(!(wt>0)){const r=low>=lo?low+1:lo;return {r,txt:low>=lo?`You got ${low}+ on every set. Aim for ${r} reps.`:`Aim for ${r} reps on every set.`}}
-  const step=u==='kg'?(it.step||2.5):5,cur=r1(show(wt));
-  if(low>=hi&&!(last.top&&wayOf(it)!=='top')){const nw=r1(cur+step);return {w:nw,r:lo,txt:`You hit ${hi} on every set last time. Try ${nw} ${u} for ${lo} reps.`}}
+  const step=u==='kg'?(it.step||2.5):5,cur=wIn(last.find(s=>s.w&&kg(s.w,s.u)===wt));
+  if(low>=hi&&!(last.top&&wayOf(it)!=='top')){const nw=r2(cur+step);return {w:nw,r:lo,txt:`You hit ${hi} on every set last time. Try ${nw} ${u} for ${lo} reps.`}}
   if(low<lo){const wb=before?Math.max(...before.map(s=>s.w?kg(s.w,s.u):0)):0,missedBefore=before&&Math.min(...before.map(s=>s.r||0))<lo&&wb>=wt;
-    if(missedBefore&&cur-step>0){const nw=r1(cur-step);return {w:nw,r:lo,txt:`Short of ${lo} reps two sessions running. Drop to ${nw} ${u} and build back up.`}}
+    if(missedBefore&&cur-step>0){const nw=r2(cur-step);return {w:nw,r:lo,txt:`Short of ${lo} reps two sessions running. Drop to ${nw} ${u} and build back up.`}}
     return {w:cur,r:lo,txt:`Stay at ${cur} ${u} and aim for ${lo} reps on every set.`}}
   const r=Math.min(hi,low+1);return {w:cur,r,txt:`Stay at ${cur} ${u} and aim for ${r} reps on every set.`}}
 /* one short line for lists: what today's target is, before you lift */
@@ -305,7 +306,7 @@ function msIn(w){const got=msReplay();return MS.filter(([id])=>got[id]===w.start
 function dl(name,text,type){if(window.claude?.use){window.claude.use('downloads').then(d=>d?d.save({filename:name,data:new Blob([text],{type})}):Promise.reject()).catch(()=>toast('That file was not saved'));return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function csvOf(){const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},rows=[['date','time','workout','exercise','set','type','weight','unit','reps','seconds','note']];
-  for(const w of [...S.workouts].sort((a,b)=>a.start-b.start))for(const it of w.items){const ex=exBy(it.ex);it.sets.forEach((s,i)=>rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),ex.name,i+1,csvType(it,s),s.w?r1(show(kg(s.w,s.u))):'',s.w?S.unit:'',s.r||'',s.s||'',i===0?(it.unote||''):'']))}
+  for(const w of [...S.workouts].sort((a,b)=>a.start-b.start))for(const it of w.items){const ex=exBy(it.ex);it.sets.forEach((s,i)=>rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),ex.name,i+1,csvType(it,s),s.w?wIn(s):'',s.w?S.unit:'',s.r||'',s.s||'',i===0?(it.unote||''):'']))}
   for(const w of S.workouts)if(w.yoga)rows.push([dkey(w.start),new Date(w.start).toTimeString().slice(0,5),wTitle(w),'Yoga',1,'normal','','','',w.yoga.mins*60,'']);
   return rows.map(r=>r.map(q).join(',')).join('\n')}
 /* restore merges: workouts, custom exercises, plans and body-weight entries that aren't here yet are added; nothing is removed */

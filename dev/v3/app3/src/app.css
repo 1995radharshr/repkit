@@ -67,3 +67,17 @@ input,textarea{-webkit-user-select:text;user-select:text;outline-offset:0}
 .chips label{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:38px;padding-inline:14px;border-radius:19px;background:var(--fill);font-size:15px;font-weight:500}.chips .on{background:var(--ink);color:#fff}
 .chips label input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;-webkit-appearance:none;appearance:none}.chips label input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}.chips label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .group .row small{display:block;margin-top:2px}
+/* the round tick that marks an exercise complete (src/done.js), and the grey of completed ones: quieter, but still dark enough to read in a bright gym */
+.tk{flex:none;width:44px;height:44px;margin-inline-end:-9px;display:grid;place-items:center;border-radius:50%}.tk svg{width:26px;height:26px;fill:none;stroke:#8e8e93;stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round;transition:fill .16s,transform .16s}.tk path{stroke-width:2;stroke:#b4b4ba}
+.tk[aria-pressed=true] svg{fill:#86868b;stroke:#86868b}.tk[aria-pressed=true] path{fill:none;stroke:#fff}.tk:active svg{transform:scale(.88)}
+.hh .tk{margin-block:-9px}.hh+ul{margin-top:6px}
+.ck{display:flex;align-items:center}.ck .row{flex:1;width:auto;min-width:0}.ck+.ck .row::before,li+.ck .row::before{right:calc(-35px - var(--m))}
+.dn b{color:var(--ink2);font-weight:500}.dn img{opacity:.38;filter:grayscale(1)}
+.mus.sg{margin-top:2px;margin-bottom:12px}.mus [aria-pressed=true]{background:var(--ink);color:#fff}
+/* a small pencil after the unit: tap the weight to type it, decimals too. A long number needs the room more */
+.wh.ty em::after,.pen{content:"";display:inline-block;width:14px;height:14px;margin-inline-start:6px;vertical-align:-1px;background:#8e8e93;-webkit-mask:var(--pen) center/contain no-repeat;mask:var(--pen) center/contain no-repeat}
+.wset.three em::after,.wi.lg em::after{display:none!important}
+:root{--pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M2.5 13.500l.7-3.200 7.600-7.600a1.300 1.300 0 011.800 0l.7.700a1.300 1.300 0 010 1.800l-7.600 7.600z'/%3E%3C/svg%3E")}
+.wset.three .mid{top:27%;height:46%}.wset.three .wh [data-do^=spin]{height:27%}
+.typ+.sub{margin-top:10px}
+.tk.tl{width:auto;display:flex;align-items:center;gap:9px;padding-inline:12px 9px;font-size:15px;font-weight:500;color:var(--ink2)}
