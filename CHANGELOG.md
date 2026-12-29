@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.9.0 (29 Dec 2026)
+- New: tapping an exercise of a finished day shows every set (Today, My Plan, the calendar in Me); How to do it is one tap further.
+- New: the finished page and My Plan sum the day up: exercises and sets done of what was planned, minutes, kilos. Several workouts on one day are added up in My Plan, and Today leads to the earlier one.
+- New: what was left out is named, what was cut short says "2 of 3 sets". Known for workouts finished from this version on.
+- New: Past workouts, in My Plan, leads to the calendar in Me.
+- Fixed: training something else after the plan's workout made the plan offer the next one the same day.
+- Saved data: one new optional value on a finished workout, `left` ([{ex, target}]). New file src/look.js, new test look.mjs.
+- Offline helper renamed to `repkit-3.9.0` so phones update.
+
 ## 3.8.0 (29 Dec 2026)
 3.7.0 was only on the try-out page; its tick is part of this version.
 - New: a round tick on every exercise of the workout you're in, beside "Sets" for the current one and at the end of the row for the others (in place of the arrow). It marks the exercise complete, also with sets left. The rest that is running carries on and counts for the next exercise. A waiting drop is let go, a superset partner carries on alone, and the last open exercise ends the workout as usual. If nothing at all is logged, it asks first.

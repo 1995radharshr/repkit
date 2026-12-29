@@ -4,7 +4,7 @@
 import json,pathlib,re,shutil,subprocess,sys,hashlib
 h=pathlib.Path(__file__).parent; src=h/'src'; web=h/'web'; web.mkdir(exist_ok=True); T=h.parent/'three-pages'; ON=h.parent/'onboarding'; F=h.parent/'explainer-film'
 REPO=h.parents[2] if (h.parents[2]/'firestore.rules').exists() else pathlib.Path('/home/claude/1995radharshr/repkit')   # the repository: this folder is dev/v3/app3 in it
-VER=sys.argv[1] if len(sys.argv)>1 else '3.8.0'
+VER=sys.argv[1] if len(sys.argv)>1 else '3.9.0'
 subprocess.run([sys.executable,str(h/'engine.py')],check=True)
 R=lambda p:pathlib.Path(p).read_text()
 mock=R(T/'index.src.html')
@@ -85,7 +85,7 @@ for i in films:
         q=Image.fromarray(a.round().astype('uint8')); s=min(1,560/max(q.size)); q=q.resize((round(q.width*s),round(q.height*s)),Image.LANCZOS); q.save(o,quality=84,method=6)
     shutil.copy(o,web/'figures'/f'{i}.webp')
 sizes=json.dumps(json.loads(R(h.parent/'renders/meta.json'))['sizes'])
-js='\n'.join(R(src/f) for f in('engine.js','lean.js','gear.js','sets.js','done.js','today.js','keep.js','count.js','plan.js','swap.js','edit.js','me.js','sheet.js','onboard.js','main.js','cloud.js')).replace('/*SIZES*/{}',sizes).replace('/*FILMS*/[]',json.dumps(films)).replace('/*VERSION*/',VER)
+js='\n'.join(R(src/f) for f in('engine.js','lean.js','gear.js','sets.js','done.js','today.js','keep.js','look.js','count.js','plan.js','swap.js','edit.js','me.js','sheet.js','onboard.js','main.js','cloud.js')).replace('/*SIZES*/{}',sizes).replace('/*FILMS*/[]',json.dumps(films)).replace('/*VERSION*/',VER)
 nav=mock[mock.index('<nav '):mock.index('</nav>')+6]; dia=mock[mock.index('<dialog'):mock.index('</dialog>')+9].replace('id="bk"','id="bk" data-do="back"').replace('id="cl"','id="cl" data-do="close"')
 s=R(src/'shell.html').replace('/*VERSION*/',VER)
 for a,b in(('/*STYLE*/',style),('/*NAV*/',nav),('/*DIALOG*/',dia),('/*CONFIG*/','<script src="firebase-config.js"></script>'),('/*DATA*/',R(h/'from-2.1.0/data.json').replace('<','\\u003c')),('/*IMGS*/','{}'),('/*JS*/',js)):

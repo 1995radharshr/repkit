@@ -2,7 +2,14 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.8.0** (29 Dec 2026)
+**Version 3.9.0** (29 Dec 2026)
+
+## What's new in 3.9
+- **Look back at what you did.** Tap an exercise of a finished day, on Today, in My Plan or in the calendar in Me, to see every set. How to do it is one tap further.
+- **The day summed up.** When you finish, Today says how many of the planned exercises and sets you did, in how many minutes, and the weight lifted. My Plan has it in one line, with several workouts on a day added up.
+- **What was left out is named**, and an exercise cut short says "2 of 3 sets". Known for workouts finished from this version on.
+- **Past workouts**, in My Plan, leads to the calendar with your older days.
+- **Fix:** training something else after the plan's workout no longer makes the plan offer the next one the same day.
 
 ## What's new in 3.8
 - **Finish an exercise when you say so.** Resting with sets left? Tap **Finish exercise**, beside Start set 4. Every exercise in your workout also has a round tick that does the same. Tap it again to open the exercise up, or use Undo right after. Only the sets you logged are saved.
