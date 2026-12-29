@@ -316,6 +316,7 @@ function restoreFrom(j){const d=j&&j.data?j.data:j;if(!d||!Array.isArray(d.worko
   const pids=new Set(S.plans.map(p=>p.id));(d.plans||[]).forEach(p=>{if(p&&p.id&&!pids.has(p.id))S.plans.push(p)});
   if(d.body&&Array.isArray(d.body.log)){const bk=l=>l.d??l.t,ts=new Set(S.body.log.map(bk));d.body.log.forEach(l=>{if(l&&!ts.has(bk(l)))S.body.log.push(l)});S.body.log.sort((a,b)=>bk(a)-bk(b));if(!S.body.h&&d.body.h)S.body.h=d.body.h}
   if(d.cut)S.cut=mergeCut(S.cut,d.cut);
+  if(d.rest)S.rest=mergeCut(S.rest,d.rest);
   for(const k of ['style','from','edit'])if(d[k])S[k]=mergeStyle(S[k],d[k]);
   norm();backSteps(d.steps);rebuildPB();save();return add.length}
 /* install on the home screen: the browser's own prompt where it offers one, plain steps where it doesn't (iPhone) */

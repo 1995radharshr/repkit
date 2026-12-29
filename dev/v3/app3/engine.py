@@ -56,4 +56,7 @@ cloud=sw(cloud,"function mergeCloud(base,wks){","function mergeCloud(base,wks){n
 # the day's steps (src/steps.js): joined day by day, and a backup file adds the days you don't have. 2.1.0 let the newer copy replace every day
 cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","steps:mergeSteps(loc.steps,base.steps),streaks:union(loc.streaks,base.streaks),")
 eng=sw(eng,"  norm();rebuildPB();save();return add.length}","  norm();backSteps(d.steps);rebuildPB();save();return add.length}")
+# the days you rested (src/plan.js: noteRest): joined date by date, the latest word on each date counts. A backup file brings them too
+cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","...(loc.rest||base.rest?{rest:mergeCut(loc.rest,base.rest)}:{}),streaks:union(loc.streaks,base.streaks),")
+eng=sw(eng,"  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n","  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n  if(d.rest)S.rest=mergeCut(S.rest,d.rest);\n")
 (h/'src/engine.js').write_text(eng+'\n'); (h/'src/cloud.js').write_text(cloud+'\n'); print(len(eng),len(cloud))

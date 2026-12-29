@@ -24,6 +24,8 @@
 button.row:disabled{opacity:.5}
 .rest1{display:grid;place-items:center;min-height:200px;padding:8px 0 4px}.rest1 img{width:230px;height:auto}.rest1 .w100{width:100%}
 .week{aspect-ratio:393/200;overflow:hidden}.week img{inset:auto;max-width:none}.wk{position:absolute;left:0;top:0;width:393px;height:200px;transform-origin:0 0;transform:scale(var(--wk,1))}.wk .after{opacity:0;transition:opacity .9s .5s}
+/* planned days are a darker grey, rest days fade back */
+.wk .todo{filter:brightness(.7) contrast(1.5)}.wk .rest{opacity:.38}@media(max-width:350px){.week button{font-size:12px}}
 .week button{width:11.2%;height:88%;top:0;bottom:0;height:100%;padding-bottom:4px}
 .h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:22px 0 6px}.hh{display:flex;align-items:center;justify-content:space-between}.nav2{display:flex;margin-inline-end:-12px}.nav2 button{width:44px;height:44px;display:grid;place-items:center}.nav2 svg{width:9px;height:15px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.nav2 :disabled{opacity:.25}
 .cal button{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;position:relative;text-align:center}.cal button::before{content:"";position:absolute;inset:-4px}.cal button.n::after{background:#fff}

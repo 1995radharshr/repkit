@@ -10,7 +10,7 @@ async function open(st,now,old){const x=await s.b.createBrowserContext(),g=await
  g.e=c=>g.evaluate(c=>window.__e(c),c);g.tap=async(d,ms=400)=>{await g.evaluate(d=>{const l=[...document.querySelectorAll(`[data-do="${d}"],[data-tab="${d}"]`)],e=l.find(x=>x.offsetParent)||l[0];if(!e)throw Error('nothing to tap: '+d);e.click()},d);await w(ms)};
  g.S=async()=>JSON.parse(await g.evaluate(()=>localStorage.getItem('repkit')));g.txt=q=>g.evaluate(q=>[...document.querySelectorAll(q)].map(e=>e.innerText.replace(/\s+/g,' ').trim()).join(' | '),q);
  g.to=async t=>{await g.evaluate(t=>localStorage.setItem('test-clock',t-(performance.timeOrigin+performance.now())),t);await g.reload();await w(450)};
- g.bar=()=>g.e('weekPlates().map(x=>x.l).join(" ")');g.today=async()=>{await g.tap('today',250);return g.txt('#p-today')};
+ g.bar=()=>g.e('weekPlates().filter(x=>x.st!=="rest").map(x=>x.l).join(" ")');g.today=async()=>{await g.tap('today',250);return g.txt('#p-today')};
  g.follow=async(id,k)=>{await g.tap('plan',250);await g.tap('plans');await g.tap('planSheet:'+id);await g.tap('when:'+id).catch(()=>g.e(`DO.when('${id}')`));await g.e(`DO.whenK('${k}')`);await w(200);await g.tap('whenGo')};return g}
 /* no plan, and a dated Pull on Monday that gets removed on Sunday, as on the phone */
 const base=(o={})=>{const q=state({now:at(27,12)});q.workouts=q.workouts.filter(x=>x.start<at(24,0));q.plan=null;q.cfg.days=[0,1,2,3,4,5];q.sched=[{id:'w1',date:K,name:'Pull',items:[['pullup',3,8],['row',3,10]]}];return Object.assign(q,o)};

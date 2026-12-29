@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.11.0 (29 Dec 2026)
+- Fixed: a day you rested vanished from My Plan. No workout of the plan was lost: each moved one training day on, but nothing said so. The day now stays in the week, today and afterwards.
+- New: the bar always shows all seven days. Black is done, red is today, dark grey is planned, faint is rest. Resting today is a faint red, and once today is done its plate is black while its name stays red. A missed day is faint too and is not called rest.
+- New: a rested day says where its workout went, like "Pull moved to tomorrow". Workouts that no longer fit before Sunday are listed under Next with "Moved from this week".
+- New: Undo right after resting a day, or later from the day itself: "Put pull day back".
+- Fixed: resting a day with a workout you had dated yourself could put two on one date, and the second was never shown again. The ones after it now make room.
+- Fixed: a rest day set inside a plan that starts later was forgotten when that plan began.
+- Saved data: new `rest` ({date: {t, mv, off}}), joined date by date in Google backup and from a backup file. `plan.skip` is still read, and still written for older versions.
+- New test rest.mjs. Offline helper renamed to `repkit-3.11.0` so phones update.
+
 ## 3.10.0 (29 Dec 2026)
 - New: the day's steps against 10,000 on Today, like 7,000/10,000, with a bar. Shown before and after a workout and on rest days, not during one.
 - New: tapping it lets you type the day's total. It replaces the day's earlier total and is never added to it. Left open past midnight, the number stays with the day it was opened for.

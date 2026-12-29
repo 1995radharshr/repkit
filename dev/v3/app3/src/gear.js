@@ -100,8 +100,8 @@ const nearIdx=(vals,v)=>vals.reduce((b,x,i)=>Math.abs(x-v)<Math.abs(vals[b]-v)?i
 function gridFor(w,step,min=0){let lo=w-Math.floor((w-min)/step+1e-9)*step;if(lo<=0&&!min)lo=step;const top=Math.max(w*2.2,step*60),o=[];for(let v=lo;v<=top+1e-6;v+=step)o.push(Math.round(v*100)/100);return o}
 const stp=(a,b,l)=>`<div class="stp"><button data-do="${a}" aria-label="Less ${l}">${minus_}</button><button data-do="${b}" aria-label="More ${l}">${plus_}</button></div>`;
 
-/* ---- the week as plates on one bar: black is done, red is today, clear is still to come ---- */
+/* ---- the week as plates on one bar, one for each day: black is done, red is today, grey is still to come, faint is rest ---- */
 const WK_=[44.363,6.0046];
 function weekBar(list){const n=Math.max(1,list.length),x0=196.5-(n-1)*WK_[0]/2+(n>6?-6:0),y0=100-(n-1)*WK_[1]/2,P=list.map((_,i)=>[x0+i*WK_[0],y0+i*WK_[1]]);
- return `<div class="week"><div class="wk">${P.map(p=>IMG('wshadow',p[0],p[1],240,150)).join('')}${IMG('wstart',x0-36.4,y0-4.93,190,60)}${list.map((d,i)=>`${d.st==='new'?IMG('wglass',...P[i],120,130)+IMG('wiron',...P[i],120,130,'after'):IMG(d.st==='done'?'wiron':d.st==='now'?'wred':'wglass',...P[i],120,130)}${IMG(i===n-1?'wend':'wseg',...P[i],120,130)}`).join('')}</div>
- ${list.map((d,i)=>`<button class="${d.st==='now'?'now':''}" style="left:${((P[i][0]+4.1)/393*100).toFixed(2)}%" data-do="day:${d.k}" aria-label="${esc(d.say)}">${esc(d.l)}</button>`).join('')}</div>`}
+ return `<div class="week"><div class="wk">${P.map(p=>IMG('wshadow',p[0],p[1],240,150)).join('')}${IMG('wstart',x0-36.4,y0-4.93,190,60)}${list.map((d,i)=>`${d.st==='new'?IMG('wglass',...P[i],120,130,'todo')+IMG('wiron',...P[i],120,130,'after'):IMG(d.st==='done'?'wiron':d.st==='now'||d.today?'wred':'wglass',...P[i],120,130,d.st)}${IMG(i===n-1?'wend':'wseg',...P[i],120,130)}`).join('')}</div>
+ ${list.map((d,i)=>`<button class="${d.st==='now'||d.today?'now':''}" style="left:${((P[i][0]+4.1)/393*100).toFixed(2)}%" data-do="day:${d.k}" aria-label="${esc(d.say)}">${esc(d.l)}</button>`).join('')}</div>`}

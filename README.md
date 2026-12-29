@@ -2,7 +2,12 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.10.0** (29 Dec 2026)
+**Version 3.11.0** (29 Dec 2026)
+
+## What's new in 3.11
+- **Rest days stay in your week.** Rest a day and it keeps its place in My Plan, with a note of where its workout went. One tap puts it back.
+- **The whole week on the bar.** Black is done, red is today, dark grey is planned, faint is rest.
+- Workouts that no longer fit before Sunday are listed as "Moved from this week".
 
 ## What's new in 3.10
 - **Your steps on Today.** One line, like 7,000/10,000, with a bar that fills. It shows before and after a workout and on rest days, and stays out of the way while you train.
