@@ -14,6 +14,7 @@ await g.evaluateOnNewDocument(s=>{if(!localStorage.getItem('repkit'))localStorag
 const J=c=>g.e(`JSON.stringify(${c})`).then(JSON.parse),snap=()=>J(`[S.active?S.active.items.map(i=>[i.ex,i.sets]):null,UI.cur,!!U.rest,U.last]`),key=v=>v?v[0].flatMap(([ex,ss])=>ss.map(z=>ex+' '+JSON.stringify(z))):[];
 // what the page shows for the exercise you are on and for the ones that are done, against what is saved
 const shown=()=>J(`(()=>{if(!S.active||U.tab!=='today'||UI.cur==null||!$('#p-today .row.set'))return null;const it=S.active.items[UI.cur],a=[...document.querySelectorAll('#p-today button.row.set .v')].map(e=>e.textContent),b=it.sets.map(z=>setTxt(z,exBy(it.ex)));return a.join('|')===b.join('|')?null:[it.ex,a,b]})()`);
+const bare=z=>z.slice(z.indexOf(' ')),X=l=>[...l].sort().join();   // a set without its exercise's name: swapping an exercise you did renames it, and nothing else
 const last=v=>{let m=null;for(const [ex,ss] of v[0])for(const z of ss)if(!m||z.t>m[1].t)m=[ex,z];return m&&m[0]+' '+JSON.stringify(m[1])};
 let was=await snap(),bad=[],n={},log=[];
 for(let k=0;k<steps&&bad.length<4;k++){slow=[0,300,1500][Math.floor(R()*3)];if(R()<.08){signal=!signal;log.push('signal:'+signal)}
@@ -22,6 +23,6 @@ for(let k=0;k<steps&&bad.length<4;k++){slow=[0,300,1500][Math.floor(R()*3)];if(R
  if(R()<.06){await g.reload();await w([30,400,1500][Math.floor(R()*3)]);n.reload=(n.reload||0)+1;log.push('reload')}
  const now=await snap();if(!now[0]){log.push(act);break}
  const A=key(was),B=key(now),lost=A.filter(z=>!B.includes(z)),more=B.filter(z=>!A.includes(z));
- const allowed=act==='log'?lost.length===0&&more.length===1:/^(fail|edSave|edType)$/.test(a)?lost.length<=1&&more.length<=1:a==='undo'?!lost.length:a==='undoSet'?lost.length<=1&&!more.length&&(!lost.length||lost[0]===last(was)):/^(style|swapNowTo|now|count|skip)$/.test(a)?lost.length===more.length||!lost.length&&!more.length:!lost.length&&!more.length;
+ const allowed=act==='log'?lost.length===0&&more.length===1:/^(fail|edSave|edType)$/.test(a)?lost.length<=1&&more.length<=1:a==='undo'?!lost.filter(z=>!more.map(bare).includes(bare(z))).length:a==='swapDoneTo'?X(A.map(bare))===X(B.map(bare)):a==='undoSet'?lost.length<=1&&!more.length&&(!lost.length||lost[0]===last(was)):/^(style|swapNowTo|now|count|skip)$/.test(a)?lost.length===more.length||!lost.length&&!more.length:!lost.length&&!more.length;
  log.push(act);if(!allowed)bad.push(k+' '+act+' lost '+lost+' new '+more+' | before: '+log.slice(-9).join(' '));const v=await shown();if(v)bad.push(k+' '+act+' page says '+JSON.stringify(v)+' | '+log.slice(-9).join(' '));was=now}
 console.log(seed,JSON.stringify(n));ok('no logged set changed or lost',!bad.length,'\n'+bad.join('\n'));ok('no errors',!errs.filter(e=>!/AudioContext|no signal|Failed to fetch|dynamically imported/.test(e)).length,errs.slice(0,3).join());await s.end();process.exit();

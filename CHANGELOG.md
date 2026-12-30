@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.13.0 (30 Dec 2026)
+- New: Progress, one row in Me under the chart. It opens body weight (a line of the last seven days with a weight, one a day, and the change across them), steps (bars of the last seven days with a total, a dashed line at 10,000, the average and how often the goal was reached) and days worked out (this week, Monday to Sunday: a trained day is black with a tick, today has a red ring until you train).
+- A tap on a weight or a bar reads that day. With nothing saved yet, a button opens the usual sheet to add the first.
+- Saved data: nothing new. Progress only reads what is already there, in kilos or pounds.
+- New file src/progress.js, new test progress.mjs. Offline helper renamed to `repkit-3.13.0` so phones update.
+
+## 3.12.0 (30 Dec 2026)
+Goes live together with 3.13.0; before that it was only on the try-out page.
+- New: a finished exercise can be changed to another one with its logged sets kept, in the open workout (Change) and on a finished day (tap the exercise). Only to the same kind, reps for reps and holds for holds, and never to one already in that workout. Bests, history and the spreadsheet follow, and Undo brings it back. The plan itself doesn't change.
+- New: a grey pencil beside every weight opens RepKit's own number pad with a decimal point. Fixed: the old pencil was hidden on long numbers, like 17.5 kg a side, so decimals couldn't be found there.
+- Fixed: Undo of a removed or swapped exercise can no longer be taken back by an older copy in Google backup.
+- New test moved.mjs, in four parts. kept.mjs and stars.mjs no longer depend on the day of the week.
+
 ## 3.11.0 (29 Dec 2026)
 - Fixed: a day you rested vanished from My Plan. No workout of the plan was lost: each moved one training day on, but nothing said so. The day now stays in the week, today and afterwards.
 - New: the bar always shows all seven days. Black is done, red is today, dark grey is planned, faint is rest. Resting today is a faint red, and once today is done its plate is black while its name stays red. A missed day is faint too and is not called rest.

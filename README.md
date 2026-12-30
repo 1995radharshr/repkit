@@ -2,7 +2,15 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.11.0** (29 Dec 2026)
+**Version 3.13.0** (30 Dec 2026)
+
+## What's new in 3.13
+- **Progress, in Me.** One row opens three small charts. Your body weight: the last seven days you saved one, with the change across them. Your steps: the last seven days you entered, against 10,000. The days you worked out this week, Monday to Sunday, filled in as you train.
+- Tap a weight or a bar to read that day. Days without a number are skipped and never count as zero.
+
+## What's new in 3.12
+- **Swap a finished exercise and keep its sets.** Logged the wrong one? Tap it on a finished day, or tap Change during the workout, then **Swap it, keep the sets**. Weights and reps stay as you logged them, your bests and history follow, and Undo is there.
+- **Decimals are easy to find.** A pencil sits beside every weight and opens a number pad with a decimal point. Before, the pencil disappeared on long numbers.
 
 ## What's new in 3.11
 - **Rest days stay in your week.** Rest a day and it keeps its place in My Plan, with a note of where its workout went. One tap puts it back.

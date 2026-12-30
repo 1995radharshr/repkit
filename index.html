@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- RepKit 3.11.0. How this file is put together (built by dev/v3/app3/build.py, so change the parts there and not here):
+<!-- RepKit 3.13.0. How this file is put together (built by dev/v3/app3/build.py, so change the parts there and not here):
      1. Styles: colours and pages, then the first-run questions, then the library and the rest.
      2. The three pages (Today, My Plan, Me), the tab bar, the first-run questions and the sheet that slides up.
      3. The exercise list and plans, as data.
@@ -348,17 +348,35 @@ input,textarea{-webkit-user-select:text;user-select:text;outline-offset:0}
 .ck{display:flex;align-items:center}.ck .row{flex:1;width:auto;min-width:0}.ck+.ck .row::before,li+.ck .row::before{right:calc(-35px - var(--m))}
 .dn b{color:var(--ink2);font-weight:500}.dn img{opacity:.38;filter:grayscale(1)}
 .mus.sg{margin-top:2px;margin-bottom:12px}.mus [aria-pressed=true]{background:var(--ink);color:#fff}
-/* a small pencil after the unit: tap the weight to type it, decimals too. A long number needs the room more */
-.wh.ty em::after,.pen{content:"";display:inline-block;width:14px;height:14px;margin-inline-start:6px;vertical-align:-1px;background:#8e8e93;-webkit-mask:var(--pen) center/contain no-repeat;mask:var(--pen) center/contain no-repeat}
-.wset.three em::after,.wi.lg em::after{display:none!important}
-:root{--pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M2.5 13.500l.7-3.200 7.600-7.600a1.300 1.300 0 011.800 0l.7.700a1.300 1.300 0 010 1.800l-7.600 7.600z'/%3E%3C/svg%3E")}
+/* the pencil beside every weight: tap the number to type it, decimals too. It is always there (3.12.0): before, it was smaller and gave way to long numbers */
+.wh.ty em::after,.pen{content:"";display:inline-block;width:28px;height:28px;margin-inline-start:9px;border-radius:50%;background:var(--pen) center/14px no-repeat,#e6e6eb;vertical-align:middle}
+.wh.ty em{display:inline-flex;align-items:center;vertical-align:baseline}.wset.three em::after{display:none!important}.pen{width:22px;height:22px;margin:-4px 0 -4px 6px;background-size:11px}
+.wi.lg em{font-size:15px;line-height:1.05;white-space:pre-line;text-align:start}.wi.lg em::after{margin-inline-start:7px}.wi.xl>span{font-size:.8em}
+:root{--pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231d1d1f' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M2.5 13.500l.7-3.200 7.600-7.600a1.300 1.300 0 011.800 0l.7.700a1.300 1.300 0 010 1.800l-7.600 7.600z'/%3E%3C/svg%3E")}
 .wset.three .mid{top:27%;height:46%}.wset.three .wh [data-do^=spin]{height:27%}
 .typ+.sub{margin-top:10px}
+/* RepKit's own number pad (src/sheet.js, typeSheet) */
+#ty{width:5.4ch;outline:none;caret-color:var(--red)}#ty.new{color:var(--ink2)}
+.npad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.npad button{height:54px;border-radius:16px;background:var(--fill);font-size:25px;font-weight:500;text-align:center;display:grid;place-items:center;touch-action:manipulation;transition:background .18s}.npad button:active{background:#d9d9de;transition:none}.npad svg{width:25px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+@media(max-height:660px){.npad button{height:46px}}
 .tk.tl{width:auto;display:flex;align-items:center;gap:9px;padding-inline:12px 9px;font-size:15px;font-weight:500;color:var(--ink2)}
 /* the day's steps on Today: one line and a thin bar, black iron as it fills. Red stays with "you are here" */
 .sline{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:9px 8px;width:calc(100% - 2*var(--m));margin:20px var(--m) 0;padding:6px 0;font-size:17px;font-weight:500;text-align:start;transition:opacity .2s}.sline:active{opacity:.4}
 .sline .n{color:var(--ink2);font-weight:400;font-variant-numeric:tabular-nums}.sline b{color:var(--ink);font-weight:600}.sline i{grid-column:1/-1;height:5px;border-radius:3px;background:linear-gradient(var(--ink) 0 0) no-repeat 0/var(--p) 100% var(--fill2)}
 .typ .sn{width:5.2ch;min-width:0}.sday .r{display:inline-flex;align-items:center;gap:7px}.sday svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* Progress in Me (src/progress.js): three small charts, drawn like the one at the top of Me. Grey, and red only for the day you're reading */
+.pgr{padding:22px var(--m) 0}.pgr .group{margin-top:0}
+.pg{padding-top:10px}.pg .sub{text-wrap:pretty}.pg+.pg{margin-top:24px;padding-top:22px;border-top:.5px solid #0000002e}.pg h3{font-size:19px;font-weight:600;letter-spacing:-.02em}.pg .cap{margin-top:12px}
+.pgn{margin-top:4px;color:var(--ink2);font-size:17px}.pgn b{font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.035em;color:var(--ink);margin-inline-end:3px}
+.pgx{position:relative;height:104px;margin:22px 46px 42px 0}.pgx hr{position:absolute;left:0;right:-46px;margin:0;border:0;border-top:.5px solid #00000024}.pgx .gl{border-top:1px dashed #8e8e93;pointer-events:none}
+.pgx em{position:absolute;right:-46px;font-style:normal;font-size:12px;line-height:1;color:var(--ink2);margin-bottom:4px;letter-spacing:0}
+.pgx svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.pgx polyline{fill:none;stroke:#b4b4ba;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.pgc{position:absolute;inset:-14px 0 -42px;display:grid;grid-template-columns:repeat(7,1fr)}.pgc button{position:relative;min-width:0;touch-action:manipulation}
+.pgc i{position:absolute;transition:background .15s}.pgc .dot{left:50%;bottom:calc(42px + 104px*var(--y));width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:#8e8e93;box-shadow:0 0 0 2px #fff}
+.pgc small{position:absolute;left:50%;top:calc(100% - 35px);transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:12px;line-height:1.2;letter-spacing:0}.pgc [aria-pressed=true] i{background:var(--red)}.pgc [aria-pressed=true] small{color:var(--red);font-weight:600}
+.pgc .col{left:14%;right:14%;bottom:42px;height:calc(104px*var(--y));border-radius:6px 6px 0 0;background:#d1d1d6}
+.pgw{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;margin:14px -6px 0}.pgw span{display:grid;justify-items:center;gap:7px}.pgw i{width:36px;height:36px;border-radius:50%;background:var(--fill2);display:grid;place-items:center}.pgw svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pgw .n i{background:none;box-shadow:inset 0 0 0 2px var(--red)}.pgw .t i{background:var(--ink);box-shadow:none}.pgw small{font-size:12px;letter-spacing:0}.pgw .n small{color:var(--red);font-weight:600}
 
 </style></head><body>
 <div class="app">
@@ -920,9 +938,9 @@ const move=y=>{const m=$('#mv');if(!m)return;m.style.transform=y?`translateY(${-
 
 /* ---- number wheels: spin with a finger, or tap the number above or below; tap the big one to type it ---- */
 const wheels={};
-function wheel(k,label,vals,i,unit,set,type){const ty=type&&label==='Weight';   // the pencil shows where there is room for it
+function wheel(k,label,vals,i,unit,set,type){const ty=type&&/weight/i.test(label);   // every weight can be typed, and the pencil beside it says so. A long number gets its unit on two small lines to make room
  const w=wheels[k]={vals,pos:i,at:i,s:null,unit,set,type,label};
- w.place=p=>{w.pos=p;const e=$('#w-'+k);if(!e)return;const g=e.clientHeight*.36;all('.wi',e).forEach((n,j)=>{const i=Math.round(p)+j-2,d=i-p,a=Math.min(1,Math.abs(d)),v=vals[i],t=v===undefined?'':typeof v==='number'?String(num(v)):v,sp=n.firstChild,u=n.lastChild;const ut=v===undefined?'':unit(v);if(u.textContent!==ut||sp.textContent!==t){sp.textContent=t;u.textContent=ut;if(ty){n.classList.remove('lg');n.classList.toggle('lg',t.length>4||n.offsetWidth>e.clientWidth-8)}}
+ w.place=p=>{w.pos=p;const e=$('#w-'+k);if(!e)return;const g=e.clientHeight*.36;all('.wi',e).forEach((n,j)=>{const i=Math.round(p)+j-2,d=i-p,a=Math.min(1,Math.abs(d)),v=vals[i],t=v===undefined?'':typeof v==='number'?String(num(v)):v,sp=n.firstChild,u=n.lastChild;const ut=v===undefined?'':unit(v);if(n.u!==ut||sp.textContent!==t){sp.textContent=t;u.textContent=n.u=ut;if(ty){n.classList.remove('lg','xl');if(n.offsetWidth>e.clientWidth-8){n.classList.add('lg');u.textContent=ut.replace(' ','\n');if(n.offsetWidth>e.clientWidth-8)n.classList.add('xl')}}}
   const y=Math.sign(d)*(a*g+Math.max(0,Math.abs(d)-1)*g*.45);n.style.transform=`translateY(${y.toFixed(2)}px) scale(${(1-.6*a).toFixed(4)})`;n.style.opacity=Math.max(0,Math.abs(d)>1?.34*(2-Math.abs(d)):1-.66*a);n.style.color=a>.5?'var(--ink2)':'';u.style.opacity=Math.max(0,1-a*3)})};
  w.go=(i,v=0,soft)=>{i=Math.max(0,Math.min(vals.length-1,i));if(w.s)[,v]=w.s.stop();w.aim=i;const e=$('#w-'+k);if(e){e.setAttribute('aria-valuenow',numT(vals[i]));e.setAttribute('aria-valuetext',numT(vals[i])+' '+unit(vals[i]))}w.s=spring({from:w.pos,to:i,v,damping:soft?.86:1,response:.32,eps:.002,step:w.place,end(){w.s=null}})};
  w.aim=i;
@@ -978,8 +996,10 @@ function skipDrop(){const i=UI.cur,it=S.active.items[i];cancelDrop(it);U.fail=nu
 const SAY={'':'The same way on every set.',top:'One heavy set first, then about 10% lighter. RepKit works out the weight and remembers this for next time.',drop:'After your last set, go once more straight away with about 20% less. RepKit remembers this for next time.'};
 /* a plan with light first weeks: the day they are over, while they last */
 const lightTill=()=>{const P=S.plan,p=P&&planById(P.id);return p&&P.start&&rampOf(p,P.start,todayKey())?addDays(P.start,7*p.ramp.length):''};
+/* a completed exercise with sets in it is swapped with them (src/swap.js, swapDone) */
+const moves=it=>isDone(it)&&it.sets.length>0;
 function changeSheet(i){const it=S.active.items[i];if(!it)return hide();const k=wayOf(it),lt=k&&lightTill();
- sheet(exBy(it.ex).name,`${canStyle(it)?`<h3 class="h3" style="margin-top:2px">How you do the sets</h3><div class="seg">${[['','Normal'],['top','Top set'],['drop','Drop set']].map(([v,n])=>`<button data-do="style:${i}:${v}" aria-pressed="${k===v}">${n}</button>`).join('')}</div><p class="sub" style="margin-top:12px">${SAY[k]}${lt?` Your first weeks are light on purpose, so it fits better from ${dateTxt(lt)}.`:''}</p>`:''}<ul class="group" style="margin-top:${canStyle(it)?18:4}px">${kitRow('swapNow:'+i,'Swap it for another')}${kitRow('noteSheet:'+i,it.unote?'Change the note':'Add a note')}${kitRow('rmEx:'+i,'Remove it')}</ul>`)}
+ sheet(exBy(it.ex).name,`${canStyle(it)?`<h3 class="h3" style="margin-top:2px">How you do the sets</h3><div class="seg">${[['','Normal'],['top','Top set'],['drop','Drop set']].map(([v,n])=>`<button data-do="style:${i}:${v}" aria-pressed="${k===v}">${n}</button>`).join('')}</div><p class="sub" style="margin-top:12px">${SAY[k]}${lt?` Your first weeks are light on purpose, so it fits better from ${dateTxt(lt)}.`:''}</p>`:''}<ul class="group" style="margin-top:${canStyle(it)?18:4}px">${kitRow('swapNow:'+i,moves(it)?'Swap it, keep the sets':'Swap it for another')}${kitRow('noteSheet:'+i,it.unote?'Change the note':'Add a note')}${kitRow('rmEx:'+i,'Remove it')}</ul>`)}
 function pickStyle(i,k){const it=S.active.items[i],had=it.dp;S.style={...S.style,[it.ex]:{k,t:Date.now()}};delete it.way;wheelsForget();if(k!=='drop')cancelDrop(it);tidySets(it);save();
  if(i===UI.cur&&!U.rest&&!C.on&&(had||mainSets(it).length))load();redraw();changeSheet(i)}
 
@@ -1272,9 +1292,10 @@ const daySum=w=>{const o=dayTotals([w]);return `${ofN(o.ex,o.exAll,'exercise')} 
 const didRow=(w,x,j,k='')=>{const e=exBy(x.ex),n=mainSets(x).length,g=goalOf(w,x);return `<li><button class="row" data-do="did:${w.start}:${j}${k?':'+k:''}" aria-label="${esc(e.name)}, ${esc(sumSets(x,e))}. See the sets">${ico(e,x)}<div><b>${esc(e.name)}</b><small>${esc(sumSets(x,e))}${n<g?`. <span style="white-space:nowrap">${n} of ${many(g,'set')}</span>`:''}</small></div>${marks(x.ex,x.sets)}${chev}</button></li>`};
 const leftTxt=w=>w.left&&w.left.length?`<p class="sub nt">Left out: ${esc(w.left.map((x,i)=>i?lc1(exBy(x.ex).name):exBy(x.ex).name).join(', '))}.</p>`:'';
 /* every set of one exercise you did. `k`: came from that day's sheet, and goes back to it */
-function didSheet(start,j,k){const w=S.workouts.find(x=>x.start===+start)||(S.active&&S.active.start===+start?S.active:null),x=w&&w.items[j];if(!x)return hide();const e=exBy(x.ex),n=mainSets(x).length,g=goalOf(w,x);
+const didW=start=>S.workouts.find(x=>x.start===+start)||(S.active&&S.active.start===+start?S.active:null);
+function didSheet(start,j,k){const w=didW(start),x=w&&w.items[j];if(!x)return hide();const e=exBy(x.ex),n=mainSets(x).length,g=goalOf(w,x);
  sheet(e.name,`<p class="sub">${esc(dayTitle(wTitle(w)))}, ${esc(onDay(w.start))}${n<g?`. ${n} of ${many(g,'set')}`:''}</p><ul style="margin-top:6px">${x.sets.map((s,i)=>`<li><div class="row set"><div><b>${setLabel(x,i)}</b>${failed(s)||s.type&&!s.dr?`<small>${failed(s)?'To failure':{w:'Warm-up',d:'Drop set'}[s.type]||''}</small>`:''}</div><span class="r">${marks(x.ex,[s])}<span class="v">${esc(setTxt(s,e))}</span></span></div></li>`).join('')}</ul>${x.unote?`<p class="sub nt">${esc(x.unote)}</p>`:''}
- <ul class="group" style="margin-top:14px">${kitRow(`howDid:${start}:${j}${k?':'+k:''}`,'How to do it')}</ul>`,k?{go:()=>daySheet(k)}:null)}
+ <ul class="group" style="margin-top:14px">${kitRow(`howDid:${start}:${j}${k?':'+k:''}`,'How to do it')}${kitRow(`didSwap:${start}:${j}${k?':'+k:''}`,'Swap it, keep the sets')}</ul>`,k?{go:()=>daySheet(k)}:null)}
 
 /* ===== Steps (3.10.0): the day's total against 10,000, typed in by you, one total for every day =====
    A website can't read the phone's Health app, so the number comes from you. The total you save for a day replaces the one before it: it is never added up.
@@ -1602,9 +1623,10 @@ function ics(){const T=TIMES[S.cfg.time||'eve'],d=trainDays();if(!d.length)retur
    It opens on the same muscle, closest first; the row of muscles on top shows the others. */
 const like=(ex,skip)=>allEx().filter(e=>e.part===ex.part&&e.id!==ex.id&&!skip.has(e.id)&&(e.kind===ex.kind||(e.kind!=='hold'&&ex.kind!=='hold'))).sort((a,b)=>(b.pat===ex.pat)-(a.pat===ex.pat)||(b.pri===ex.pri)-(a.pri===ex.pri)||a.lvl-b.lvl||a.name.localeCompare(b.name));
 /* one muscle's exercises: its own muscle by likeness, with what is done another way (holds) last; any other muscle as in the library, the ones you do first */
-function swapFor(p){const {ex,skip}=U.sw,all=allEx().filter(e=>e.part===p&&e.id!==ex.id&&!skip.has(e.id)).sort((a,b)=>(PB[b.id]?1:0)-(PB[a.id]?1:0)||(a.kind==="hold")-(b.kind==="hold")||(a.lvl||9)-(b.lvl||9)||a.name.localeCompare(b.name));if(p!==ex.part)return all;const l=like(ex,skip);return[...l,...all.filter(e=>!l.includes(e))]}
-const swapRows=p=>`<p class="sub">${p===U.sw.ex.part?'These work the same muscles, closest first.':'Reps and weight will fit the new exercise.'}</p><ul class="th">${swapFor(p).map(e=>`<li><button class="row" data-do="${U.sw.cb}:${esc(e.id)}">${ico(e)}<div><b>${esc(e.name)}</b><small>${esc(e.pri||e.part)}</small></div>${chev}</button></li>`).join('')}</ul>`;
-function swapList(ex,skip,cb,back){U.sw={ex,skip,cb};sheet(`Swap ${lc1(ex.name)}`,`<div class="mus sg" role="group" aria-label="Muscles">${[ex.part,...PARTS.filter(p=>p!==ex.part)].map((p,i)=>`<button data-do="swapPart:${esc(p)}" aria-pressed="${!i}">${esc(p)}</button>`).join('')}</div><div id="sl">${swapRows(ex.part)}</div>`,back)}
+function swapFor(p){const {ex,skip,n}=U.sw,all=allEx().filter(e=>e.part===p&&e.id!==ex.id&&!skip.has(e.id)&&(!n||(e.kind==='hold')===(ex.kind==='hold'))).sort((a,b)=>(PB[b.id]?1:0)-(PB[a.id]?1:0)||(a.kind==="hold")-(b.kind==="hold")||(a.lvl||9)-(b.lvl||9)||a.name.localeCompare(b.name));if(p!==ex.part)return all;const l=like(ex,skip);return[...l,...all.filter(e=>!l.includes(e))]}
+const swapRows=p=>`<p class="sub">${U.sw.n?`Your ${many(U.sw.n,'set')} move${U.sw.n===1?'s':''} along, just as logged.`:p===U.sw.ex.part?'These work the same muscles, closest first.':'Reps and weight will fit the new exercise.'}</p><ul class="th">${swapFor(p).map(e=>`<li><button class="row" data-do="${U.sw.cb}:${esc(e.id)}">${ico(e)}<div><b>${esc(e.name)}</b><small>${esc(e.pri||e.part)}</small></div>${chev}</button></li>`).join('')}</ul>`;
+/* `n`: the sets that move along (swapDone below). Then only exercises that count the same way are offered: reps for reps, seconds for seconds */
+function swapList(ex,skip,cb,back,n=0){U.sw={ex,skip,cb,n};sheet(`Swap ${lc1(ex.name)}`,`<div class="mus sg" role="group" aria-label="Muscles">${[ex.part,...PARTS.filter(p=>p!==ex.part)].filter(p=>!n||swapFor(p).length).map((p,i)=>`<button data-do="swapPart:${esc(p)}" aria-pressed="${!i}">${esc(p)}</button>`).join('')}</div><div id="sl">${swapRows(ex.part)}</div>`,back)}
 /* only the list changes, so the row of muscles stays where your thumb left it */
 function swapPart(p){if(!U.sw||!$('#sl'))return;$('#sl').innerHTML=swapRows(p);all('.mus.sg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.do==='swapPart:'+p));$('.in').scrollTop=0}
 
@@ -1627,6 +1649,19 @@ const swapItem=(x,id)=>{const f=fitTo({ex:x[0],reps:x[2],rng:(x[3]||{}).rng,g:(x
    for the same muscle, with all of them for another */
 function swapNow(i,id){const A=S.active,it=A.items[i];snapshot(`${exBy(id).name} is in`);stopCount();U.rest=null;cancelDrop(it);const f=fitTo(it,id),{w:w0,...o}=f.o,did=it.sets.length,n={ex:id,sets:[],target:did&&f.same?Math.max(1,targetOf(it)-did):planned(it),reps:f.reps,...o,...(w0!=null?{w0}:{})};
  if(did){it.target=did;it.done=true;it.doneAt=Date.now();A.items.splice(++i,0,n)}else A.items[i]=n;UI.cur=i;rebuildPB();save();hide();load();keepUI();today();$('#p-today').scrollTop=0}
+/* ---- an exercise you did, changed to another one (3.12.0) ----
+   For when you did something else than the plan said, or logged under the wrong name. Every set stays exactly as you logged it: weight, reps, time,
+   warm-up, drop and red star. It only carries the other exercise's name from now on, so bests, black stars, progress, going heavier, the day's summary
+   and the spreadsheet follow by themselves: they are all worked out from the sets.
+   `w` is the workout you're in or a finished one, `j` the exercise in it. A finished one gets `ed`, so an older copy in Google can't change it back */
+const swapDoneList=(w,j,cb,back)=>swapList(exBy(w.items[j].ex),new Set(w.items.map(x=>x.ex)),cb,back,mainSets(w.items[j]).length);
+function swapDone(w,j,id){const A=S.active,it=w&&w.items[j],e=exBy(id);if(!it||!it.sets.length||w.items.some(x=>x.ex===id))return hide();
+ const was=exBy(it.ex),n=ownNums(id)||{},cur=w===A&&j===UI.cur,num_=mainSets(it).length;snapshot(`${e.name}, ${many(num_,'set')} kept`);if(cur)stopCount();
+ it.ex=id;for(const k of ['step','note','w0','ew','way','rows'])delete it[k];                      // what belonged to the old one: its weight steps, the plan's words, a weight set for that day
+ if(n.step)it.step=n.step;if(n.note)it.note=n.note;if(n.w!=null)it.w0=n.w;if(it.rng&&/leg|side/.test(it.rng)&&e.sides!=='each')it.rng=it.rng.replace(/\s*(per|a)\s.*$/,'');
+ if(e.part!==was.part&&!it.g)delete it.rest;
+ if(w.left)w.left=w.left.filter(x=>x.ex!==id);                                                    // it was planned and "left out": now it is done
+ if(w!==A)w.ed=Date.now();rebuildPB();save();hide();if(cur&&!U.rest)load();if(w===A)keepUI();redraw()}
 
 /* ===== Changing a planned exercise before you do it (3.6.0): sets, reps, weight, and normal, top set or drop set. Taking it out (3.8.0) =====
    Tap an exercise on Today, or in a coming day of My Plan. It counts once or every time, as you choose on the sheet.
@@ -1709,6 +1744,36 @@ function rmFromPlan(id,i,j,all){const p=planById(id),ex=p.days[i].items[j][0],at
   for(const x of S.sched)if(!x.done&&x.date>=tk&&x.planDay&&x.planDay.id===p.id&&x.planDay.day===q&&JSON.stringify(x.items)===was[z])x.items=JSON.parse(JSON.stringify(D.items));
   const A=S.active,m=A&&(A.planDays||[]).some(x=>x.id===p.id&&x.day===q)?A.items.findIndex(x=>x.ex===ex):-1;if(m>=0)dropEx(m)}))}
 
+/* ===== Progress (3.13.0): one row in Me opens body weight, steps and days worked out, the first two from their latest seven entries, the last one for this week =====
+   It only reads. Weights come from S.body.log, steps from src/steps.js, days worked out from trainedDays(), the same days the calendar marks.
+   An entry is a day you saved something for: days with nothing are skipped in the first two charts, never drawn as zero */
+const PG_N=7;
+/* one weight a day, the last one saved that day. Entries from older versions keep their date in `d` */
+function pgWeights(){const by={},tk=todayKey();for(const x of [...S.body.log].filter(x=>x&&x.kg>0).sort((a,b)=>new Date(a.t??a.d)-new Date(b.t??b.d))){const k=dkey(x.t??x.d);if(k<=tk)by[k]=r1(show(x.kg))}return Object.keys(by).sort().slice(-PG_N).map(k=>[k,by[k]])}
+const pgSteps=()=>Object.keys(S.steps||{}).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k<=todayKey()&&stepsOn(k)).sort().slice(-PG_N).map(k=>[k,stepsOn(k)]);
+const pgVal={bw:v=>num(v),st:v=>nTxt(v)},pgUnit={bw:()=>S.unit+' ',st:()=>''};
+const pgHead=(t,x)=>`<div class="pgn"><b>${pgVal[t](x[1])}</b> <span>${pgUnit[t]()}${stepsDay(x[0])}</span></div>`;
+/* the day under each entry, with the month below it once, and again when it changes */
+const pgTag=(l,i)=>{const k=l[i][0];return k===todayKey()?'Today':+k.slice(8)+(!i||l[i-1][0].slice(0,7)!==k.slice(0,7)?'<br>'+keyDate(k).toLocaleDateString('en',{month:'short'}):'')};
+/* seven places, filled from the left. The latest is picked; a tap on another one reads that day */
+const pgCols=(t,l,y,mark)=>`<div class="pgc">${l.map((x,i)=>`<button data-do="pgAt:${t}:${i}" aria-pressed="${i===l.length-1}" aria-label="${stepsDay(x[0]).replace(/^on /,'').replace(/^./,c=>c.toUpperCase())}, ${pgVal[t](x[1])} ${t==='bw'?S.unit:'steps'}" style="--y:${(y(x[1])/100).toFixed(4)}"><i class="${mark}"></i><small>${pgTag(l,i)}</small></button>`).join('')}</div>`;
+function pgBody(){const l=pgWeights(),n=l.length;if(!n)return '<p class="sub">No weight saved yet.</p><button class="cap" data-do="body">Add your weight</button>';
+ /* whole numbers above and below, at least two apart, so a small change doesn't look like a big one */
+ const v=l.map(x=>x[1]);let lo=Math.floor(Math.min(...v)),hi=Math.ceil(Math.max(...v));if(hi-lo<2){if(Math.min(...v)-lo<hi-Math.max(...v)||hi===lo)lo--;if(hi-lo<2)hi++}
+ const y=k=>(k-lo)/(hi-lo)*100,d=r1(l[n-1][1]-l[0][1]);
+ return `<div id="pg-bw">${pgHead('bw',l[n-1])}</div><p class="sub">${n===1?'Save another day’s weight and the change shows here.':`${d?`${Math.abs(d)} ${S.unit} ${d<0?'lighter':'heavier'} than`:'Same as'} ${stepsDay(l[0][0])}.`}</p>
+ <div class="pgx" role="group" aria-label="Body weight, latest ${many(n,'entry').replace('entrys','entries')}"><hr style="bottom:100%"><hr style="bottom:0"><em style="bottom:100%">${hi}</em><em style="bottom:0">${lo}</em><svg viewBox="0 0 700 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${l.map((x,i)=>`${i*100+50},${(100-y(x[1])).toFixed(2)}`).join(' ')}"/></svg>${pgCols('bw',l,y,'dot')}</div>`}
+function pgStep(){const l=pgSteps(),n=l.length;if(!n)return '<p class="sub">No steps saved yet.</p><button class="cap" data-do="steps">Add today’s steps</button>';
+ const cap=Math.max(STEP_GOAL*1.15,...l.map(x=>x[1])),hit=l.filter(x=>x[1]>=STEP_GOAL).length;
+ return `<div id="pg-st">${pgHead('st',l[n-1])}</div><p class="sub">${n===1?'Save another day’s steps to compare them here.':`${nTxt(Math.round(l.reduce((a,x)=>a+x[1],0)/n))} on average.${hit?` Goal reached on ${hit} of ${n} days.`:''}`}</p>
+ <div class="pgx" role="group" aria-label="Steps, latest ${many(n,'day')}"><hr style="bottom:0">${pgCols('st',l,k=>k/cap*100,'col')}<hr class="gl" style="bottom:${STEP_GOAL/cap*100}%"><em style="bottom:${STEP_GOAL/cap*100}%">${nTxt(STEP_GOAL)}</em></div>`}
+/* this week, Monday to Sunday: a day you trained is filled in, in the black My Plan uses for done days. Today is red until you train */
+function pgDays(){const tk=todayKey(),ws=weekStart(tk),T=trainedDays(),W=Array.from({length:7},(_,i)=>addDays(ws,i)),on=W.filter(k=>k<=tk&&T.has(k));
+ return `<div class="pgn"><b>${on.length}</b> <span>${on.length===1?'day':'days'} this week</span></div>
+ <div class="pgw" role="img" aria-label="${on.length?`Worked out on ${on.map(k=>FULLD[wdOf(k)]).join(', ')}`:'No workouts yet this week'}">${W.map((k,i)=>`<span class="${on.includes(k)?'t':''}${k===tk?' n':''}"><i>${on.includes(k)?tick_:''}</i><small>${k===tk?'Today':DAY3[i]}</small></span>`).join('')}</div>`}
+const progressSheet=()=>sheet('Progress',`<section class="pg"><h3>Body weight</h3>${pgBody()}</section><section class="pg"><h3>Steps</h3>${pgStep()}</section><section class="pg"><h3>Days worked out</h3>${pgDays()}</section>`);
+function pgAt(t,i){const x=(t==='bw'?pgWeights():pgSteps())[i],h=$('#pg-'+t);if(!x||!h)return;h.innerHTML=pgHead(t,x);all(`[data-do^="pgAt:${t}:"]`).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+
 /* ===== Me: proof that it's working, then your history, then your kit ===== */
 /* one number per workout for a lift: heaviest working set, or most reps, or longest hold */
 function seriesOf(id){const ex=exBy(id),pts=[];let any=false;for(const w of [...allW()].reverse())for(const it of w.items)if(it.ex===id){const s=workOnly(it.sets);if(s.some(x=>x.w))any=true}
@@ -1726,6 +1791,7 @@ function me(anim){const pg=$('#p-me'),L=lifts(),now=new Date();if(!U.month)U.mon
   <div class="menu shut" role="menu" style="top:76px">${L.slice(0,7).map(i=>`<button role="menuitemradio" aria-checked="${i===U.lift}" data-do="lift:${esc(i)}">${tick_}${esc(exBy(i).name)}</button>`).join('')}</div>
   <div class="chart ${anim&&!calm?'go1':''}" role="img" aria-label="${esc(ex.name)} by week: ${vs.join(', ')} ${d.unit}"><hr style="top:0"><hr style="top:calc((100% - 24px)/2)"><hr style="bottom:24px"><small style="right:0;top:3px;bottom:auto">${cap}</small><small style="right:0;bottom:auto;top:calc((100% - 24px)/2 + 3px)">${num(cap/2)}</small><div class="bars">${d.v.map((v,i)=>`<i class="${v?'':'nil'}" style="--h:${v/cap*100}%;--i:${i}"></i>`).join('')}</div><small style="left:0">${keyDate(d.W[0]).toLocaleDateString('en',{month:'short',day:'numeric'})}</small><small style="right:38px;color:var(--red);font-weight:600">This week</small></div>`}
  else top=`<div class="studio"><div class="top"><h1>${S.name?`Hello, ${esc(S.name)}`:'Your progress starts here'}</h1><p class="sub big17">Finish a workout and this page starts keeping score.</p></div><div class="rest1"><img src="${A('p20')}" alt="" style="width:210px"></div></div>`;
+ top+=`<div class="pgr"><ul class="group">${kitRow('progress','Progress')}</ul></div>`;   // opens src/progress.js
  const [y,m]=U.month,first=new Date(y,m,1),off=(first.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),days=trainedDays(),pre=`${y}-${pad(m+1)}`,cnt=[...days].filter(k=>k.startsWith(pre)).length,tk=todayKey(),isNow=tk.startsWith(pre);
  const bests=Object.entries(PB).filter(([id])=>pbShown(id)).sort((a,b)=>b[1].date-a[1].date),wkC=S.cardio.filter(c=>dkey(c.t)>=weekStart(tk)).reduce((a,c)=>a+c.mins,0),bw=S.body.log.at(-1);
  pg.innerHTML=`<div class="bar"><span></span><b></b></div>${top}
@@ -1733,7 +1799,7 @@ function me(anim){const pg=$('#p-me'),L=lifts(),now=new Date();if(!U.month)U.mon
  ${bests.length?`<div class="sec th"><h2>Your best sets</h2><ul>${bests.slice(0,5).map(bestRow).join('')}</ul>${bests.length>5?`<button class="cap" style="margin-top:12px" data-do="allBests">See all ${bests.length}</button>`:''}</div>`:''}
  <div class="sec"><h2>Your kit</h2><ul class="group">${kitRow('library','Exercise library')}${kitRow('stepsList:0','Steps today',nTxt(stepsOn(todayKey())))}${kitRow('cardio','Cardio this week',S.cardioLive?'Running':wkC+' min')}${kitRow('body','Body weight',bw?`${r1(show(bw.kg))} ${S.unit}`:'')}${kitRow('restTimes','Rest times')}</ul>
  <ul class="group" style="margin-top:14px">${kitRow('voice','Spoken guidance',S.vmode==='off'?'Off':'On')}<li><button class="row" role="switch" aria-checked="${progOn()}" data-do="prog"><div>Tell me when to go heavier</div><span class="sw"></span></button></li>${kitRow('googleSheet','Google backup',FB.user?(FB.state==='error'?'Waiting for signal':'On'):'Off')}${kitRow('more_','More')}</ul></div>
- <p class="end">RepKit <span id="ver">3.11.0</span></p>`}
+ <p class="end">RepKit <span id="ver">3.13.0</span></p>`}
 const bestRow=([id,p])=>{const e=exBy(id);return `<li><button class="row" data-do="how:${esc(id)}">${ico(e)}<div><b>${esc(e.name)}</b><small>${onDay(p.date).replace(/^./,c=>c.toUpperCase())}</small></div><span class="r v">${esc(setTxt(p.s,e))}</span></button></li>`};
 /* ---- cardio ---- */
 let ck='brisk',cm=15;const cardioLines=k=>{const c=cardioOn(k);return c.length?`<h3 class="h3">Cardio</h3><ul>${c.map(x=>`<li><div class="row"><div>${esc(cType(x.type)[1])}</div><span class="r">${x.mins} min${x.km?`, ${r1(showD(x.km))} ${distU()}`:''}</span></div></li>`).join('')}</ul>`:''};
@@ -1816,7 +1882,18 @@ const newExSheet=()=>sheet('Your own exercise',`<label class="fld line">Name<inp
 function setSheet(i,j,keep){const it=S.active.items[i],s=it.sets[j],ex=exBy(it.ex),g=gearOf(ex,it),st=stepOf(it),hold=ex.kind==='hold',{w,v}=U.ed=keep||{i,j,w:sh(s),v:hold?s.s:s.r,type:s.dr?(s.f?'f':'d'):s.type||''},gr=[0,...gridFor(w||st,st)],vs=hold?holdGrid(v):Array.from({length:Math.max(100,v)},(_,k)=>k+1);
  sheet(setLabel(it,j),`<p class="sub">${esc(ex.name)}</p><div class="wset two">${wheel('ew','Weight',gr,nearIdx(gr,w),()=>S.unit,x=>{U.ed.w=x},1)}${wheel('ev',hold?'Seconds':'Reps',vs,nearIdx(vs,U.ed.v),v=>hold?'s':v===1?'rep':'reps',x=>{U.ed.v=x},1)}</div><div class="seg">${(s.dr?[['d','Drop'],['f','To failure']]:[['','Normal'],['w','Warm-up'],['d','Drop'],['f','To failure']]).map(([k,n])=>`<button data-do="edType:${k}" aria-pressed="${U.ed.type===k}">${n}</button>`).join('')}</div><div class="pair"><button class="alt" data-do="edRm">Remove</button><button class="go" data-do="edSave">Save</button></div>`);placeWheels()}
 const noteSheet=i=>{const it=S.active.items[i];sheet('Note',`<p class="sub">${esc(exBy(it.ex).name)}${it.note?`. Your plan says: ${esc(it.note)}`:''}</p><textarea id="nt" rows="3" maxlength="200" placeholder="Seat on 4, narrow grip">${esc(it.unote||'')}</textarea><div class="pair"><button class="go" data-do="noteSave:${i}">Save</button></div>`,{go:()=>changeSheet(i)})};
-function typeSheet(k){const w=wheels[k];if(!w)return;U.typ=k;const v=w.vals[w.aim];sheet(w.label,`<div class="typ"><input id="ty" inputmode="decimal" value="${num(v)}" aria-label="${w.label}"><span>${w.unit(v)||(w.label==='Weight'?S.unit:'')}</span></div>${w.label==='Weight'?'<p class="sub">Decimals work too, like 21.25.</p>':''}<div class="pair"><button class="go" data-do="typed">Done</button></div>`,k==='pw'?{go:editSheet}:k==='ew'||k==='ev'?{go(){setSheet(U.ed.i,U.ed.j,U.ed)}}:k==='bw'?{go:bodySheet}:null);const e=$('#ty');e.focus();e.select()}
+/* ---- typing a number on RepKit's own pad (3.12.0) ----
+   Big keys for the gym, with the decimal point always in view. The phone's own keyboard stays away: on an iPhone its number keys have no Enter, and it
+   could cover Done. The first digit replaces the number that was there; the point and the delete key carry on from it. #ty stays a real field, so a
+   keyboard, pasting and a comma work too. Reps and seconds are whole numbers, so they have no point */
+const PADNO=['v','ev'],back_='<svg viewBox="0 0 24 18" aria-hidden="true"><path d="M8.500 1.500H20a2.500 2.500 0 012.500 2.500v10a2.500 2.500 0 01-2.500 2.500H8.500L1.500 9zM12 6l6 6M18 6l-6 6"/></svg>';
+function typeSheet(k){const w=wheels[k];if(!w)return;U.typ=k;const v=w.vals[w.aim],whole=PADNO.includes(k),key=(c,t=c,l='')=>`<button data-do="pad:${c}"${l?` aria-label="${l}"`:''}>${t}</button>`;
+ sheet(w.label,`<div class="typ"><input id="ty" class="new" inputmode="none" autocomplete="off" value="${num(v)}" aria-label="${w.label}"><span>${w.unit(v)||(w.label==='Weight'?S.unit:'')}</span></div><div class="npad" role="group" aria-label="Number keys">${[1,2,3,4,5,6,7,8,9].map(n=>key(n)).join('')}${whole?'<i></i>':key('dot','.','Decimal point')}${key(0)}${key('del',back_,'Delete')}</div><div class="pair"><button class="go" data-do="typed">Done</button></div>`,k==='pw'?{go:editSheet}:k==='ew'||k==='ev'?{go(){setSheet(U.ed.i,U.ed.j,U.ed)}}:k==='bw'?{go:bodySheet}:null);
+ if(matchMedia('(pointer:fine)').matches){const e=$('#ty');e.focus();e.select()}}
+function padKey(c){const e=$('#ty');if(!e)return;const fresh=e.classList.contains('new');let t=e.value.replace(',','.');
+ if(c==='del')t=t.slice(0,-1);else if(c==='dot'){if(fresh)t=t.split('.')[0];if(!t.includes('.'))t=(t||'0')+'.'}else t=fresh||t==='0'?c:t+c;
+ e.classList.remove('new');if(/^\d{0,3}(\.\d{0,2})?$/.test(t))e.value=t}                              // up to 999.99
+addEventListener('input',e=>{if(e.target.id==='ty')e.target.classList.remove('new')});
 const otherSheet=()=>{const p=S.plan&&planById(S.plan.id),d=planOn(todayKey());sheet('Something else today?',`${p?`<h3 class="h3" style="margin-top:4px">From your plan</h3><ul>${p.days.map((x,i)=>d&&d.planDay&&d.planDay.day===i||p.days.findIndex(y=>y.name===x.name)<i&&p.days.length===6?'':`<li><button class="row" data-do="trainDay:${p.id}:${i}"><div><b>${esc(x.name)}</b><small>${esc(x.focus||joinParts([...new Set(x.items.map(q=>exBy(q[0]).part))]))}</small></div>${chev}</button></li>`).join('')}</ul>`:''}<ul class="group" style="margin-top:16px">${kitRow('quick','A quick workout')}${kitRow('ownNew','Choose exercises myself')}</ul>${d?`<ul class="group" style="margin-top:14px"><li><button class="row" data-do="skipDay:${todayKey()}"><div>Rest today<small>${esc(dayTitle(d.name))} waits for your next training day</small></div></button></li><li><button class="row" data-do="cutDay:${todayKey()}"><div>Remove ${esc(lc1(dayTitle(d.name)))}<small>Your plan carries on without it</small></div></button></li></ul>`:''}`)};
 const quickSheet=(cb='quickGo')=>sheet('Quick workouts',`<ul>${SPLITS.map(s=>`<li><button class="row" data-do="${cb}:${s.id}"><div><b>${s.name}</b><small>${esc(s.about)}</small></div><span class="r">${estMins(QUICK[s.id].items)} min</span>${chev}</button></li>`).join('')}</ul>`,{go:hide,none:1});
 
@@ -1914,7 +1991,7 @@ const planSwapToday=(d,j,id)=>{const was=d.items[j],n=x=>swapItem(x,id);
  if(d.sched){const s=S.sched.find(x=>x.id===d.sched);s.items[j]=n(was);save()}else{const p=ownPlan(d.planDay.id);p.days[d.planDay.day].items[j]=n(p.days[d.planDay.day].items[j]);save()}};
 const DO={
  tab(t){hide();go(t)},spin(k,d){const w=wheels[k];w.go(w.aim+ +d);w.set(w.vals[w.aim])},type(k){typeSheet(k)},
- typed(){const k=U.typ,w=wheels[k];let v=parseFloat(String($('#ty').value).replace(',','.'));if(!(v>=0)||v>1000)return $('#ty').focus();
+ pad(c){padKey(c)},typed(){const k=U.typ;let v=parseFloat(String($('#ty').value).replace(',','.'));if(!(v>=0)||v>1000)return $('#ty').focus();
   if(k==='w'){U.w=Math.round(v*100)/100;const it=S.active.items[UI.cur];U.addW=U.w>0||U.addW;regrid(it,gearOf(exBy(it.ex),it));hide();$('.rig').dataset.k='';today()}
   else if(k==='v'){U.v=Math.max(1,Math.round(v));hide();today()}else if(k==='bw'){U.bw=v;DO.bodySave()}
   else if(k==='pw'){U.pe.w=Math.round(v*100)/100;editSheet()}
@@ -1928,8 +2005,8 @@ const DO={
  setSheet(i,j){setSheet(+i,+j)},edType(k){U.ed.type=k;all('.in .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.do==='edType:'+k))},
  edSave(){edWrite();hide();redraw()},edRm(){const {i,j}=U.ed;snapshot('Set removed');const it=S.active.items[i],shut=early(it),[was]=(cancelDrop(it),it.sets.splice(j,1));setGone(S.active,[was]);if(!shut)it.done=false;if(was.dr)it.target=Math.max(it.sets.length,targetOf(it)-1);tidySets(it);rebuildPB();save();hide();if(i===UI.cur&&!U.rest)load();redraw()},
  noteSheet(i){noteSheet(+i)},noteSave(i){const v=$('#nt').value.trim().slice(0,200),it=S.active.items[+i];if(v)it.unote=v;else delete it.unote;save();hide();redraw()},
- swapNow(i){const it=S.active.items[+i];swapList(exBy(it.ex),new Set(S.active.items.map(x=>x.ex)),'swapNowTo:'+i,{go:()=>changeSheet(+i)})},
- swapNowTo(i,id){swapNow(+i,id)},swapPart(p){swapPart(p)},
+ swapNow(i){const it=S.active.items[+i];if(moves(it))return swapDoneList(S.active,+i,'swapDoneTo:'+S.active.start+':'+i,{go:()=>changeSheet(+i)});swapList(exBy(it.ex),new Set(S.active.items.map(x=>x.ex)),'swapNowTo:'+i,{go:()=>changeSheet(+i)})},
+ swapNowTo(i,id){swapNow(+i,id)},didSwap(t,j,k){const w=didW(t);if(w&&w.items[+j])swapDoneList(w,+j,`swapDoneTo:${t}:${j}`,{go:()=>didSheet(t,+j,k)})},swapDoneTo(t,j,id){swapDone(didW(t),+j,id)},swapPart(p){swapPart(p)},
  finAsk(){const A=S.active,n=setsAll(A)-setsDone(A);n>0||!A.items.some(x=>x.sets.length)?sheet('Finish here?',`<p class="sub" style="font-size:17px">${setsDone(A)?`${many(n,'set')} left. What you’ve done is saved either way.`:'Nothing logged yet, so there is nothing to save.'}</p><div class="pair"><button class="alt" data-do="close">Keep going</button><button class="go" data-do="fin">${setsDone(A)?'Finish':'Close it'}</button></div>${setsDone(A)?'<button class="link" data-do="discard">Throw this workout away</button>':''}${runningDay()?`<button class="link" data-do="cutNow">Remove ${esc(lc1(dayTitle(runningDay().x.name)))}${setsDone(A)?' and these sets':' from your plan'}</button>`:''}`):finish()},
  fin(){hide();finish()}, /* finished workouts: one exercise, or all of it */
  doneSheet(t){doneSheet(t)},rmDone(t,j){const w=S.workouts.find(x=>x.start===+t);if(!w)return hide();snapshot(`${exBy(w.items[+j].ex).name} is out`);dropDone(w,+j);hide();redraw()},
@@ -1939,7 +2016,8 @@ const DO={
  rmEx(i,sure){const it=S.active.items[+i],n=exBy(it.ex).name;if(it.sets.length&&!sure)return sheet(`Remove ${lc1(n)}?`,`<p class="sub">${it.sets.length===1?'The set you logged goes':`The ${it.sets.length} sets you logged go`} with it.</p><div class="pair"><button class="alt" data-do="close">Keep it</button><button class="go" data-do="rmEx:${i}:1">Remove</button></div>`);
   snapshot(`${n} is out`);dropEx(+i,true);rebuildPB();save();hide();redraw();if(U.tab==='today')$('#p-today').scrollTop=0},
  discard(){if(!S.active)return hide();snapshot('Workout thrown away');stopCount();unstart();goneW(S.active.start);S.active=null;UI.cur=null;U.rest=null;U.grid=[];rebuildPB();save();hide();today();$('#p-today').scrollTop=0},dropActive(){unstart();goneW(S.active.start);S.active=null;UI.cur=null;save();today()},
- undo(){const was=S.wgone||{},tk=U.back&&U.back.snap===undoSnap;if(!undoSnap&&U.cut){uncut(U.cut);U.cut=null;redraw()}else if(undoSnap){S=JSON.parse(undoSnap);norm();undoSnap=null;for(const w of [...S.workouts,S.active])if(w&&was[w.start]&&!(S.wgone||{})[w.start])w.ed=Date.now();rebuildPB();save();U.rest=null;if(tk)tickBack();view()}$('.toast').classList.remove('on')},
+ undo(){const was=S.wgone||{},eds=new Map(S.workouts.map(w=>[w.start,w.ed||0])),tk=U.back&&U.back.snap===undoSnap;if(!undoSnap&&U.cut){uncut(U.cut);U.cut=null;redraw()}else if(undoSnap){S=JSON.parse(undoSnap);norm();undoSnap=null;for(const w of [...S.workouts,S.active])if(w&&was[w.start]&&!(S.wgone||{})[w.start])w.ed=Date.now();for(const w of S.workouts)if(eds.get(w.start)>(w.ed||0))w.ed=Date.now();   // the undone change was newer: now this one is
+  rebuildPB();save();U.rest=null;if(tk)tickBack();view()}$('.toast').classList.remove('on')},
  start(){const d=planOn(todayKey());hide();if(d)startDay(d)},startNext(){const d=nextDay();hide();if(d)startDay(d)},doNow(k){const d=planOn(k);if(S.active){toast('Finish the workout you’re in first');return}hide();if(d)startDay(d)},trainDay(id,i){if(S.active)return toast('Finish the workout you’re in first');const p=planById(id),d=p.days[+i];hide();const r=S.plan&&S.plan.id===id?rampOf(p,S.plan.start,todayKey()):null;startDay({name:d.name,items:eased(d.items,r),yoga:d.yoga,planDay:{id,day:+i}})},
  walkGo(k,m){ck=k;cm=+m;DO.cardioStart()},walkAdd(k,m){S.cardio.push({id:'c'+nid(),type:k,t:Date.now()-m*6e4,mins:+m});S.lastCardio=k;save();sfx('complete');redraw();toast(`${m} minutes added`)},yogaOwn(){yogaOwn()},ym(d){ym=Math.max(5,Math.min(180,ym+ +d));yogaOwn()},yogaAdd(){const d=planOn(todayKey());yogaSave(ym,d&&isYoga(d)?d.planDay:null)},yogaEnd(){yogaSave(Math.max(1,Math.round(WP.el/60)),WP.pd)},
  reopen(){hide();if(S.active)return;reopen();go('today')},again(){otherSheet()},otherDay(){otherSheet()},quick(){quickSheet()},quickGo(k){const q=QUICK[k],s=SPLITS.find(x=>x.id===k);hide();startDay({name:s.name,items:q.items})},ownNew(){library({cb:addTo,back:otherSheet})},addEx(){library({cb:addTo})},
@@ -1974,6 +2052,7 @@ const DO={
  cardioStart(){S.cardioLive={type:ck,start:Date.now()};S.lastCardio=ck;save();redraw();cardioSheet()},cardioStop(){const L=S.cardioLive;if(!L)return;const m=Math.max(1,Math.round((Date.now()-L.start)/6e4));S.cardio.push({id:'c'+nid(),type:L.type,t:L.start,mins:m});S.cardioLive=null;save();sfx('done');hide();redraw();toast(`${many(m,'minute')} saved`)},
  steps(k,l){stepsSheet(k,l)},stepsList(a){stepsList(a==null?0:+a)},stepsSave(k,l){stepsSave(k,l)}, /* the day's steps: src/steps.js */
  body(){bodySheet()},bodySave(){const k=kg(U.bw,S.unit),l=S.body.log.at(-1),t=Date.now();if(k<20||k>400)return;if(l&&dkey(l.t??l.d)===todayKey()){l.kg=k;l.t=t}else S.body.log.push({t,kg:k});save();hide();redraw();toast('Saved')},
+ progress(){progressSheet()},pgAt(t,i){pgAt(t,+i)}, /* the three charts behind Me, Progress: src/progress.js */
  restTimes(){restSheet()},restMode(m){if(m==='same')delete S.cfg.restPart;else S.cfg.restPart=S.cfg.restPart||Object.fromEntries(PARTS.map(p=>[p,S.cfg.smart?({Chest:120,Back:120,Quads:120,Hamstrings:120,Glutes:120}[p]||60):S.cfg.restSet]));save();restSheet()},rp(p,d){S.cfg.restPart[p]=Math.max(15,Math.min(420,(S.cfg.restPart[p]??60)+ +d));save();restSheet()},rs(k,d){S.cfg[k]=Math.max(15,Math.min(600,S.cfg[k]+ +d));S.cfg.smart=false;save();restSheet()},smart(){S.cfg.smart=!S.cfg.smart;save();restSheet()},
  voice(){voiceSheet()},vOn(){if(S.vmode==='off')S.vmode=S.vprev&&S.vprev!=='off'?S.vprev:'coach';else{S.vprev=S.vmode;S.vmode='off'}save();redraw();voiceSheet()},sfxT(){S.cfg.sfx=!S.cfg.sfx;if(S.cfg.sfx)sfx('complete');save();voiceSheet()},vName(k){S.vname=k;save();voiceSheet();DO.vTest()},vMode(k){S.vmode=k;save();voiceSheet()},vDown(k){S.down=k==='1';save();voiceSheet()},vTest(){ensureAC();loadVoice(S.vname).then(()=>['test','n1','n2','e_two'].forEach((k,i)=>setTimeout(()=>speak(k,'info'),i?1700+i*900:0)))},
  prog(){S.cfg.prog=!progOn();save();redraw()},googleSheet(){googleSheet()},google(){if(FB.ready){UI.gnote='';fbSignIn()}else googleSheet()},signOut(){fbSignOut().then(googleSheet)},more_(){moreSheet()},

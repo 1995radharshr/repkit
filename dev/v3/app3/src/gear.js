@@ -85,9 +85,9 @@ const move=y=>{const m=$('#mv');if(!m)return;m.style.transform=y?`translateY(${-
 
 /* ---- number wheels: spin with a finger, or tap the number above or below; tap the big one to type it ---- */
 const wheels={};
-function wheel(k,label,vals,i,unit,set,type){const ty=type&&label==='Weight';   // the pencil shows where there is room for it
+function wheel(k,label,vals,i,unit,set,type){const ty=type&&/weight/i.test(label);   // every weight can be typed, and the pencil beside it says so. A long number gets its unit on two small lines to make room
  const w=wheels[k]={vals,pos:i,at:i,s:null,unit,set,type,label};
- w.place=p=>{w.pos=p;const e=$('#w-'+k);if(!e)return;const g=e.clientHeight*.36;all('.wi',e).forEach((n,j)=>{const i=Math.round(p)+j-2,d=i-p,a=Math.min(1,Math.abs(d)),v=vals[i],t=v===undefined?'':typeof v==='number'?String(num(v)):v,sp=n.firstChild,u=n.lastChild;const ut=v===undefined?'':unit(v);if(u.textContent!==ut||sp.textContent!==t){sp.textContent=t;u.textContent=ut;if(ty){n.classList.remove('lg');n.classList.toggle('lg',t.length>4||n.offsetWidth>e.clientWidth-8)}}
+ w.place=p=>{w.pos=p;const e=$('#w-'+k);if(!e)return;const g=e.clientHeight*.36;all('.wi',e).forEach((n,j)=>{const i=Math.round(p)+j-2,d=i-p,a=Math.min(1,Math.abs(d)),v=vals[i],t=v===undefined?'':typeof v==='number'?String(num(v)):v,sp=n.firstChild,u=n.lastChild;const ut=v===undefined?'':unit(v);if(n.u!==ut||sp.textContent!==t){sp.textContent=t;u.textContent=n.u=ut;if(ty){n.classList.remove('lg','xl');if(n.offsetWidth>e.clientWidth-8){n.classList.add('lg');u.textContent=ut.replace(' ','\n');if(n.offsetWidth>e.clientWidth-8)n.classList.add('xl')}}}
   const y=Math.sign(d)*(a*g+Math.max(0,Math.abs(d)-1)*g*.45);n.style.transform=`translateY(${y.toFixed(2)}px) scale(${(1-.6*a).toFixed(4)})`;n.style.opacity=Math.max(0,Math.abs(d)>1?.34*(2-Math.abs(d)):1-.66*a);n.style.color=a>.5?'var(--ink2)':'';u.style.opacity=Math.max(0,1-a*3)})};
  w.go=(i,v=0,soft)=>{i=Math.max(0,Math.min(vals.length-1,i));if(w.s)[,v]=w.s.stop();w.aim=i;const e=$('#w-'+k);if(e){e.setAttribute('aria-valuenow',numT(vals[i]));e.setAttribute('aria-valuetext',numT(vals[i])+' '+unit(vals[i]))}w.s=spring({from:w.pos,to:i,v,damping:soft?.86:1,response:.32,eps:.002,step:w.place,end(){w.s=null}})};
  w.aim=i;

@@ -1,6 +1,6 @@
 // What you logged and dialled in stays put (src/keep.js): a finished exercise you look at again, numbers you left on the wheels, Undo, the set sheet,
 // the phone locked and opened, RepKit open twice.   node tests/kept.mjs [width]
-import {start,ok,errs,w} from './lib.mjs';import {state} from './state.mjs';const W=+(process.argv[2]||393),s=await start('kept'+W),mk=()=>{const q=state({active:true});q.active.items.forEach(i=>i.sets=[]);q.active.items[2].target=3;return q};
+import {start,ok,errs,w} from './lib.mjs';import {state} from './state.mjs';const W=+(process.argv[2]||393),s=await start('kept'+W),mk=()=>{const q=state({active:true,day:1});q.active.items.forEach(i=>i.sets=[]);q.active.items[2].target=3;return q};
 const g=await s.page(mk(),W),sets=()=>g.e(`S.active.items.filter(i=>i.sets.length).map(i=>i.ex+' '+i.sets.map(s=>s.w+'x'+s.r).join(',')).join(' | ')`),big=()=>g.e(`U.w+' x '+U.v`),lg=async(a,b)=>{await g.e(`U.w=${a};U.v=${b};1`);await g.tap('log');await w(60)},
  list=h=>g.evaluate(h=>{const e=[...document.querySelectorAll('#p-today .sec')].find(x=>x.querySelector('h2').textContent===h);return e?e.innerText.replace(/\n+/g,' / '):''},h),skip=async()=>{if(await g.$('[data-do=skip]'))await g.tap('skip')};
 await g.tap('now:2');for(const r of [11,10,9]){await lg(42.5,r);await skip()}

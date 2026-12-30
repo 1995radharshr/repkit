@@ -6,7 +6,7 @@ const page=async st=>{const g=await s.page(st,W,H);g.S=async()=>JSON.parse(await
  g.on_=()=>g.evaluate(()=>document.querySelector('.fs')?.getAttribute('aria-pressed'));g.last=async i=>(await g.S()).active.items[i].sets.at(-1);
  // the stars on each row of the Sets list, b = black, r = red
  g.rows=(q='#p-today .row.set')=>g.evaluate(q=>[...document.querySelectorAll(q)].map(r=>[...r.querySelectorAll('.mk .star')].map(x=>x.classList.contains('f')?'r':'b').join('')||'-').join(' '),q);return g};
-const fresh=()=>state({active:true}),keys=x=>Object.keys(x).sort().join();
+const fresh=()=>state({active:true,day:0}),keys=x=>Object.keys(x).sort().join();
 /* an ordinary set: nothing changes */
 {const g=await page(fresh());ok('one faint star, off',await g.on_()==='false'&&(await g.evaluate(()=>document.querySelectorAll('.fs').length))===1);await g.tap('log',300);
  ok('Log set alone: one tap, saved exactly as before',keys(await g.last(0))==='r,t,u,w',JSON.stringify(await g.last(0)));ok('no red star anywhere',!/r/.test(await g.rows()))}
