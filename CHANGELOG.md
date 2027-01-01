@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.14.0 (1 Jan 2027)
+- An exercise you add after finishing a workout joins that workout. It opens again with everything in it, and closes by itself after the last set. The time in between doesn't count as training.
+- Every workout you finished today has a red bar with a tick on Today, also while you do another one. Tap it to see what you did. Days that were split in two show together; saved workouts are not rewritten.
+- My Plan names a day after its real workout and adds up everything done that day.
+- A finished workout you opened again can't be thrown away by accident.
+- A backup file saved in the middle of a workout brings that workout back too.
+- Two phones: sets added on both to the same finished workout come together.
+- Adding an exercise you already did today adds a set to it. Before, it opened an empty workout.
+- Saved data: new optional `re1`, `was`, `gap` and `past` on a workout that was opened again. Older versions ignore them.
+- New file src/day.js, new test day.mjs. look, remove1, rmdone and stars changed, because the list of a finished workout is now behind its bar. Offline helper renamed to `repkit-3.14.0` so phones update.
+
 ## 3.13.0 (30 Dec 2026)
 - New: Progress, one row in Me under the chart. It opens body weight (a line of the last seven days with a weight, one a day, and the change across them), steps (bars of the last seven days with a total, a dashed line at 10,000, the average and how often the goal was reached) and days worked out (this week, Monday to Sunday: a trained day is black with a tick, today has a red ring until you train).
 - A tap on a weight or a bar reads that day. With nothing saved yet, a button opens the usual sheet to add the first.

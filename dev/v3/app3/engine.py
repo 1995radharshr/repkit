@@ -59,4 +59,8 @@ eng=sw(eng,"  norm();rebuildPB();save();return add.length}","  norm();backSteps(
 # the days you rested (src/plan.js: noteRest): joined date by date, the latest word on each date counts. A backup file brings them too
 cloud=sw(cloud,"streaks:union(loc.streaks,base.streaks),","...(loc.rest||base.rest?{rest:mergeCut(loc.rest,base.rest)}:{}),streaks:union(loc.streaks,base.streaks),")
 eng=sw(eng,"  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n","  if(d.cut)S.cut=mergeCut(S.cut,d.cut);\n  if(d.rest)S.rest=mergeCut(S.rest,d.rest);\n")
+# a backup file (src/day.js): one saved in the middle of a workout brings that workout too; the one you're in is never added a second time;
+# and a workout both have gets the sets it was opened again for
+eng=sw(eng,"have=new Set(S.workouts.map(w=>w.start)),add=d.workouts.filter(w=>w&&w.start&&Array.isArray(w.items)&&!have.has(w.start));","have=new Set([...S.workouts,S.active].filter(Boolean).map(w=>w.start)),all_=backW(d),more=backMore(all_),add=all_.filter(w=>!have.has(w.start));")
+eng=sw(eng,"rebuildPB();save();return add.length}","rebuildPB();save();return add.length+more}")
 (h/'src/engine.js').write_text(eng+'\n'); (h/'src/cloud.js').write_text(cloud+'\n'); print(len(eng),len(cloud))

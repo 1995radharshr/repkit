@@ -30,9 +30,10 @@ function mergeActive(loc,base,newer,gone,byId=new Map()){const thrown=x=>gone[x.
  if(base.active&&thrown(base.active)){if(A===base.active)A=null;else B=null}
  if(!A&&B){A=B;B=null}                                                                           // finished on one: decided below, by its sets
  if(A&&B){if(A.start===B.start)A=joinSets(A,B);
-  else for(const w of filed(B))if(!byId.has(String(w.start))&&!(gone[w.start]>(w.ed||0)))byId.set(String(w.start),w)}   // two different ones: the other goes to history, never away
+  else for(const w of filed(B)){const k=String(w.start),q=byId.get(k);if(!(gone[k]>(w.ed||0)))byId.set(k,q?bothOf(q,w):w)}}   // two different ones: the other goes to history, never away, and with the sets a finished copy of it has
  /* finished on one copy and still open on the other: it stays finished, unless you opened it again (A.re) or the open one has sets the finished one lacks */
  const q=A&&byId.get(String(A.start));if(q&&q.end&&!((A.re||0)>q.end)){if(!setsMore(q,A).length)return null;A=joinSets(A,q)}
+ else if(q)A=keepMore(A,q);                                                                      // opened again here, and there as well: what was added there comes along
  /* left open days ago and already in history: it stays there */
  return A&&leftOpen(A)&&filed(A).length&&filed(A).every(w=>{const q=byId.get(String(w.start));return gone[w.start]>(A.ed||0)||q&&setsDone(q)>=setsDone(w)})?null:A}
 

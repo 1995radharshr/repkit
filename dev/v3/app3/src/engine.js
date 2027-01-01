@@ -311,14 +311,14 @@ function csvOf(){const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.repla
   return rows.map(r=>r.map(q).join(',')).join('\n')}
 /* restore merges: workouts, custom exercises, plans and body-weight entries that aren't here yet are added; nothing is removed */
 function restoreFrom(j){const d=j&&j.data?j.data:j;if(!d||!Array.isArray(d.workouts))throw new Error('Not a RepKit backup');
-  const have=new Set(S.workouts.map(w=>w.start)),add=d.workouts.filter(w=>w&&w.start&&Array.isArray(w.items)&&!have.has(w.start));for(const w of add)if((S.wgone||{})[w.start])w.ed=Date.now();S.workouts.push(...add);S.workouts.sort((a,b)=>b.start-a.start);
+  const have=new Set([...S.workouts,S.active].filter(Boolean).map(w=>w.start)),all_=backW(d),more=backMore(all_),add=all_.filter(w=>!have.has(w.start));for(const w of add)if((S.wgone||{})[w.start])w.ed=Date.now();S.workouts.push(...add);S.workouts.sort((a,b)=>b.start-a.start);
   const cids=new Set(S.custom.map(e=>e.id));(d.custom||[]).forEach(e=>{if(e&&e.id&&!cids.has(e.id))S.custom.push(e)});
   const pids=new Set(S.plans.map(p=>p.id));(d.plans||[]).forEach(p=>{if(p&&p.id&&!pids.has(p.id))S.plans.push(p)});
   if(d.body&&Array.isArray(d.body.log)){const bk=l=>l.d??l.t,ts=new Set(S.body.log.map(bk));d.body.log.forEach(l=>{if(l&&!ts.has(bk(l)))S.body.log.push(l)});S.body.log.sort((a,b)=>bk(a)-bk(b));if(!S.body.h&&d.body.h)S.body.h=d.body.h}
   if(d.cut)S.cut=mergeCut(S.cut,d.cut);
   if(d.rest)S.rest=mergeCut(S.rest,d.rest);
   for(const k of ['style','from','edit'])if(d[k])S[k]=mergeStyle(S[k],d[k]);
-  norm();backSteps(d.steps);rebuildPB();save();return add.length}
+  norm();backSteps(d.steps);rebuildPB();save();return add.length+more}
 /* install on the home screen: the browser's own prompt where it offers one, plain steps where it doesn't (iPhone) */
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!/claude|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}

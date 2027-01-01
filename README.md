@@ -2,7 +2,12 @@
 
 A calm workout tracker with natural voice counting, for the phone. It runs in the browser, works offline and can be added to the home screen.
 
-**Version 3.13.0** (30 Dec 2026)
+**Version 3.14.0** (1 Jan 2027)
+
+## What's new in 3.14
+- **Your day stays together.** An exercise you add after finishing a workout joins that workout, instead of starting a second one that hid the first. The break in between doesn't count as training.
+- **Every finished workout stays on Today**, as a red bar with a tick, also while you do another one. Tap it to see what you did. Days that were split in two before this version show together too.
+- **Fix: a finished workout you opened again can't be thrown away by accident**, and a backup saved in the middle of a workout brings that workout back too.
 
 ## What's new in 3.13
 - **Progress, in Me.** One row opens three small charts. Your body weight: the last seven days you saved one, with the change across them. Your steps: the last seven days you entered, against 10,000. The days you worked out this week, Monday to Sunday, filled in as you train.
